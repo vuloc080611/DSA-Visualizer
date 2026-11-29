@@ -81,6 +81,7 @@ import {
   FolderOpen,
   Lock,
   Code2,
+  Terminal,
 } from "lucide-react";
 
 interface VisualizerClientProps {
@@ -857,14 +858,25 @@ export function VisualizerClient({
           </div>
 
           {algorithm && (
-            <button
-              onClick={() => setIsExportModalOpen(true)}
-              className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors cursor-pointer"
-              title="Xuất Video / Ảnh động / Snapshot PNG"
-            >
-              <Camera className="w-3.5 h-3.5 text-emerald-500" />
-              <span className="hidden md:inline ml-1">Xuất ảnh</span>
-            </button>
+            <>
+              <Link
+                href={`/playground?alg=${algorithm.id}`}
+                className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors flex items-center"
+                title="Mở thuật toán này trong Live Code Playground"
+              >
+                <Terminal className="w-3.5 h-3.5 text-emerald-500" />
+                <span className="hidden lg:inline ml-1">Playground</span>
+              </Link>
+
+              <button
+                onClick={() => setIsExportModalOpen(true)}
+                className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors cursor-pointer"
+                title="Xuất Video / Ảnh động / Snapshot PNG"
+              >
+                <Camera className="w-3.5 h-3.5 text-emerald-500" />
+                <span className="hidden md:inline ml-1">Xuất ảnh</span>
+              </button>
+            </>
           )}
 
           {/* Share button */}
