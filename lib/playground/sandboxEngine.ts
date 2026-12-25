@@ -15,6 +15,64 @@ const MAX_FRAMES = 2000;
 const MAX_LOOP_OPS = 150000;
 const MAX_EXECUTION_MS = 1200;
 
+const IDENTIFIER_RE = /^[a-zA-Z_$][a-zA-Z0-9_$]*$/;
+
+export const SANDBOX_BLOCKED_GLOBALS = [
+  "window",
+  "document",
+  "globalThis",
+  "self",
+  "top",
+  "parent",
+  "frames",
+  "fetch",
+  "XMLHttpRequest",
+  "WebSocket",
+  "localStorage",
+  "sessionStorage",
+  "indexedDB",
+  "navigator",
+  "location",
+  "history",
+  "alert",
+  "confirm",
+  "prompt",
+  "process",
+  "require",
+  "Function",
+] as const;
+
+function splitTopLevelForClauses(inner: string): [string, string, string] | null {
+  const parts: string[] = [];
+  let start = 0;
+  let depth = 0;
+  for (let idx = 0; idx < inner.length; idx++) {
+    const ch = inner[idx];
+    if (ch === "'" || ch === '"' || ch === "`") {
+      const q = ch;
+      idx++;
+      while (idx < inner.length) {
+        if (inner[idx] === "\\") {
+          idx += 2;
+          continue;
+        }
+        if (inner[idx] === q) break;
+        idx++;
+      }
+      continue;
+    }
+    if (ch === "(" || ch === "[" || ch === "{") depth++;
+    else if (ch === ")" || ch === "]" || ch === "}") depth--;
+    else if (ch === ";" && depth === 0) {
+      parts.push(inner.slice(start, idx));
+      start = idx + 1;
+    }
+  }
+  parts.push(inner.slice(start));
+  if (parts.length !== 3) return null;
+  return [parts[0], parts[1], parts[2]];
+}
+
 export function cloneData<T>(value: T): T {
   if (value === null || typeof value !== "object") return value;
   if (Array.isArray(value)) return value.map((item) => cloneData(item)) as unknown as T;
@@ -204,6 +262,27 @@ export function instrumentPlaygroundCode(sourceCode: string): string {
               i = p + braceMatch[0].length;
               continue;
             }
+            // Also guard braceless `while (cond) stmt;` and 3-clause `for (init; cond; inc) stmt;`
+            if (depth === 0) {
+              const rawHeader = sourceCode.slice(i, p);
+              const inner = sourceCode.slice(cursor + 1, p - 1);
+              if (kw === "while" && inner.trim().length > 0) {
+                for (const c of rawHeader) if (c === "\n") line++;
+                out += `while ((__tick(), (${inner})))`;
+                i = p;
+                continue;
+              }
+              if (kw === "for") {
+                const clauses = splitTopLevelForClauses(inner);
+                if (clauses) {
+                  for (const c of rawHeader) if (c === "\n") line++;
+                  const condExpr = clauses[1].trim() ? `(__tick(), (${clauses[1]}))` : "(__tick(), true)";
+                  out += `for (${clauses[0]}; ${condExpr}; ${clauses[2]})`;
+                  i = p;
+                  continue;
+                }
+              }
+            }
           }
         }
       }
@@ -262,6 +341,10 @@ function compilePlaygroundEntry(
 
   const instrumented = instrumentPlaygroundCode(code);
 
+  if (preferredFnName && !IDENTIFIER_RE.test(preferredFnName)) {
+    throw new Error(`Tên hàm không hợp lệ: '${preferredFnName}'.`);
+  }
+
   const probe = preferredFnName
     ? `if (typeof ${preferredFnName} !== "function") { throw new Error("Không tìm thấy hàm '${preferredFnName}(...)'. Vui lòng giữ nguyên tên hàm yêu cầu."); } return { fn: ${preferredFnName}, name: "${preferredFnName}" };`
     : `
@@ -272,13 +355,15 @@ function compilePlaygroundEntry(
     `;
 
   const preamble = `"use strict";`;
-  // eslint-disable-next-line no-new-func
+   
   const factory = new Function(
     "console",
     "__L",
     "__tick",
+    ...SANDBOX_BLOCKED_GLOBALS,
     `${preamble}\n${instrumented}\n${probe}`
   );
+  const blockedArgs = SANDBOX_BLOCKED_GLOBALS.map(() => undefined);
 
   return {
     setActiveLineSetter: (setter: (l: number) => void) => {
@@ -288,7 +373,10 @@ function compilePlaygroundEntry(
       tickHandler = handler;
     },
     compileWithConsole: (mockConsole: unknown) =>
-      factory(mockConsole, __L, __tick) as { fn: (...args: unknown[]) => unknown; name: string },
+      factory(mockConsole, __L, __tick, ...blockedArgs) as {
+        fn: (...args: unknown[]) => unknown;
+        name: string;
+      },
   };
 }
 
@@ -581,39 +669,43 @@ export function executePlaygroundCode(
     error: (...args: unknown[]) => pushLog("error", args.map(formatLogValue).join(" ")),
   };
 
-  const compiled = compilePlaygroundEntry(code, preferredFnName) as unknown as {
-    compileWithConsole: (c: unknown) => { fn: (...args: unknown[]) => unknown; name: string };
-    setActiveLineSetter: (setter: (l: number) => void) => void;
-    setTickHandler: (handler: () => void) => void;
-  };
-
-  compiled.setActiveLineSetter((l: number) => {
-    activeLine = l;
-  });
-
   let ops = 0;
   const startTime = typeof performance !== "undefined" ? performance.now() : Date.now();
-  compiled.setTickHandler(() => {
-    ops++;
-    if (ops > MAX_LOOP_OPS) {
-      throw new Error(
-        `Đã dừng khẩn cấp vì vượt quá ${MAX_LOOP_OPS.toLocaleString()} lượt lặp! Hãy kiểm tra điều kiện dừng vòng lặp.`
-      );
-    }
-    if ((ops & 1023) === 0) {
-      const elapsed = (typeof performance !== "undefined" ? performance.now() : Date.now()) - startTime;
-      if (elapsed > MAX_EXECUTION_MS) {
-        throw new Error(`Quá thời gian thực thi cho phép (${MAX_EXECUTION_MS}ms). Kiểm tra vòng lặp vô hạn!`);
-      }
-    }
-  });
 
   try {
+    const compiled = compilePlaygroundEntry(code, preferredFnName) as unknown as {
+      compileWithConsole: (c: unknown) => { fn: (...args: unknown[]) => unknown; name: string };
+      setActiveLineSetter: (setter: (l: number) => void) => void;
+      setTickHandler: (handler: () => void) => void;
+    };
+
+    compiled.setActiveLineSetter((l: number) => {
+      activeLine = l;
+    });
+
+    compiled.setTickHandler(() => {
+      ops++;
+      if (ops > MAX_LOOP_OPS) {
+        throw new Error(
+          `Đã dừng khẩn cấp vì vượt quá ${MAX_LOOP_OPS.toLocaleString()} lượt lặp! Hãy kiểm tra điều kiện dừng vòng lặp.`
+        );
+      }
+      if ((ops & 1023) === 0) {
+        const elapsed =
+          (typeof performance !== "undefined" ? performance.now() : Date.now()) - startTime;
+        if (elapsed > MAX_EXECUTION_MS) {
+          throw new Error(
+            `Quá thời gian thực thi cho phép (${MAX_EXECUTION_MS}ms). Kiểm tra vòng lặp vô hạn!`
+          );
+        }
+      }
+    });
+
     const { fn, name } = compiled.compileWithConsole(sandboxConsole);
 
     // Prepare isolated mode input so user mutations don't corrupt UI state
     let modeInput: unknown;
-    let ctxArg: unknown = { target: inputConfig.target, initialArray: [...inputConfig.array] };
+    const ctxArg: unknown = { target: inputConfig.target, initialArray: [...inputConfig.array] };
 
     if (mode === "array") {
       modeInput = [...inputConfig.array];
