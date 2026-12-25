@@ -8,7 +8,7 @@ export function generateHashTableSteps(keys?: number[], tableSize: number = DEFA
   const inputKeys = keys && keys.length > 0 ? keys : DEFAULT_HASH_KEYS;
 
   // Initialize empty buckets
-  let buckets: HashBucket[] = Array.from({ length: tableSize }, (_, i) => ({
+  const buckets: HashBucket[] = Array.from({ length: tableSize }, (_, i) => ({
     index: i,
     items: [],
     status: "idle",

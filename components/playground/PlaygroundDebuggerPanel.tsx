@@ -93,7 +93,7 @@ export function PlaygroundDebuggerPanel({
 
         {varsEntries.length === 0 ? (
           <div className="rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-dashed border-slate-200 dark:border-slate-800 px-3 py-2.5 text-[11px] text-slate-400 font-mono">
-            // Truyền vars: &#123; i, j &#125; hoặc gọi viz.watch(&#123; ... &#125;) để soi biến từng bước
+            {"// Truyền vars: { i, j } hoặc gọi viz.watch({ ... }) để soi biến từng bước"}
           </div>
         ) : (
           <div className="flex flex-wrap gap-2">
@@ -140,7 +140,7 @@ export function PlaygroundDebuggerPanel({
 
         <div className="h-32 overflow-y-auto rounded-xl bg-slate-950 p-2.5 font-mono text-[11px] text-slate-300 space-y-1 border border-slate-800">
           {logs.length === 0 ? (
-            <p className="text-slate-500 italic">// Chưa có log nào từ console.log()</p>
+            <p className="text-slate-500 italic">{"// Chưa có log nào từ console.log()"}</p>
           ) : (
             logs.map((lg, i) => (
               <button

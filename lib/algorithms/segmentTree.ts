@@ -20,7 +20,7 @@ export function generateSegmentTreeSteps(
 ): Step[] {
   const steps: Step[] = [];
   const n = arr.length;
-  let currentArr = [...arr];
+  const currentArr = [...arr];
 
   // Helper to build tree
   function build(L: number, R: number, id: string = "root"): SegTreeNodeData {

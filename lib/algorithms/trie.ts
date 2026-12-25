@@ -30,7 +30,7 @@ function getAllWordsFromNode(node: TrieNodeData): string[] {
 export function generateTrieSteps(words: string[] = DEFAULT_TRIE_WORDS): Step[] {
   const steps: Step[] = [];
 
-  let root: TrieNodeData = {
+  const root: TrieNodeData = {
     id: "root",
     char: "*",
     isEndOfWord: false,
