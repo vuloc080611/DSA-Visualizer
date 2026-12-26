@@ -109,7 +109,7 @@ export default function HomePage() {
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-emerald-50/90 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 shadow-sm backdrop-blur-md"
           >
             <Sparkles className="w-3.5 h-3.5 text-emerald-500 animate-pulse" />
-            <span>Interactive Algorithm Visualization Web App • Next.js 15</span>
+            <span>Interactive Algorithm Visualization Web App • Next.js 16</span>
           </motion.div>
 
           {/* Title with Shimmer Gradient */}
