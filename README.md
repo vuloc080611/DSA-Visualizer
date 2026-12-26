@@ -8,6 +8,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=for-the-badge&logo=typescript)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-38B2AC?style=for-the-badge&logo=tailwind-css)
 ![Vitest](https://img.shields.io/badge/Tested_with-Vitest-6E9F18?style=for-the-badge&logo=vitest)
+![Playwright](https://img.shields.io/badge/E2E-Playwright-2EAD33?style=for-the-badge&logo=playwright)
 
 **English** | [Tiếng Việt](README.vi.md)
 
@@ -52,6 +53,7 @@ Algorithm step generators are decoupled from React UI components so they can be 
 DSA-Visualizer/
 ├── app/                         # Next.js 16 App Router pages (visualizer, compare, playground, learn, roadmap)
 ├── components/                  # Reusable UI, canvas renderers, playground IDE, and learning studio views
+├── hooks/                       # Modular custom React hooks (playback, progress, quiz, challenge)
 ├── lib/
 │   ├── algorithms/              # Pure step generators for all 37 algorithms + unified registry (index.ts)
 │   ├── playground/              # Character-aware loop instrumenter, guarded sandboxEngine, presets & benchmarks
@@ -60,7 +62,9 @@ DSA-Visualizer/
 ├── tests/
 │   ├── algorithms.test.ts       # Correctness & invariant tests across all 37 algorithms
 │   └── sandboxSafety.test.ts    # Braced/braceless infinite-loop guards & global shadowing tests
-└── .github/workflows/ci.yml     # Automated typecheck, lint, test, and production build pipeline
+├── e2e/
+│   └── dsa-visualizer.spec.ts   # Playwright end-to-end browser tests (playback, lock, challenge, routes)
+└── .github/workflows/ci.yml     # Automated typecheck, lint, unit/E2E tests, and production build pipeline
 ```
 
 ---
@@ -76,6 +80,7 @@ npm run typecheck   # TypeScript strict mode (`tsc --noEmit`)
 npm run lint        # ESLint 9 flat config (`eslint-config-next`)
 npm test            # Vitest algorithm correctness & sandbox safety suite
 npm run build       # Production Next.js 16 build verification
+npm run test:e2e    # Playwright end-to-end browser tests (runs against production build)
 ```
 
 ### Playground Isolation & Termination Guards
