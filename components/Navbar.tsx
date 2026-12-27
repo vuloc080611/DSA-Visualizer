@@ -176,7 +176,7 @@ export function Navbar() {
                     <span>DSA</span>
                     <span className="text-emerald-500 dark:text-emerald-400">Visualizer</span>
                     <span className="hidden sm:inline-block text-[10px] uppercase font-semibold px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 whitespace-nowrap">
-                      Next.js 15
+                      Next.js 16
                     </span>
                   </div>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block whitespace-nowrap">

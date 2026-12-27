@@ -98,15 +98,15 @@ const CURVES: CurveConfig[] = [
 function getComplexityStyle(c: string) {
   const s = c.toLowerCase();
   if (s.includes("o(1)") || s.includes("log n") || s.includes("logn")) {
-    return "bg-emerald-500/15 text-emerald-400 border-emerald-500/30";
+    return "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30";
   }
   if (s.includes("n²") || s.includes("n^2") || s.includes("!") || s.includes("b^d")) {
-    return "bg-rose-500/15 text-rose-400 border-rose-500/30 font-bold";
+    return "bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-500/30 font-bold";
   }
   if (s.includes("n × w") || s.includes("m × n")) {
-    return "bg-purple-500/15 text-purple-400 border-purple-500/30";
+    return "bg-purple-500/15 text-purple-700 dark:text-purple-400 border-purple-500/30";
   }
-  return "bg-amber-500/15 text-amber-400 border-amber-500/30";
+  return "bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-500/30";
 }
 
 export default function CheatsheetPage() {
@@ -213,38 +213,38 @@ export default function CheatsheetPage() {
   };
 
   return (
-    <div className="min-h-screen w-full overflow-x-clip bg-slate-950 text-slate-100 py-8 sm:py-10 px-4 sm:px-6 lg:px-8 selection:bg-emerald-500/30">
+    <div className="min-h-screen w-full overflow-x-clip bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 py-8 sm:py-10 px-4 sm:px-6 lg:px-8 selection:bg-emerald-500/30 transition-colors">
       <div className="max-w-6xl mx-auto space-y-10">
         {/* ================= HEADER SECTION ================= */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="relative overflow-hidden rounded-3xl border border-slate-800 bg-gradient-to-b from-slate-900/90 to-slate-950/90 p-6 sm:p-8 md:p-10 backdrop-blur-xl shadow-2xl"
+          className="relative overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-800 bg-gradient-to-b from-white to-slate-50/90 dark:from-slate-900/90 dark:to-slate-950/90 p-6 sm:p-8 md:p-10 backdrop-blur-xl shadow-lg dark:shadow-2xl"
         >
-          <div className="absolute top-0 right-1/4 w-96 h-96 bg-amber-500/15 rounded-full blur-3xl pointer-events-none -z-10 animate-aurora" />
-          <div className="absolute bottom-0 left-10 w-80 h-80 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none -z-10 animate-aurora-reverse" />
+          <div className="absolute top-0 right-1/4 w-96 h-96 bg-amber-500/10 dark:bg-amber-500/15 rounded-full blur-3xl pointer-events-none -z-10 animate-aurora" />
+          <div className="absolute bottom-0 left-10 w-80 h-80 bg-cyan-500/10 dark:bg-cyan-500/15 rounded-full blur-3xl pointer-events-none -z-10 animate-aurora-reverse" />
 
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-semibold uppercase tracking-wider">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-700 dark:text-cyan-400 text-xs font-semibold uppercase tracking-wider">
                 <TrendingUp className="w-3.5 h-3.5 animate-pulse" />
                 <span>Interactive Big-O Matrix & Growth Curves</span>
               </div>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white">
-                Bảng Tra Cứu <span className="bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 bg-clip-text text-transparent">Độ Phức Tạp Big-O</span>
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 dark:text-white">
+                Bảng Tra Cứu <span className="bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 dark:from-amber-400 dark:via-orange-400 dark:to-rose-400 bg-clip-text text-transparent">Độ Phức Tạp Big-O</span>
               </h1>
-              <p className="text-sm sm:text-base text-slate-400 max-w-2xl leading-relaxed">
-                So sánh hiệu năng toán học Thời gian & Không gian của toàn bộ <strong className="text-slate-200">{ALGORITHMS.length} thuật toán</strong>. Biểu đồ trực quan giúp bạn nắm bắt ngay sự khác biệt bùng nổ giữa các bậc thuật toán khi dữ liệu đầu vào <code className="font-mono text-cyan-400">N</code> mở rộng.
+              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
+                So sánh hiệu năng toán học Thời gian & Không gian của toàn bộ <strong className="text-slate-900 dark:text-slate-200">{ALGORITHMS.length} thuật toán</strong>. Biểu đồ trực quan giúp bạn nắm bắt ngay sự khác biệt bùng nổ giữa các bậc thuật toán khi dữ liệu đầu vào <code className="font-mono text-cyan-700 dark:text-cyan-400">N</code> mở rộng.
               </p>
             </div>
 
             <Link
               href="/roadmap"
-              className="px-5 py-3 rounded-2xl bg-slate-900 border border-slate-700 text-slate-200 hover:text-white hover:border-emerald-500/60 hover:shadow-[0_0_24px_rgba(16,185,129,0.25)] hover:scale-[1.03] active:scale-95 transition-all text-xs font-semibold flex items-center gap-2 shrink-0 self-start md:self-auto"
+              className="px-5 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white hover:border-emerald-500/60 hover:shadow-[0_0_24px_rgba(16,185,129,0.2)] hover:scale-[1.03] active:scale-95 transition-all text-xs font-semibold flex items-center gap-2 shrink-0 self-start md:self-auto"
             >
               <span>Xem Lộ Trình Học 4 Chặng</span>
-              <ArrowRight className="w-4 h-4 text-emerald-400" />
+              <ArrowRight className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
             </Link>
           </div>
         </motion.div>
@@ -254,35 +254,35 @@ export default function CheatsheetPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.08 }}
-          className="rounded-3xl border border-slate-800 bg-slate-900/70 backdrop-blur-md p-5 sm:p-8 space-y-6"
+          className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 backdrop-blur-md p-5 sm:p-8 space-y-6 shadow-sm dark:shadow-none"
         >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
             <div>
-              <h2 className="text-xl font-bold text-white flex items-center gap-2">
-                <TrendingUp className="w-5 h-5 text-emerald-400" />
+              <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <TrendingUp className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
                 <span>Đồ Thị Tăng Trưởng Toán Học (Growth Curves)</span>
               </h2>
-              <p className="text-xs text-slate-400 mt-1">
-                Kéo thanh trượt hoặc rê chuột trên biểu đồ để xem số phép tính tại kích thước dữ liệu <strong className="font-mono text-cyan-400">N = {hoverN}</strong>
+              <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
+                Kéo thanh trượt hoặc rê chuột trên biểu đồ để xem số phép tính tại kích thước dữ liệu <strong className="font-mono text-cyan-700 dark:text-cyan-400">N = {hoverN}</strong>
               </p>
             </div>
 
             {/* Safety Zones Legend */}
             <div className="flex flex-wrap items-center gap-3 text-xs">
-              <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
-                <span className="w-2 h-2 rounded-full bg-emerald-400" /> Tuyệt vời: O(1), O(log N)
+              <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400" /> Tuyệt vời: O(1), O(log N)
               </span>
-              <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/30">
-                <span className="w-2 h-2 rounded-full bg-amber-400" /> Chấp nhận: O(N), O(N log N)
+              <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/30">
+                <span className="w-2 h-2 rounded-full bg-amber-500 dark:bg-amber-400" /> Chấp nhận: O(N), O(N log N)
               </span>
-              <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/30">
-                <span className="w-2 h-2 rounded-full bg-rose-400" /> Nguy hiểm: O(N²), O(2^N)
+              <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-700 dark:text-rose-400 border border-rose-500/30">
+                <span className="w-2 h-2 rounded-full bg-rose-500 dark:bg-rose-400" /> Nguy hiểm: O(N²), O(2^N)
               </span>
             </div>
           </div>
 
           {/* SVG Chart Container */}
-          <div className="relative w-full overflow-hidden bg-slate-950/80 rounded-2xl border border-slate-800 p-2 sm:p-4 shadow-inner">
+          <div className="relative w-full overflow-hidden bg-slate-50 dark:bg-slate-950/80 rounded-2xl border border-slate-200 dark:border-slate-800 p-2 sm:p-4 shadow-inner">
             <svg
               viewBox={`0 0 ${chartW} ${chartH}`}
               className="w-full h-auto cursor-crosshair select-none"
@@ -339,14 +339,14 @@ export default function CheatsheetPage() {
                     y1={toSvgY(yVal)}
                     x2={paddingL + innerW}
                     y2={toSvgY(yVal)}
-                    stroke="#334155"
+                    className="stroke-slate-300 dark:stroke-slate-700"
                     strokeWidth="1"
                     strokeDasharray="4 4"
                   />
                   <text
                     x={paddingL - 10}
                     y={toSvgY(yVal) + 4}
-                    fill="#64748b"
+                    className="fill-slate-500 dark:fill-slate-400"
                     fontSize="11"
                     textAnchor="end"
                     fontFamily="monospace"
@@ -363,13 +363,13 @@ export default function CheatsheetPage() {
                     y1={paddingT}
                     x2={toSvgX(xVal)}
                     y2={paddingT + innerH}
-                    stroke="#1e293b"
+                    className="stroke-slate-200 dark:stroke-slate-800"
                     strokeWidth="1"
                   />
                   <text
                     x={toSvgX(xVal)}
                     y={paddingT + innerH + 20}
-                    fill="#64748b"
+                    className="fill-slate-500 dark:fill-slate-400"
                     fontSize="11"
                     textAnchor="middle"
                     fontFamily="monospace"
@@ -383,7 +383,7 @@ export default function CheatsheetPage() {
               <text
                 x={paddingL + 8}
                 y={paddingT - 10}
-                fill="#94a3b8"
+                className="fill-slate-600 dark:fill-slate-400"
                 fontSize="11"
                 fontWeight="bold"
                 textAnchor="start"
@@ -393,7 +393,7 @@ export default function CheatsheetPage() {
               <text
                 x={paddingL + innerW}
                 y={paddingT + innerH + 34}
-                fill="#94a3b8"
+                className="fill-slate-600 dark:fill-slate-400"
                 fontSize="11"
                 fontWeight="bold"
                 textAnchor="end"
@@ -490,15 +490,13 @@ export default function CheatsheetPage() {
                       width={tooltipW}
                       height={tooltipH}
                       rx={10}
-                      fill="#090d16"
-                      fillOpacity="0.92"
-                      stroke="#334155"
+                      className="fill-white/95 dark:fill-[#090d16]/92 stroke-slate-300 dark:stroke-slate-700"
                       strokeWidth="1"
                     />
                     <text
                       x={boxX + 10}
                       y={boxY + 17}
-                      fill="#38bdf8"
+                      className="fill-cyan-700 dark:fill-sky-400"
                       fontSize="11"
                       fontWeight="bold"
                       fontFamily="monospace"
@@ -511,7 +509,7 @@ export default function CheatsheetPage() {
                         <text
                           x={boxX + 22}
                           y={boxY + 33 + idx * 16}
-                          fill="#cbd5e1"
+                          className="fill-slate-700 dark:fill-slate-300"
                           fontSize="10"
                           fontFamily="monospace"
                         >
@@ -563,13 +561,13 @@ export default function CheatsheetPage() {
                   setHoverN(1);
                 }}
                 title="Đưa N về 1"
-                className="p-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer shrink-0"
+                className="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/80 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 cursor-pointer shrink-0"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
               </button>
 
-              <span className="text-xs font-semibold text-slate-300 shrink-0">
-                N = <strong className="text-cyan-400 font-mono text-sm">{hoverN}</strong>
+              <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 shrink-0">
+                N = <strong className="text-cyan-700 dark:text-cyan-400 font-mono text-sm">{hoverN}</strong>
               </span>
               <input
                 type="range"
@@ -580,7 +578,7 @@ export default function CheatsheetPage() {
                   setIsAutoPlayingN(false);
                   setHoverN(parseInt(e.target.value));
                 }}
-                className="flex-1 min-w-[120px] accent-cyan-400 h-1.5 bg-slate-800 rounded-lg cursor-pointer"
+                className="flex-1 min-w-[120px] accent-cyan-500 dark:accent-cyan-400 h-1.5 bg-slate-200 dark:bg-slate-800 rounded-lg cursor-pointer"
               />
             </div>
 
@@ -596,8 +594,8 @@ export default function CheatsheetPage() {
                     onMouseLeave={() => setHoveredCurveId(null)}
                     className={`px-2.5 py-1 rounded-lg text-xs font-semibold font-mono flex items-center gap-1.5 transition-all cursor-pointer ${
                       isActive
-                        ? "bg-slate-800 text-white border border-slate-700 shadow-sm hover:border-slate-500"
-                        : "bg-slate-900/40 text-slate-500 border border-slate-800/80 opacity-50"
+                        ? "bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 shadow-sm hover:border-slate-400 dark:hover:border-slate-500"
+                        : "bg-slate-50 dark:bg-slate-900/40 text-slate-400 dark:text-slate-500 border border-slate-200 dark:border-slate-800/80 opacity-60"
                     }`}
                   >
                     <span className="w-2 h-2 rounded-full" style={{ backgroundColor: curve.stroke }} />
@@ -624,27 +622,27 @@ export default function CheatsheetPage() {
                   onMouseLeave={() => setHoveredCurveId(null)}
                   className={`rounded-2xl border p-3.5 space-y-2 transition-colors cursor-default ${
                     isHighlighted
-                      ? "bg-slate-900 border-cyan-500/60 shadow-lg shadow-cyan-500/10"
+                      ? "bg-white dark:bg-slate-900 border-cyan-500/60 shadow-lg shadow-cyan-500/10"
                       : isExploding
-                      ? "bg-rose-950/20 border-rose-500/40"
-                      : "border-slate-800/80 bg-slate-950/60 hover:border-slate-700"
+                      ? "bg-rose-50 dark:bg-rose-950/20 border-rose-300 dark:border-rose-500/40"
+                      : "border-slate-200 dark:border-slate-800/80 bg-slate-50 dark:bg-slate-950/60 hover:border-slate-300 dark:hover:border-slate-700"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1">
-                    <span className="text-[11px] font-semibold text-slate-400 truncate">{curve.label}</span>
+                    <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 truncate">{curve.label}</span>
                     <span className={`text-xs font-bold font-mono shrink-0 ${curve.color}`}>{curve.math}</span>
                   </div>
                   <div className="flex items-baseline justify-between gap-1">
-                    <div className="text-lg font-black text-white font-mono truncate">
+                    <div className="text-lg font-black text-slate-900 dark:text-white font-mono truncate">
                       {curve.formatValue(hoverN)}
                     </div>
                     {isExploding && (
-                      <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-rose-500/20 text-rose-400 animate-pulse shrink-0">
+                      <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-rose-500/15 text-rose-600 dark:text-rose-400 animate-pulse shrink-0">
                         Bùng nổ
                       </span>
                     )}
                   </div>
-                  <div className="w-full h-1.5 rounded-full bg-slate-900 overflow-hidden">
+                  <div className="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-900 overflow-hidden">
                     <div
                       className="h-full rounded-full transition-all duration-200"
                       style={{ width: `${barPct}%`, backgroundColor: curve.stroke }}
@@ -661,15 +659,15 @@ export default function CheatsheetPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.14 }}
-          className="rounded-3xl border border-slate-800 bg-slate-900/70 backdrop-blur-md p-6 sm:p-8 space-y-6"
+          className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 backdrop-blur-md p-6 sm:p-8 space-y-6 shadow-sm dark:shadow-none"
         >
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-6">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-6">
             <div>
-              <h2 className="text-xl font-bold text-white flex items-center gap-2">
-                <Database className="w-5 h-5 text-amber-400" />
+              <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <Database className="w-5 h-5 text-amber-500 dark:text-amber-400" />
                 <span>Bảng Ma Trận Hiệu Năng {ALGORITHMS.length} Thuật Toán</span>
               </h2>
-              <p className="text-xs text-slate-400 mt-1">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                 Hiển thị {filteredAlgorithms.length} / {ALGORITHMS.length} thuật toán theo bộ lọc
               </p>
             </div>
@@ -682,14 +680,14 @@ export default function CheatsheetPage() {
                 placeholder="Tìm theo tên thuật toán..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-10 pr-4 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 transition-colors"
+                className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl pl-10 pr-4 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-amber-500 transition-colors"
               />
             </div>
           </div>
 
           {/* Quick Filters */}
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold text-slate-400 flex items-center gap-1 mr-2">
+            <span className="text-xs font-semibold text-slate-600 dark:text-slate-400 flex items-center gap-1 mr-2">
               <Filter className="w-3.5 h-3.5" /> Lọc Big-O:
             </span>
             {["all", "O(1)", "O(log N)", "O(N)", "O(N log N)", "O(N²)", "O(Advanced)"].map((tier) => {
@@ -699,13 +697,13 @@ export default function CheatsheetPage() {
                   key={tier}
                   onClick={() => setSelectedComplexityTier(tier)}
                   className={`relative px-3 py-1 rounded-lg text-xs font-semibold font-mono transition-colors cursor-pointer ${
-                    active ? "text-slate-950 font-bold" : "bg-slate-950 text-slate-400 hover:text-white border border-slate-800"
+                    active ? "text-slate-950 font-bold" : "bg-slate-100 dark:bg-slate-950 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800"
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="cheatsheet-tier-pill"
-                      className="absolute inset-0 bg-amber-500 rounded-lg shadow-sm shadow-amber-500/20 -z-0"
+                      className="absolute inset-0 bg-amber-400 dark:bg-amber-500 rounded-lg shadow-sm shadow-amber-500/20 -z-0"
                       transition={{ type: "spring", stiffness: 400, damping: 30 }}
                     />
                   )}
@@ -717,15 +715,15 @@ export default function CheatsheetPage() {
 
           {/* Category Pills */}
           <div className="flex flex-wrap items-center gap-1.5 pb-2">
-            <span className="text-xs font-semibold text-slate-400 mr-2">Danh mục:</span>
+            <span className="text-xs font-semibold text-slate-600 dark:text-slate-400 mr-2">Danh mục:</span>
             {CATEGORIES.map((cat) => (
               <button
                 key={cat.id}
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all whitespace-nowrap cursor-pointer ${
                   selectedCategory === cat.id
-                    ? "bg-slate-800 text-cyan-400 border border-slate-700 font-semibold"
-                    : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/40"
+                    ? "bg-cyan-50 dark:bg-slate-800 text-cyan-700 dark:text-cyan-400 border border-cyan-300 dark:border-slate-700 font-semibold"
+                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/40"
                 }`}
               >
                 {cat.name.replace(/\s*\([^)]*\)/g, "")} ({cat.count})
@@ -734,10 +732,10 @@ export default function CheatsheetPage() {
           </div>
 
           {/* Table Container */}
-          <div className="overflow-x-auto rounded-2xl border border-slate-800">
+          <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-slate-950/90 text-slate-400 font-semibold uppercase tracking-wider text-[11px] border-b border-slate-800">
+                <tr className="bg-slate-100 dark:bg-slate-950/90 text-slate-600 dark:text-slate-400 font-semibold uppercase tracking-wider text-[11px] border-b border-slate-200 dark:border-slate-800">
                   <th className="py-3.5 px-4">Thuật toán</th>
                   <th className="py-3.5 px-4">Thời gian Tốt nhất</th>
                   <th className="py-3.5 px-4">Thời gian Trung bình</th>
@@ -747,18 +745,18 @@ export default function CheatsheetPage() {
                   <th className="py-3.5 px-4 text-right">Mô phỏng</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/80">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800/80">
                 {filteredAlgorithms.map((alg) => (
                   <tr
                     key={alg.id}
-                    className="hover:bg-slate-800/40 transition-colors group"
+                    className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors group"
                   >
                     {/* Algorithm Name & Category */}
                     <td className="py-3.5 px-4">
-                      <div className="font-bold text-white text-sm group-hover:text-emerald-400 transition-colors">
+                      <div className="font-bold text-slate-900 dark:text-white text-sm group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
                         {alg.name}
                       </div>
-                      <div className="text-[11px] text-slate-400 capitalize">
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400 capitalize">
                         {alg.category}
                       </div>
                     </td>
@@ -786,7 +784,7 @@ export default function CheatsheetPage() {
 
                     {/* Space */}
                     <td className="py-3.5 px-4 whitespace-nowrap">
-                      <span className="inline-block px-2 py-0.5 rounded font-mono bg-slate-950 text-slate-300 border border-slate-800 text-[11px] whitespace-nowrap">
+                      <span className="inline-block px-2 py-0.5 rounded font-mono bg-slate-100 dark:bg-slate-950 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 text-[11px] whitespace-nowrap">
                         {alg.complexity.space}
                       </span>
                     </td>
@@ -796,7 +794,7 @@ export default function CheatsheetPage() {
                       <div className="flex items-center justify-center gap-1.5 flex-nowrap">
                         {alg.properties?.stable && (
                           <span
-                            className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 whitespace-nowrap"
+                            className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 whitespace-nowrap"
                             title="Ổn định (Stable): Bảo tồn thứ tự tương đối của các phần tử bằng nhau"
                           >
                             Stable
@@ -804,14 +802,14 @@ export default function CheatsheetPage() {
                         )}
                         {alg.properties?.inPlace && (
                           <span
-                            className="px-2 py-0.5 rounded text-[10px] font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/30 whitespace-nowrap"
+                            className="px-2 py-0.5 rounded text-[10px] font-semibold bg-blue-500/10 text-blue-700 dark:text-blue-400 border border-blue-500/30 whitespace-nowrap"
                             title="Tại chỗ (In-Place): Không yêu cầu thêm mảng phụ đáng kể"
                           >
                             In-place
                           </span>
                         )}
                         {!alg.properties?.stable && !alg.properties?.inPlace && (
-                          <span className="text-slate-600 font-mono">—</span>
+                          <span className="text-slate-400 dark:text-slate-600 font-mono">—</span>
                         )}
                       </div>
                     </td>
@@ -820,7 +818,7 @@ export default function CheatsheetPage() {
                     <td className="py-3.5 px-4 text-right whitespace-nowrap">
                       <Link
                         href={`/learn/${alg.id}`}
-                        className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-emerald-500/10 hover:bg-emerald-500 hover:text-slate-950 text-emerald-400 font-semibold border border-emerald-500/30 transition-all text-xs whitespace-nowrap"
+                        className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-emerald-500/10 hover:bg-emerald-500 hover:text-white dark:hover:text-slate-950 text-emerald-700 dark:text-emerald-400 font-semibold border border-emerald-500/30 transition-all text-xs whitespace-nowrap"
                       >
                         <span>Xem</span>
                         <ArrowRight className="w-3.5 h-3.5 shrink-0" />
@@ -847,17 +845,17 @@ export default function CheatsheetPage() {
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.4, delay: 0 }}
             whileHover={{ y: -5 }}
-            className="group relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/70 hover:border-emerald-500/50 hover:shadow-[0_12px_32px_-8px_rgba(16,185,129,0.25)] p-5 space-y-3 transition-colors duration-300"
+            className="group relative overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 hover:border-emerald-500/50 hover:shadow-[0_12px_32px_-8px_rgba(16,185,129,0.2)] p-5 space-y-3 transition-colors duration-300 shadow-sm dark:shadow-none"
           >
             <div className="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-emerald-500 via-teal-400 to-transparent opacity-60 group-hover:opacity-100 transition-opacity" />
-            <div className="flex items-center gap-2 text-emerald-400 font-bold text-sm">
+            <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-bold text-sm">
               <Sparkles className="w-4 h-4 group-hover:scale-110 transition-transform" />
               <span>Quy Tắc Cộng & Nhân</span>
             </div>
-            <p className="text-xs sm:text-[13px] text-slate-300 leading-relaxed">
-              Nếu 2 thao tác chạy tuần tự: <code className="px-1.5 py-0.5 rounded bg-slate-950 border border-slate-800 text-emerald-400 font-mono text-[11px]">O(A + B) = max(O(A), O(B))</code>.
-              Nếu 2 vòng lặp lồng nhau: <code className="px-1.5 py-0.5 rounded bg-slate-950 border border-slate-800 text-emerald-400 font-mono text-[11px]">O(A × B)</code>.
-              Luôn triệt tiêu hằng số (<code className="px-1.5 py-0.5 rounded bg-slate-950 border border-slate-800 text-emerald-400 font-mono text-[11px]">O(2N) → O(N)</code>).
+            <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed">
+              Nếu 2 thao tác chạy tuần tự: <code className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-emerald-700 dark:text-emerald-400 font-mono text-[11px]">O(A + B) = max(O(A), O(B))</code>.
+              Nếu 2 vòng lặp lồng nhau: <code className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-emerald-700 dark:text-emerald-400 font-mono text-[11px]">O(A × B)</code>.
+              Luôn triệt tiêu hằng số (<code className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-emerald-700 dark:text-emerald-400 font-mono text-[11px]">O(2N) → O(N)</code>).
             </p>
           </motion.div>
 
@@ -867,16 +865,16 @@ export default function CheatsheetPage() {
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.4, delay: 0.08 }}
             whileHover={{ y: -5 }}
-            className="group relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/70 hover:border-amber-500/50 hover:shadow-[0_12px_32px_-8px_rgba(245,158,11,0.25)] p-5 space-y-3 transition-colors duration-300"
+            className="group relative overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 hover:border-amber-500/50 hover:shadow-[0_12px_32px_-8px_rgba(245,158,11,0.2)] p-5 space-y-3 transition-colors duration-300 shadow-sm dark:shadow-none"
           >
             <div className="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-amber-500 via-orange-400 to-transparent opacity-60 group-hover:opacity-100 transition-opacity" />
-            <div className="flex items-center gap-2 text-amber-400 font-bold text-sm">
+            <div className="flex items-center gap-2 text-amber-700 dark:text-amber-400 font-bold text-sm">
               <Cpu className="w-4 h-4 group-hover:scale-110 transition-transform" />
               <span>Không Gian Bộ Nhớ (Space)</span>
             </div>
-            <p className="text-xs sm:text-[13px] text-slate-300 leading-relaxed">
+            <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed">
               Tính cả Stack Frame của các hàm đệ quy (Call Stack). Ví dụ DFS trên cây nhị phân lệch có thể tốn{" "}
-              <code className="px-1.5 py-0.5 rounded bg-slate-950 border border-slate-800 text-amber-400 font-mono text-[11px]">O(N)</code>{" "}
+              <code className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-amber-700 dark:text-amber-400 font-mono text-[11px]">O(N)</code>{" "}
               bộ nhớ Stack dù không cấp phát mảng phụ.
             </p>
           </motion.div>
@@ -887,23 +885,23 @@ export default function CheatsheetPage() {
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.4, delay: 0.16 }}
             whileHover={{ y: -5 }}
-            className="group relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/70 hover:border-cyan-500/50 hover:shadow-[0_12px_32px_-8px_rgba(6,182,212,0.25)] p-5 space-y-3 transition-colors duration-300"
+            className="group relative overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 hover:border-cyan-500/50 hover:shadow-[0_12px_32px_-8px_rgba(6,182,212,0.2)] p-5 space-y-3 transition-colors duration-300 shadow-sm dark:shadow-none"
           >
             <div className="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-cyan-500 via-blue-400 to-transparent opacity-60 group-hover:opacity-100 transition-opacity" />
-            <div className="flex items-center gap-2 text-cyan-400 font-bold text-sm">
+            <div className="flex items-center gap-2 text-cyan-700 dark:text-cyan-400 font-bold text-sm">
               <ShieldAlert className="w-4 h-4 group-hover:scale-110 transition-transform" />
               <span>Mẹo Phỏng Vấn Big Tech</span>
             </div>
-            <p className="text-xs sm:text-[13px] text-slate-300 leading-relaxed">
-              Khi thấy <code className="px-1.5 py-0.5 rounded bg-slate-950 border border-slate-800 text-cyan-400 font-mono text-[11px]">N ≤ 20</code>: nghĩ tới Quay lui{" "}
-              <code className="px-1.5 py-0.5 rounded bg-slate-950 border border-slate-800 text-cyan-400 font-mono text-[11px]">O(2^N)</code> hoặc{" "}
-              <code className="px-1.5 py-0.5 rounded bg-slate-950 border border-slate-800 text-cyan-400 font-mono text-[11px]">O(N!)</code>.{" "}
-              Khi <code className="px-1.5 py-0.5 rounded bg-slate-950 border border-slate-800 text-cyan-400 font-mono text-[11px]">N ≤ 10⁵</code>: cần nghiệm{" "}
-              <code className="px-1.5 py-0.5 rounded bg-slate-950 border border-slate-800 text-cyan-400 font-mono text-[11px]">O(N)</code> hoặc{" "}
-              <code className="px-1.5 py-0.5 rounded bg-slate-950 border border-slate-800 text-cyan-400 font-mono text-[11px]">O(N log N)</code>.{" "}
-              Khi <code className="px-1.5 py-0.5 rounded bg-slate-950 border border-slate-800 text-cyan-400 font-mono text-[11px]">N ≥ 10⁹</code>: chỉ có thể là{" "}
-              <code className="px-1.5 py-0.5 rounded bg-slate-950 border border-slate-800 text-cyan-400 font-mono text-[11px]">O(log N)</code> hoặc{" "}
-              <code className="px-1.5 py-0.5 rounded bg-slate-950 border border-slate-800 text-cyan-400 font-mono text-[11px]">O(1)</code>.
+            <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed">
+              Khi thấy <code className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-cyan-700 dark:text-cyan-400 font-mono text-[11px]">N ≤ 20</code>: nghĩ tới Quay lui{" "}
+              <code className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-cyan-700 dark:text-cyan-400 font-mono text-[11px]">O(2^N)</code> hoặc{" "}
+              <code className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-cyan-700 dark:text-cyan-400 font-mono text-[11px]">O(N!)</code>.{" "}
+              Khi <code className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-cyan-700 dark:text-cyan-400 font-mono text-[11px]">N ≤ 10⁵</code>: cần nghiệm{" "}
+              <code className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-cyan-700 dark:text-cyan-400 font-mono text-[11px]">O(N)</code> hoặc{" "}
+              <code className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-cyan-700 dark:text-cyan-400 font-mono text-[11px]">O(N log N)</code>.{" "}
+              Khi <code className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-cyan-700 dark:text-cyan-400 font-mono text-[11px]">N ≥ 10⁹</code>: chỉ có thể là{" "}
+              <code className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-cyan-700 dark:text-cyan-400 font-mono text-[11px]">O(log N)</code> hoặc{" "}
+              <code className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-cyan-700 dark:text-cyan-400 font-mono text-[11px]">O(1)</code>.
             </p>
           </motion.div>
         </div>
