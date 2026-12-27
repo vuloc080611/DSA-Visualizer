@@ -96,7 +96,7 @@ export function ControlPanel({
           if (Array.isArray(parsed)) {
             numbers = parsed.filter((n) => typeof n === "number");
           } else if (parsed.array && Array.isArray(parsed.array)) {
-            numbers = parsed.array.filter((n: any) => typeof n === "number");
+            numbers = parsed.array.filter((n: unknown): n is number => typeof n === "number");
           }
         } else {
           // CSV or TXT
@@ -116,8 +116,9 @@ export function ControlPanel({
         // Limit to max 25 for clear visualization
         const finalNumbers = numbers.slice(0, 25);
         setCustomArrayStr(finalNumbers.join(", "));
-      } catch (err: any) {
-        setInputError("Lỗi đọc tệp: " + (err.message || "Định dạng không hợp lệ"));
+      } catch (err: unknown) {
+        const message = err instanceof Error ? err.message : "Định dạng không hợp lệ";
+        setInputError("Lỗi đọc tệp: " + message);
       }
     };
     reader.readAsText(file);
@@ -152,8 +153,9 @@ export function ControlPanel({
       setInputError("");
       onCustomInput?.(numbers, parsedTarget);
       setShowCustomModal(false);
-    } catch (err: any) {
-      setInputError(err.message || "Dữ liệu nhập không hợp lệ.");
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : "Dữ liệu nhập không hợp lệ.";
+      setInputError(message);
     }
   };
 

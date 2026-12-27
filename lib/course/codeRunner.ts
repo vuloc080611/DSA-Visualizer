@@ -20,14 +20,14 @@ export interface JudgeRunResult {
   compileError?: string;
 }
 
-export function deepEqual(a: any, b: any): boolean {
+export function deepEqual(a: unknown, b: unknown): boolean {
   if (Object.is(a, b)) return true;
   if (a === null || b === null || typeof a !== typeof b) return false;
   if (typeof a !== "object") return false;
 
   if (Array.isArray(a) !== Array.isArray(b)) return false;
 
-  if (Array.isArray(a)) {
+  if (Array.isArray(a) && Array.isArray(b)) {
     if (a.length !== b.length) return false;
     for (let i = 0; i < a.length; i++) {
       if (!deepEqual(a[i], b[i])) return false;
@@ -35,29 +35,32 @@ export function deepEqual(a: any, b: any): boolean {
     return true;
   }
 
-  const keysA = Object.keys(a);
-  const keysB = Object.keys(b);
+  const objA = a as Record<string, unknown>;
+  const objB = b as Record<string, unknown>;
+  const keysA = Object.keys(objA);
+  const keysB = Object.keys(objB);
   if (keysA.length !== keysB.length) return false;
 
   for (const key of keysA) {
-    if (!Object.prototype.hasOwnProperty.call(b, key)) return false;
-    if (!deepEqual(a[key], b[key])) return false;
+    if (!Object.prototype.hasOwnProperty.call(objB, key)) return false;
+    if (!deepEqual(objA[key], objB[key])) return false;
   }
 
   return true;
 }
 
-function cloneValue(val: any): any {
+function cloneValue(val: unknown): unknown {
   if (val === null || typeof val !== "object") return val;
   if (Array.isArray(val)) return val.map(cloneValue);
-  const res: Record<string, any> = {};
-  for (const k of Object.keys(val)) {
-    res[k] = cloneValue(val[k]);
+  const obj = val as Record<string, unknown>;
+  const res: Record<string, unknown> = {};
+  for (const k of Object.keys(obj)) {
+    res[k] = cloneValue(obj[k]);
   }
   return res;
 }
 
-function formatVal(val: any): string {
+function formatVal(val: unknown): string {
   if (val === undefined) return "undefined";
   try {
     return JSON.stringify(val);
@@ -272,16 +275,16 @@ export function runCodeChallenge(userCode: string, spec: CodeChallengeSpec): Jud
   const results: TestCaseResult[] = [];
 
   const mockConsole = {
-    log: (...args: any[]) => {
+    log: (...args: unknown[]) => {
       if (logs.length < 40) {
         logs.push(args.map((a) => (typeof a === "object" ? formatVal(a) : String(a))).join(" "));
       }
     },
-    warn: (...args: any[]) => logs.push("[WARN] " + args.map(String).join(" ")),
-    error: (...args: any[]) => logs.push("[ERROR] " + args.map(String).join(" ")),
+    warn: (...args: unknown[]) => logs.push("[WARN] " + args.map(String).join(" ")),
+    error: (...args: unknown[]) => logs.push("[ERROR] " + args.map(String).join(" ")),
   };
 
-  let userFn: (...args: any[]) => any;
+  let userFn: (...args: unknown[]) => unknown;
 
   try {
     if (!IDENTIFIER_RE.test(spec.functionName)) {
@@ -293,15 +296,17 @@ export function runCodeChallenge(userCode: string, spec: CodeChallengeSpec): Jud
       ...RUNNER_BLOCKED_GLOBALS,
       `"use strict";\n${guarded}\nif (typeof ${spec.functionName} !== "function") { throw new Error("Không tìm thấy hàm '${spec.functionName}(...)'. Vui lòng giữ nguyên tên hàm mặc định."); }\nreturn ${spec.functionName};`
     );
-    userFn = factory(mockConsole, ...RUNNER_BLOCKED_GLOBALS.map(() => undefined));
-  } catch (err: any) {
+    userFn = factory(mockConsole, ...RUNNER_BLOCKED_GLOBALS.map(() => undefined)) as (
+      ...args: unknown[]
+    ) => unknown;
+  } catch (err: unknown) {
     return {
       allPassed: false,
       passedCount: 0,
       totalCount: spec.testCases.length,
       results: [],
       logs,
-      compileError: err?.message || String(err),
+      compileError: err instanceof Error ? err.message : String(err),
     };
   }
 
@@ -326,7 +331,7 @@ export function runCodeChallenge(userCode: string, spec: CodeChallengeSpec): Jud
         durationMs,
         isEdgeCase: tc.isEdgeCase,
       });
-    } catch (err: any) {
+    } catch (err: unknown) {
       const t1 = typeof performance !== "undefined" ? performance.now() : Date.now();
       results.push({
         name: tc.name,
@@ -334,7 +339,7 @@ export function runCodeChallenge(userCode: string, spec: CodeChallengeSpec): Jud
         inputDisplay: tc.inputArgs.map(formatVal).join(", "),
         expectedDisplay: formatVal(tc.expected),
         actualDisplay: "Runtime Error",
-        error: err?.message || String(err),
+        error: err instanceof Error ? err.message : String(err),
         durationMs: Math.max(0.01, Number((t1 - t0).toFixed(2))),
         isEdgeCase: tc.isEdgeCase,
       });

@@ -30,8 +30,9 @@ export default function LearnCourseOverviewPage() {
 
   useEffect(() => {
     setCompletedIds(getStoredCompletedAlgorithms());
-    const handleUpdate = (e: any) => {
-      setCompletedIds(e.detail || getStoredCompletedAlgorithms());
+    const handleUpdate = (e: Event) => {
+      const detail = (e as CustomEvent<string[] | undefined>).detail;
+      setCompletedIds(detail || getStoredCompletedAlgorithms());
     };
     window.addEventListener(EVENT_PROGRESS_UPDATED, handleUpdate);
     return () => window.removeEventListener(EVENT_PROGRESS_UPDATED, handleUpdate);

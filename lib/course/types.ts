@@ -34,8 +34,8 @@ export interface ConceptQuestion {
 
 export interface CodeTestCase {
   name: string;
-  inputArgs: any[];
-  expected: any;
+  inputArgs: unknown[];
+  expected: unknown;
   isEdgeCase?: boolean;
 }
 

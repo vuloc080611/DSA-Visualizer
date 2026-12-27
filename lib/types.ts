@@ -280,6 +280,29 @@ export interface AlgorithmCode {
   typescript: string;
 }
 
+export interface AlgorithmRunConfig {
+  array?: number[];
+  treeValues?: number[];
+  target?: number;
+  graph?: GraphData;
+  walls?: [number, number][];
+  start?: [number, number];
+  end?: [number, number];
+  rows?: number;
+  cols?: number;
+  startNode?: string;
+  action?: "insert" | "delete";
+  str?: string;
+  text?: string;
+  pattern?: string;
+  str1?: string;
+  str2?: string;
+  words?: string[];
+  n?: number;
+  capacity?: number;
+  [key: string]: unknown;
+}
+
 export interface Algorithm {
   id: string;
   name: string;
@@ -298,5 +321,5 @@ export interface Algorithm {
   defaultTreeValues?: number[];
   defaultTarget?: number;
   defaultGrid?: GridConfig;
-  generateSteps: (config?: any) => Step[];
+  generateSteps: (config?: AlgorithmRunConfig) => Step[];
 }

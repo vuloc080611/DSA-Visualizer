@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Download, Video, Camera, Check, AlertCircle, Sparkles, X } from "lucide-react";
+import { Video, Camera, Check, Sparkles, X } from "lucide-react";
 import { Step, Algorithm } from "@/lib/types";
 
 interface ExportModalProps {
@@ -145,7 +145,7 @@ export function ExportModal({
       a.click();
 
       setDownloadSuccess("Đã tải ảnh Snapshot PNG thành công!");
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
     } finally {
       setIsCapturing(false);
@@ -237,7 +237,7 @@ export function ExportModal({
       };
 
       drawFrame();
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
       setIsCapturing(false);
     }
