@@ -7,10 +7,7 @@ import {
   Clock,
   RotateCcw,
   Eye,
-  Share2,
   CheckCircle2,
-  XCircle,
-  Sparkles,
   Crown,
   HeartCrack,
 } from "lucide-react";

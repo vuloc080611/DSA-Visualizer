@@ -1,9 +1,8 @@
 "use client";
 
 import { useMemo } from "react";
-import { motion } from "framer-motion";
 import { Step } from "@/lib/types";
-import { ArrowDown, Layers, Sparkles, Award } from "lucide-react";
+import { Layers, Award } from "lucide-react";
 
 interface HeapCanvasProps {
   currentStep: Step;
@@ -18,7 +17,7 @@ interface HeapTreeNode {
 }
 
 export function HeapCanvas({ currentStep }: HeapCanvasProps) {
-  const heap = currentStep.heapArray || [];
+  const heap = useMemo(() => currentStep.heapArray || [], [currentStep.heapArray]);
   const highlights = currentStep.heapHighlightIndices || [];
   const swapping: number[] = currentStep.heapSwappingIndices ? [...currentStep.heapSwappingIndices] : [];
   const extracted = currentStep.heapExtractedValue;

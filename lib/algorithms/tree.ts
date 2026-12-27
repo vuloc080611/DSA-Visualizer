@@ -356,7 +356,7 @@ export function generateBSTSteps(
 
 export function generateAVLSteps(
   initialValues: number[] = [10, 20, 30, 40, 50, 25],
-  config?: { action?: "insert" | "delete"; target?: number }
+  _config?: { action?: "insert" | "delete"; target?: number }
 ): Step[] {
   const steps: Step[] = [];
   let root: TreeNodeData | null = null;

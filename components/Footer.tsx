@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Heart, Sparkles, GraduationCap } from "lucide-react";
+import { Heart, GraduationCap } from "lucide-react";
 
 export function Footer() {
   return (

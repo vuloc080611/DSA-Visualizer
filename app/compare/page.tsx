@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
-import Link from "next/link";
 import { ALGORITHMS } from "@/lib/algorithms";
 import { Step, Algorithm } from "@/lib/types";
 import { CompareCanvas } from "@/components/CompareCanvas";
@@ -24,11 +23,8 @@ import {
   Volume2,
   VolumeX,
   Trophy,
-  ArrowRight,
-  Zap,
   Upload,
   FileText,
-  Check,
   AlertCircle,
   Flag,
 } from "lucide-react";
@@ -66,7 +62,7 @@ export default function ComparePage() {
 
   // Playback state
   const [isPlaying, setIsPlaying] = useState(false);
-  const [speed, setSpeed] = useState(120);
+  const [speed] = useState(120);
   const [soundEnabled, setSoundEnabled] = useState(false);
   const rankCounterRef = useRef<number>(1);
 
@@ -108,12 +104,15 @@ export default function ComparePage() {
 
   // Keep latest refs to avoid circular useEffect dependencies
   const selectedIdsRef = useRef(selectedIds);
-  selectedIdsRef.current = selectedIds;
   const trackModeRef = useRef(trackMode);
-  trackModeRef.current = trackMode;
   const currentBaseArrayRef = useRef(currentBaseArray);
-  currentBaseArrayRef.current = currentBaseArray;
   const confettiFiredRef = useRef(false);
+
+  useEffect(() => {
+    selectedIdsRef.current = selectedIds;
+    trackModeRef.current = trackMode;
+    currentBaseArrayRef.current = currentBaseArray;
+  }, [selectedIds, trackMode, currentBaseArray]);
 
   const resetRaceWithArray = useCallback(
     (baseArr: number[], ids = selectedIdsRef.current, mode = trackModeRef.current) => {
@@ -147,7 +146,9 @@ export default function ComparePage() {
 
   // Race Loop: Advances all active racers concurrently without recreating racers dependencies every tick
   const soundEnabledRef = useRef(soundEnabled);
-  soundEnabledRef.current = soundEnabled;
+  useEffect(() => {
+    soundEnabledRef.current = soundEnabled;
+  }, [soundEnabled]);
 
   useEffect(() => {
     if (!isPlaying) return;
@@ -278,7 +279,7 @@ export default function ComparePage() {
           if (Array.isArray(parsed)) {
             numbers = parsed.filter((n) => typeof n === "number");
           } else if (parsed.array && Array.isArray(parsed.array)) {
-            numbers = parsed.array.filter((n: any) => typeof n === "number");
+            numbers = parsed.array.filter((n: unknown): n is number => typeof n === "number");
           }
         } else {
           // CSV or TXT
@@ -298,8 +299,9 @@ export default function ComparePage() {
         // Limit to max 40 numbers for optimal display
         const finalNumbers = numbers.slice(0, 40);
         setImportedArray(finalNumbers);
-      } catch (err: any) {
-        setImportError("Lỗi đọc tệp: " + (err.message || "Định dạng không hợp lệ"));
+      } catch (err: unknown) {
+        const message = err instanceof Error ? err.message : "Định dạng không hợp lệ";
+        setImportError("Lỗi đọc tệp: " + message);
       }
     };
     reader.readAsText(file);

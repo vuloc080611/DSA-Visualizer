@@ -138,10 +138,8 @@ export function generateDijkstraSteps(cfg?: GridConfig): Step[] {
   });
 
   let found = false;
-  let iterations = 0;
 
   while (pq.length > 0) {
-    iterations++;
 
     // Sort to extract minimum distance cell
     pq.sort((a, b) => a.d - b.d);

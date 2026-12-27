@@ -1,8 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Step, IntervalActivity } from "@/lib/types";
-import { Check, X, Clock, Calendar, CheckCircle2, AlertCircle } from "lucide-react";
+import { Step } from "@/lib/types";
+import { Check, X, Clock, Calendar } from "lucide-react";
 
 interface GreedyIntervalCanvasProps {
   currentStep: Step;

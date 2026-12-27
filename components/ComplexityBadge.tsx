@@ -9,7 +9,7 @@ interface ComplexityBadgeProps {
   className?: string;
 }
 
-export function ComplexityBadge({ label, value, type = "time", className }: ComplexityBadgeProps) {
+export function ComplexityBadge({ label, value, className }: ComplexityBadgeProps) {
   // Determine color based on big-O rating
   let colorClass = "bg-slate-100 text-slate-800 border-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700";
 

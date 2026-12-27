@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AlgorithmCode } from "@/lib/types";
-import { Copy, Check, Terminal, FileCode } from "lucide-react";
+import { Copy, Check, Terminal } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface CodePanelProps {

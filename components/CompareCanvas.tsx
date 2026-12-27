@@ -25,7 +25,6 @@ export function CompareCanvas({
   isFinished,
   isWinner = false,
   rank = null,
-  side,
   laneIndex = 0,
 }: CompareCanvasProps) {
   const array = currentStep.array || [];

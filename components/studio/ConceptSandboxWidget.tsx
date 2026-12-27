@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Cpu, TrendingUp, Layers, Compass, Award, ArrowRight, Play, RotateCcw, CheckCircle2 } from "lucide-react";
+import { Cpu, TrendingUp, Layers, Compass, Award, Play, RotateCcw, CheckCircle2 } from "lucide-react";
 
 interface ConceptSandboxWidgetProps {
   widgetType: "intro-roadmap" | "ram-adt" | "big-o-growth" | "recursion-stack" | "capstone-guide";

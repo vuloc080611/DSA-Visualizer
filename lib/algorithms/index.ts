@@ -32,20 +32,15 @@ import {
   generateFloydCycleSteps,
   DEFAULT_LINKED_LIST_VALUES,
 } from "./linkedList";
-import { generateValidParenthesesSteps, DEFAULT_PARENTHESES_STRING } from "./stackQueue";
-import {
-  generateKnapsackSteps,
-  generateDp1DSteps,
-  DEFAULT_KNAPSACK_ITEMS,
-  DEFAULT_KNAPSACK_CAPACITY,
-} from "./dp";
-import { generateNQueensSteps, DEFAULT_N_QUEENS_SIZE } from "./backtracking";
-import { generateTrieSteps, DEFAULT_TRIE_WORDS } from "./trie";
-import { generateKMPSteps, DEFAULT_KMP_TEXT, DEFAULT_KMP_PATTERN } from "./kmp";
-import { generateKruskalSteps, DEFAULT_KRUSKAL_GRAPH } from "./dsu";
-import { generateSegmentTreeSteps, DEFAULT_SEG_TREE_ARRAY } from "./segmentTree";
-import { generateTopologicalSortSteps, DEFAULT_DAG_GRAPH } from "./topologicalSort";
-import { generateLCSSteps, DEFAULT_LCS_STR1, DEFAULT_LCS_STR2 } from "./lcs";
+import { generateValidParenthesesSteps } from "./stackQueue";
+import { generateKnapsackSteps, generateDp1DSteps } from "./dp";
+import { generateNQueensSteps } from "./backtracking";
+import { generateTrieSteps } from "./trie";
+import { generateKMPSteps } from "./kmp";
+import { generateKruskalSteps } from "./dsu";
+import { generateSegmentTreeSteps } from "./segmentTree";
+import { generateTopologicalSortSteps } from "./topologicalSort";
+import { generateLCSSteps } from "./lcs";
 import { generateIntervalSchedulingSteps } from "./greedy";
 import { generateHashTableSteps, generateHashOpenAddressingSteps } from "./hashTable";
 import { generateMinHeapSteps } from "./heapOperations";

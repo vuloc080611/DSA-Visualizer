@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { Step, AlgorithmCategory, TreeNodeData } from "@/lib/types";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { GreedyIntervalCanvas } from "@/components/canvas/GreedyIntervalCanvas";
 import { HashTableCanvas } from "@/components/canvas/HashTableCanvas";
 import { HeapCanvas } from "@/components/canvas/HeapCanvas";
@@ -10,7 +10,6 @@ import { LinearOpsCanvas } from "@/components/canvas/LinearOpsCanvas";
 import {
   Sparkles,
   ArrowDown,
-  Activity,
   Flag,
   Target,
   Shuffle,
@@ -18,22 +17,16 @@ import {
   RotateCcw,
   Footprints,
   Compass,
-  Link2,
-  CornerDownLeft,
   CheckCircle2,
   XCircle,
-  Layers,
   Crown,
   Package,
   Undo2,
-  Table2,
   Calculator,
   AlertCircle,
   GitBranch,
   ArrowRight,
-  CornerDownRight,
   ListOrdered,
-  Check,
   CaseSensitive,
   Network,
   GitFork,
@@ -919,9 +912,9 @@ function PathfindingCanvas({
   const walls = currentStep.gridWalls || DEFAULT_GRID_WALLS;
 
   const currentCell = currentStep.currentCell;
-  const visitedCells = currentStep.visitedCells || [];
-  const frontierCells = currentStep.frontierCells || [];
-  const pathCells = currentStep.pathCells || [];
+  const visitedCells = useMemo(() => currentStep.visitedCells || [], [currentStep.visitedCells]);
+  const frontierCells = useMemo(() => currentStep.frontierCells || [], [currentStep.frontierCells]);
+  const pathCells = useMemo(() => currentStep.pathCells || [], [currentStep.pathCells]);
   const pathLength = currentStep.pathLength || 0;
   const pathFound = currentStep.pathFound || false;
   const cellMetrics = currentStep.cellMetrics;
@@ -2267,7 +2260,6 @@ function DsuCanvas({ currentStep }: { currentStep: Step }) {
   const graph = currentStep.graph;
   const edges = currentStep.dsuEdges || [];
   const components = currentStep.dsuComponents || {};
-  const activeEdge = currentStep.activeEdge;
   const mstWeight = currentStep.mstWeight ?? 0;
   const acceptedCount = currentStep.mstEdgesCount ?? 0;
   const totalNodes = graph?.nodes.length || 6;

@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import {
   Heart,
   Flame,
@@ -10,12 +9,10 @@ import {
   ArrowRight,
   ArrowLeftRight,
   CheckCircle2,
-  XCircle,
-  Sparkles,
   Flag,
   RotateCcw,
 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 
 interface ChallengeHUDProps {
   hearts: number;

@@ -64,26 +64,34 @@ export function VisualizerClient({
   const progress = useStudioProgress(lesson, initialStage);
   const playback = useVisualizerPlayback({ algorithm });
 
+  const {
+    hasLoadedProgress,
+    isLessonUnlocked,
+    stageProgress,
+    handleUpdateStage,
+  } = progress;
+  const { setIsPlaying, steps, currentStepIndex } = playback;
+
   const pausePlayback = useCallback(() => {
-    playback.setIsPlaying(false);
-  }, [playback.setIsPlaying]);
+    setIsPlaying(false);
+  }, [setIsPlaying]);
 
   const quiz = useVisualizerQuiz({
     algorithm,
-    steps: playback.steps,
-    currentStepIndex: playback.currentStepIndex,
+    steps,
+    currentStepIndex,
     onPausePlayback: pausePlayback,
   });
 
   const handleChallengeVictory = useCallback(() => {
-    progress.handleUpdateStage({ demoCompleted: true, practicePassed: true });
-  }, [progress.handleUpdateStage]);
+    handleUpdateStage({ demoCompleted: true, practicePassed: true });
+  }, [handleUpdateStage]);
 
   const challenge = useVisualizerChallenge({
     algorithm,
     lessonTitle: lesson.title,
-    steps: playback.steps,
-    currentStepIndex: playback.currentStepIndex,
+    steps,
+    currentStepIndex,
     setCurrentStepIndex: playback.setCurrentStepIndex,
     onRandomize: playback.handleRandomize,
     onVictory: handleChallengeVictory,
@@ -91,22 +99,22 @@ export function VisualizerClient({
 
   // Mark demoCompleted when user watches simulation to the final step
   useEffect(() => {
-    if (!progress.hasLoadedProgress || !progress.isLessonUnlocked || !algorithm) return;
+    if (!hasLoadedProgress || !isLessonUnlocked || !algorithm) return;
     if (
-      playback.steps.length > 1 &&
-      playback.currentStepIndex === playback.steps.length - 1 &&
-      !progress.stageProgress.demoCompleted
+      steps.length > 1 &&
+      currentStepIndex === steps.length - 1 &&
+      !stageProgress.demoCompleted
     ) {
-      progress.handleUpdateStage({ demoCompleted: true });
+      handleUpdateStage({ demoCompleted: true });
     }
   }, [
-    playback.currentStepIndex,
-    playback.steps.length,
-    progress.stageProgress.demoCompleted,
+    currentStepIndex,
+    steps.length,
+    stageProgress.demoCompleted,
     algorithm,
-    progress.hasLoadedProgress,
-    progress.isLessonUnlocked,
-    progress.handleUpdateStage,
+    hasLoadedProgress,
+    isLessonUnlocked,
+    handleUpdateStage,
   ]);
 
   const handleShare = () => {

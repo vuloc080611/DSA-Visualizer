@@ -1,7 +1,7 @@
 "use client";
 
 import { Step } from "@/lib/types";
-import { Info, GitCommit, ArrowLeftRight, Activity, Terminal } from "lucide-react";
+import { Info, ArrowLeftRight, Activity } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface StepDescriptionProps {
@@ -9,7 +9,7 @@ interface StepDescriptionProps {
   totalSteps: number;
 }
 
-export function StepDescription({ step, totalSteps }: StepDescriptionProps) {
+export function StepDescription({ step }: StepDescriptionProps) {
   return (
     <div className="w-full rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-3 transition-colors">
       {/* Header & Metrics */}

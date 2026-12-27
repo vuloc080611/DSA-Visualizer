@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Step } from "@/lib/types";
-import { Database, ArrowRight, AlertTriangle, Check, Search, Hash } from "lucide-react";
+import { ArrowRight, AlertTriangle, Hash } from "lucide-react";
 
 interface HashTableCanvasProps {
   currentStep: Step;

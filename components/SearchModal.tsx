@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { ALGORITHMS } from "@/lib/algorithms";
-import { Search, X, ArrowRight, CornerDownLeft } from "lucide-react";
+import { Search, X, ArrowRight } from "lucide-react";
 import { ComplexityBadge } from "./ComplexityBadge";
 
 interface SearchModalProps {

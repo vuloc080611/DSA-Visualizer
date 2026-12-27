@@ -9,7 +9,6 @@ import {
   Search,
   Network,
   Layers,
-  CheckCircle2,
   Sliders,
   GitFork,
   Compass,

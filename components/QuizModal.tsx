@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { QuizQuestion } from "@/lib/quiz";
 import { playQuizSound } from "@/lib/utils";
 import confetti from "canvas-confetti";
@@ -11,9 +11,7 @@ import {
   XCircle,
   HelpCircle,
   ArrowRight,
-  RotateCcw,
   Sparkles,
-  Award,
 } from "lucide-react";
 
 interface QuizModalProps {
@@ -37,7 +35,6 @@ export function QuizModal({
   streak,
   onAnswer,
   onContinue,
-  onClose,
 }: QuizModalProps) {
   const [selectedOption, setSelectedOption] = useState<"A" | "B" | "C" | "D" | null>(null);
   const [hasAnswered, setHasAnswered] = useState(false);
@@ -49,6 +46,33 @@ export function QuizModal({
     setHasAnswered(false);
     setIsCorrect(false);
   }, [question?.id]);
+
+  const handleOptionSelect = useCallback(
+    (optionId: "A" | "B" | "C" | "D") => {
+      if (hasAnswered || !question) return;
+
+      setSelectedOption(optionId);
+      setHasAnswered(true);
+
+      const correct = optionId === question.correctOptionId;
+      setIsCorrect(correct);
+
+      if (correct) {
+        playQuizSound("correct");
+        confetti({
+          particleCount: 50,
+          spread: 50,
+          origin: { y: 0.6 },
+          colors: ["#10b981", "#3b82f6", "#f59e0b"],
+        });
+        onAnswer(true, question.points);
+      } else {
+        playQuizSound("wrong");
+        onAnswer(false, 0);
+      }
+    },
+    [hasAnswered, question, onAnswer]
+  );
 
   // Keyboard navigation (A, B, C, D or 1, 2, 3, 4)
   useEffect(() => {
@@ -81,33 +105,9 @@ export function QuizModal({
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, question, hasAnswered, onContinue]);
+  }, [isOpen, question, hasAnswered, onContinue, handleOptionSelect]);
 
   if (!isOpen || !question) return null;
-
-  const handleOptionSelect = (optionId: "A" | "B" | "C" | "D") => {
-    if (hasAnswered) return;
-
-    setSelectedOption(optionId);
-    setHasAnswered(true);
-
-    const correct = optionId === question.correctOptionId;
-    setIsCorrect(correct);
-
-    if (correct) {
-      playQuizSound("correct");
-      confetti({
-        particleCount: 50,
-        spread: 50,
-        origin: { y: 0.6 },
-        colors: ["#10b981", "#3b82f6", "#f59e0b"],
-      });
-      onAnswer(true, question.points);
-    } else {
-      playQuizSound("wrong");
-      onAnswer(false, 0);
-    }
-  };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200">

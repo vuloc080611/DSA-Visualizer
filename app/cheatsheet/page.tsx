@@ -2,23 +2,15 @@
 
 import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { ALGORITHMS, CATEGORIES } from "@/lib/algorithms";
-import { Algorithm } from "@/lib/types";
 import {
   Search,
   Filter,
   ArrowRight,
   TrendingUp,
-  Sliders,
-  CheckCircle,
-  HelpCircle,
-  Info,
-  Layers,
-  ArrowDownUp,
   Cpu,
   Database,
-  ExternalLink,
   ShieldAlert,
   Sparkles,
   Play,

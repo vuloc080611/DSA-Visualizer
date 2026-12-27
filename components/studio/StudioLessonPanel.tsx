@@ -7,12 +7,10 @@ import {
   Lightbulb,
   ArrowRight,
   ArrowLeft,
-  RotateCcw,
   Code2,
   Cpu,
   Sparkles,
   CheckCircle2,
-  Layers,
   ChevronDown,
   ChevronUp,
 } from "lucide-react";
@@ -35,7 +33,6 @@ export function StudioLessonPanel({
   currentStepIndex,
   onStepChange,
   isOpen,
-  onToggle,
   isSidebarCollapsed = false,
   isCompleted = false,
   nextLesson = null,
@@ -44,7 +41,10 @@ export function StudioLessonPanel({
   const [isCodeExpanded, setIsCodeExpanded] = useState(true);
 
   const totalSteps = Math.max(1, steps.length);
-  const currentStep = steps[currentStepIndex] || { description: "Đang nạp dữ liệu..." };
+  const currentStep = useMemo(
+    () => steps[currentStepIndex] || { description: "Đang nạp dữ liệu..." },
+    [steps, currentStepIndex]
+  );
   const isFirstStep = currentStepIndex === 0;
   const isLastStep = currentStepIndex >= steps.length - 1;
 
@@ -289,7 +289,9 @@ export function StudioLessonPanel({
           <div className="flex items-center gap-1">
             <select
               value={selectedLang}
-              onChange={(e) => setSelectedLang(e.target.value as any)}
+              onChange={(e) =>
+                setSelectedLang(e.target.value as "pseudocode" | "python" | "cpp" | "typescript")
+              }
               className="text-[11px] font-mono bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-0.5 text-slate-700 dark:text-slate-300 focus:outline-none"
             >
               <option value="pseudocode">Mã giả</option>

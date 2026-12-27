@@ -7,7 +7,7 @@ import {
   PlaygroundGraphData,
   PlaygroundTreeNode,
 } from "@/lib/playground/types";
-import { ArrowRight, BarChart2, Box, Dot, Flag, Layers, Sparkles } from "lucide-react";
+import { ArrowRight, BarChart2, Box, Dot, Layers, Sparkles } from "lucide-react";
 
 interface PlaygroundVisualStageProps {
   frame: PlaygroundFrame;

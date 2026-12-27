@@ -7,8 +7,6 @@ import confetti from "canvas-confetti";
 import {
   ROADMAP_TIERS,
   TOTAL_ROADMAP_ALGORITHMS,
-  RoadmapTier,
-  RoadmapBadge,
   getStoredCompletedAlgorithms,
   toggleAlgorithmCompleted,
   resetRoadmapProgress,
@@ -23,14 +21,10 @@ import {
   Trophy,
   Sparkles,
   RotateCcw,
-  BookOpen,
   ArrowRight,
   Lock,
-  Unlock,
-  Gamepad2,
   Zap,
   Check,
-  ChevronRight,
   Flame,
   LayoutGrid,
   GitCommit,
@@ -38,9 +32,10 @@ import {
   ArrowDownUp,
   Network,
   Crown,
+  LucideIcon,
 } from "lucide-react";
 
-const BADGE_ICONS: Record<string, any> = {
+const BADGE_ICONS: Record<string, LucideIcon> = {
   Layers: Layers,
   ArrowDownUp: ArrowDownUp,
   Network: Network,
@@ -49,19 +44,18 @@ const BADGE_ICONS: Record<string, any> = {
 
 export default function RoadmapPage() {
   const [completedIds, setCompletedIds] = useState<string[]>([]);
-  const [isMounted, setIsMounted] = useState(false);
   const [viewMode, setViewMode] = useState<"timeline" | "grid">("timeline");
   const [activeTierFilter, setActiveTierFilter] = useState<number | "all">("all");
   const [showResetConfirm, setShowResetConfirm] = useState(false);
 
   // Load progress on mount and listen to storage updates
   useEffect(() => {
-    setIsMounted(true);
     setCompletedIds(getStoredCompletedAlgorithms());
 
-    const handleProgressUpdate = (e: any) => {
-      if (e.detail) {
-        setCompletedIds(e.detail);
+    const handleProgressUpdate = (e: Event) => {
+      const detail = (e as CustomEvent<string[] | undefined>).detail;
+      if (detail) {
+        setCompletedIds(detail);
       } else {
         setCompletedIds(getStoredCompletedAlgorithms());
       }
@@ -345,7 +339,7 @@ export default function RoadmapPage() {
         {/* ================= ROADMAP CONTENT ================= */}
         <div className="space-y-12">
           {ROADMAP_TIERS.filter((t) => activeTierFilter === "all" || activeTierFilter === t.tierNumber).map(
-            (tier, tierIdx) => {
+            (tier) => {
               const tierProgress = calculateTierProgress(tier.tierNumber, completedIds);
               const algorithms = getAlgorithmsForTier(tier);
               const IconComponent = BADGE_ICONS[tier.badge.icon] || Trophy;

@@ -79,7 +79,6 @@ export function runHeadToHeadBenchmark(
 
   try {
     const instrumented = instrumentPlaygroundCode(userCode);
-    // eslint-disable-next-line no-new-func
     const factory = new Function(
       "console",
       "__L",
