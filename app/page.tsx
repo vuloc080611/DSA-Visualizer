@@ -202,10 +202,10 @@ export default function HomePage() {
             >
               <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-cyan-500 to-blue-400 opacity-60 group-hover:opacity-100 transition-opacity" />
               <div className="flex items-center justify-between mb-1">
-                <span className="text-2xl sm:text-3xl font-black text-cyan-500 font-mono">3</span>
+                <span className="text-2xl sm:text-3xl font-black text-cyan-500 font-mono">4</span>
                 <Code2 className="w-5 h-5 text-cyan-500" />
               </div>
-              <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">C++, Python, TS</div>
+              <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">Java, C++, Python, TS</div>
             </motion.div>
 
             {/* Card 4: Bài học */}

@@ -28,7 +28,25 @@ export function cloneTree(node: TreeNodeData | null | undefined): TreeNodeData |
 }
 
 // Helper: Assign responsive (x, y) coordinates for SVG rendering
-export function layoutTree(
+export function layoutTree(root: TreeNodeData | null | undefined): TreeNodeData | null {
+  const laidOut = layoutByLevel(root);
+  if (!laidOut || laidOut.height! <= 5) return laidOut;
+
+  // Too deep to halve the spacing at every level: use the in-order position, which never overlaps.
+  const inOrder: TreeNodeData[] = [];
+  const visit = (node?: TreeNodeData | null) => {
+    if (!node) return;
+    visit(node.left);
+    inOrder.push(node);
+    visit(node.right);
+  };
+  visit(laidOut);
+  const gap = Math.min(60, 620 / (inOrder.length - 1));
+  inOrder.forEach((node, i) => (node.x = Math.round(350 + gap * (i - (inOrder.length - 1) / 2))));
+  return laidOut;
+}
+
+function layoutByLevel(
   node: TreeNodeData | null | undefined,
   x: number = 350,
   y: number = 45,
@@ -37,8 +55,8 @@ export function layoutTree(
 ): TreeNodeData | null {
   if (!node) return null;
   const nextSpread = Math.max(spread / 1.85, 24);
-  const leftLayout = layoutTree(node.left, x - spread, y + 60, level + 1, nextSpread);
-  const rightLayout = layoutTree(node.right, x + spread, y + 60, level + 1, nextSpread);
+  const leftLayout = layoutByLevel(node.left, x - spread, y + 60, level + 1, nextSpread);
+  const rightLayout = layoutByLevel(node.right, x + spread, y + 60, level + 1, nextSpread);
 
   const h = 1 + Math.max(getHeight(leftLayout), getHeight(rightLayout));
   const bf = getHeight(leftLayout) - getHeight(rightLayout);
@@ -335,9 +353,11 @@ export function generateBSTSteps(
   } else if (config?.action === "insert" && config.target !== undefined) {
     insertNode(config.target);
   } else {
-    // Default walkthrough demo: Search 40, then Delete 30 (demonstrating 2-child replacement!)
-    searchNode(40);
-    deleteNodeVal(30);
+    // Search for the last value inserted (a deep one), then delete a node with two children if there is one.
+    searchNode(initialValues.includes(40) ? 40 : initialValues[initialValues.length - 1]);
+    const hasTwoChildren = (node: TreeNodeData | null | undefined): TreeNodeData | null =>
+      !node ? null : hasTwoChildren(node.left) ?? hasTwoChildren(node.right) ?? (node.left && node.right ? node : null);
+    deleteNodeVal(hasTwoChildren(root)?.value ?? initialValues[0]);
   }
 
   steps.push({
@@ -592,12 +612,12 @@ export function generateTreeTraversalSteps(initialValues: number[] = [50, 30, 70
   for (const v of initialValues) {
     root = insertStatic(root, v);
   }
-  layoutTree(root);
+  root = layoutTree(root);
 
   steps.push({
     tree: cloneTree(root),
     description:
-      "Khởi tạo cây nhị phân hoàn chỉnh với 7 nút. Ta sẽ lần lượt minh họa phép duyệt In-Order (Trái → Gốc → Phải) và Pre-Order (Gốc → Trái → Phải).",
+      `Khởi tạo cây nhị phân tìm kiếm với ${new Set(initialValues).size} nút. Ta sẽ lần lượt minh họa phép duyệt In-Order (Trái → Gốc → Phải) và Pre-Order (Gốc → Trái → Phải).`,
     codeLine: 1,
     extraInfo: { "Phép duyệt": "In-Order (L → N → R)", "Kết quả": "[]" },
   });

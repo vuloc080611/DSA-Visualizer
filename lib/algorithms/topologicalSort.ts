@@ -17,6 +17,7 @@ export const DEFAULT_DAG_GRAPH: GraphData = {
     { from: "CS202", to: "CS301" },
     { from: "CS201", to: "CS302" },
   ],
+  directed: true,
 };
 
 export function generateTopologicalSortSteps(graph: GraphData = DEFAULT_DAG_GRAPH): Step[] {

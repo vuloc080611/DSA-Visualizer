@@ -36,7 +36,7 @@ function buildAdjacencyList(graph: GraphData): Map<string, string[]> {
   return adj;
 }
 
-export function generateBFSSteps(graph: GraphData = defaultGraphData, startNodeId: string = "A"): Step[] {
+export function generateBFSSteps(graph: GraphData = defaultGraphData, startNodeId: string = graph.nodes[0].id): Step[] {
   const steps: Step[] = [];
   const adj = buildAdjacencyList(graph);
   const visited = new Set<string>();
@@ -124,7 +124,7 @@ export function generateBFSSteps(graph: GraphData = defaultGraphData, startNodeI
   return steps;
 }
 
-export function generateDFSSteps(graph: GraphData = defaultGraphData, startNodeId: string = "A"): Step[] {
+export function generateDFSSteps(graph: GraphData = defaultGraphData, startNodeId: string = graph.nodes[0].id): Step[] {
   const steps: Step[] = [];
   const adj = buildAdjacencyList(graph);
   const visited = new Set<string>();
@@ -242,11 +242,12 @@ export const defaultBellmanFordGraph: GraphData = {
     { from: "D", to: "E", weight: 2 },
     { from: "C", to: "E", weight: 4 },
   ],
+  directed: true,
 };
 
 export function generateBellmanFordSteps(
   graph: GraphData = defaultBellmanFordGraph,
-  startNodeId: string = "S"
+  startNodeId: string = graph.nodes[0].id
 ): Step[] {
   const steps: Step[] = [];
   const V = graph.nodes.length;
@@ -320,10 +321,29 @@ export function generateBellmanFordSteps(
     }
   }
 
-  // Negative cycle check (Pass V)
+  // Pass V: any edge that still relaxes sits on, or behind, a negative cycle.
+  const stillRelaxes = graph.edges.find(
+    (e) => dist[e.from] !== Infinity && dist[e.from] + (e.weight ?? 1) < dist[e.to]
+  );
+  const visitedNodes = Object.keys(dist).filter((k) => dist[k] < Infinity);
+  if (stillRelaxes) {
+    const { from, to, weight = 1 } = stillRelaxes;
+    steps.push({
+      graph,
+      currentNode: to,
+      activeEdge: [from, to],
+      visitedNodes,
+      visitedEdges: [...relaxedEdges],
+      description: `CÓ CHU TRÌNH ÂM! Sau ${V - 1} vòng mà cạnh (${from} → ${to}) vẫn giảm được: ${dist[from]} + (${weight}) < ${dist[to]}. Đi vòng thêm thì khoảng cách giảm mãi, nên không tồn tại đường đi ngắn nhất.`,
+      codeLine: 12,
+      extraInfo: { "Chu trình âm": "Có", "Kết quả": "Không xác định" },
+    });
+    return steps;
+  }
+
   steps.push({
     graph,
-    visitedNodes: Object.keys(dist).filter((k) => dist[k] < Infinity),
+    visitedNodes,
     visitedEdges: [...relaxedEdges],
     description: `Hoàn tất kiểm tra vòng thứ ${V}: Không phát hiện chu trình âm! Kết quả đường đi ngắn nhất từ ${startNodeId}: ${formatDist()}.`,
     codeLine: 10,

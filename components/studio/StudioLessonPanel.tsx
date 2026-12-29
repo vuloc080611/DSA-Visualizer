@@ -3,6 +3,7 @@
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import { Algorithm, Step } from "@/lib/types";
+import { SyncedCode } from "@/components/studio/SyncedCode";
 import {
   Lightbulb,
   ArrowRight,
@@ -37,7 +38,6 @@ export function StudioLessonPanel({
   isCompleted = false,
   nextLesson = null,
 }: StudioLessonPanelProps) {
-  const [selectedLang, setSelectedLang] = useState<"pseudocode" | "python" | "cpp" | "typescript">("pseudocode");
   const [isCodeExpanded, setIsCodeExpanded] = useState(true);
 
   const totalSteps = Math.max(1, steps.length);
@@ -62,7 +62,7 @@ export function StudioLessonPanel({
 
   // Derive dynamic Step Title
   const stepTitle = useMemo(() => {
-    if (isLastStep) return "Thuật toán đã hoàn thành xuất sắc!";
+    if (isLastStep) return "Thuật toán đã chạy xong";
     if (isFirstStep) return `Khởi tạo thuật toán ${algorithm.name}`;
     if (currentStep.swapping && currentStep.swapping.length >= 2) {
       return `Hoán đổi cặp phần tử [${currentStep.swapping[0]}] ⇄ [${currentStep.swapping[1]}]`;
@@ -82,7 +82,7 @@ export function StudioLessonPanel({
   // Context-aware Pedagogical Tip / Callout
   const calloutTip = useMemo(() => {
     if (algorithm.category === "sorting") {
-      if (currentStep.swapping) {
+      if (currentStep.swapping && algorithm.properties?.inPlace) {
         return "Hoán đổi tại chỗ (In-Place) giúp thuật toán không phải cấp phát mảng phụ, tiết kiệm bộ nhớ O(1) Space.";
       }
       return "Với đầu vào nhỏ, hầu như thuật toán nào cũng nhanh. Sự chênh lệch giữa O(N²) và O(N log N) bùng nổ khi N vượt quá 10.000 phần tử.";
@@ -93,10 +93,10 @@ export function StudioLessonPanel({
       }
       return "Tìm kiếm tuyến tính O(N) không yêu cầu mảng phải sắp xếp trước, trong khi Binary Search O(log N) bắt buộc mảng phải có thứ tự.";
     }
-    if (algorithm.category === "graph") {
+    if (algorithm.id === "bfs" || algorithm.id === "dfs") {
       return "Hàng đợi FIFO trong BFS đảm bảo tìm được đường đi có số cạnh ít nhất, trong khi ngăn xếp LIFO trong DFS đi sâu nhất có thể trước khi quay lui.";
     }
-    if (algorithm.category === "tree") {
+    if (algorithm.id === "bst" || algorithm.id === "avl-tree") {
       return "Cây nhị phân tự cân bằng (AVL) đảm bảo chiều cao h luôn xấp xỉ 1.44 log2(N), ngăn chặn hiện tượng cây suy biến thành danh sách liên kết O(N).";
     }
     if (algorithm.category === "dp") {
@@ -114,60 +114,6 @@ export function StudioLessonPanel({
     if (nextStep?.pivot !== undefined) return "Tiếp: Chia phân hoạch →";
     return "Tiếp: Bước tiếp theo →";
   }, [isLastStep, steps, currentStepIndex]);
-
-  // Pseudocode generation
-  const pseudocodeLines = useMemo(() => {
-    if (selectedLang === "pseudocode") {
-      if (algorithm.category === "sorting") {
-        return [
-          "function sort(arr):",
-          "  for i = 0 to n - 1:",
-          "    for j = 0 to n - i - 1:",
-          "      if arr[j] > arr[j + 1]:",
-          "        swap(arr[j], arr[j + 1])",
-          "  return arr",
-        ];
-      }
-      if (algorithm.id === "binary-search") {
-        return [
-          "function binarySearch(arr, target):",
-          "  left = 0, right = n - 1",
-          "  while left <= right:",
-          "    mid = left + (right - left) // 2",
-          "    if arr[mid] == target: return mid",
-          "    else if arr[mid] < target: left = mid + 1",
-          "    else: right = mid - 1",
-          "  return -1",
-        ];
-      }
-      return [
-        `function ${algorithm.id.replace(/-/g, "_")}(data):`,
-        "  initialize state variables",
-        "  while conditions hold:",
-        "    process current element",
-        "    transition to next step",
-        "  return optimal result",
-      ];
-    }
-    const codeStr = algorithm.code[selectedLang] || "";
-    return codeStr.split("\n");
-  }, [selectedLang, algorithm]);
-
-  // Active line calculation
-  const activeLineIndex = useMemo(() => {
-    if (currentStep.codeLine !== undefined && currentStep.codeLine > 0) {
-      return currentStep.codeLine - 1;
-    }
-    if (isFirstStep) return 0;
-    if (isLastStep) return pseudocodeLines.length - 1;
-    if (currentStep.swapping && currentStep.swapping.length > 0) {
-      return Math.min(4, pseudocodeLines.length - 2);
-    }
-    if (currentStep.highlights && currentStep.highlights.length > 0) {
-      return Math.min(3, pseudocodeLines.length - 3);
-    }
-    return 1;
-  }, [currentStep, isFirstStep, isLastStep, pseudocodeLines.length]);
 
   if (!isOpen) return null;
 
@@ -276,64 +222,25 @@ export function StudioLessonPanel({
         )}
       </div>
 
-      {/* ================= 2. SYNCHRONIZED PSEUDOCODE ================= */}
+      {/* ================= 2. CODE IN SYNC WITH THE STEP ================= */}
       <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 overflow-hidden shadow-xs">
-        <div className="px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-          <div className="flex items-center gap-2">
+        <button
+          type="button"
+          onClick={() => setIsCodeExpanded((prev) => !prev)}
+          aria-expanded={isCodeExpanded}
+          className="w-full px-4 py-2.5 flex items-center justify-between cursor-pointer"
+        >
+          <span className="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-white">
             <Code2 className="w-4 h-4 text-[#e06c53]" />
-            <span className="text-xs font-bold text-slate-900 dark:text-white">
-              Mã giả & Code
-            </span>
-          </div>
-
-          <div className="flex items-center gap-1">
-            <select
-              value={selectedLang}
-              onChange={(e) =>
-                setSelectedLang(e.target.value as "pseudocode" | "python" | "cpp" | "typescript")
-              }
-              className="text-[11px] font-mono bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-0.5 text-slate-700 dark:text-slate-300 focus:outline-none"
-            >
-              <option value="pseudocode">Mã giả</option>
-              <option value="python">Python</option>
-              <option value="cpp">C++</option>
-              <option value="typescript">TypeScript</option>
-            </select>
-            <button
-              onClick={() => setIsCodeExpanded((prev) => !prev)}
-              className="p-1 rounded text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
-            >
-              {isCodeExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-            </button>
-          </div>
-        </div>
-
-        {isCodeExpanded && (
-          <div className="p-2 font-mono text-[11px] leading-relaxed overflow-x-auto bg-slate-950 text-slate-200 max-h-60 overflow-y-auto">
-            {pseudocodeLines.map((line, idx) => {
-              const isActive = idx === activeLineIndex;
-
-              return (
-                <div
-                  key={idx}
-                  className={`flex items-start px-2 py-0.5 rounded transition-colors ${
-                    isActive
-                      ? "bg-[#e06c53]/25 text-white font-bold border-l-2 border-[#e06c53]"
-                      : "text-slate-400 hover:bg-slate-900"
-                  }`}
-                >
-                  <span className="w-6 shrink-0 text-slate-600 select-none text-right pr-2">
-                    {idx + 1}
-                  </span>
-                  <span className="shrink-0 w-3 text-[#e06c53] font-bold">
-                    {isActive ? "▶" : " "}
-                  </span>
-                  <span className="whitespace-pre truncate">{line}</span>
-                </div>
-              );
-            })}
-          </div>
-        )}
+            Code đang chạy
+          </span>
+          {isCodeExpanded ? (
+            <ChevronUp className="w-3.5 h-3.5 text-slate-500" />
+          ) : (
+            <ChevronDown className="w-3.5 h-3.5 text-slate-500" />
+          )}
+        </button>
+        {isCodeExpanded && <SyncedCode algorithm={algorithm} step={currentStep} className="h-72" />}
       </div>
 
       {/* ================= 3. STEP METRICS & BIG-O SUMMARY ================= */}

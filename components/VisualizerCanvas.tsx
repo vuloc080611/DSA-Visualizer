@@ -380,6 +380,8 @@ function ArrayCanvas({
   );
 }
 
+const ARROW_COLORS = ["#94a3b8", "#06b6d4", "#10b981"];
+
 // ==================== GRAPH CANVAS (BFS / DFS) ====================
 function GraphCanvas({
   currentStep,
@@ -401,7 +403,8 @@ function GraphCanvas({
 
   const isEdgeVisited = (u: string, v: string) => {
     return visitedEdges.some(
-      ([from, to]) => (from === u && to === v) || (from === v && to === u)
+      ([from, to]) =>
+        (from === u && to === v) || (!graph.directed && from === v && to === u)
     );
   };
 
@@ -409,7 +412,7 @@ function GraphCanvas({
     if (!activeEdge) return false;
     return (
       (activeEdge[0] === u && activeEdge[1] === v) ||
-      (activeEdge[0] === v && activeEdge[1] === u)
+      (!graph.directed && activeEdge[0] === v && activeEdge[1] === u)
     );
   };
 
@@ -424,6 +427,26 @@ function GraphCanvas({
           viewBox="0 0 600 320"
           className="w-full max-w-2xl h-[260px] sm:h-[300px] overflow-visible"
         >
+          {graph.directed && (
+            <defs>
+              {ARROW_COLORS.map((color) => (
+                <marker
+                  key={color}
+                  id={`edge-arrow-${color.slice(1)}`}
+                  viewBox="0 0 10 10"
+                  refX="10"
+                  refY="5"
+                  markerWidth="11"
+                  markerHeight="11"
+                  markerUnits="userSpaceOnUse"
+                  orient="auto"
+                >
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill={color} />
+                </marker>
+              ))}
+            </defs>
+          )}
+
           {/* Edges */}
           {graph.edges.map((edge, idx) => {
             const fromNode = graph.nodes.find((n) => n.id === edge.from);
@@ -446,19 +469,29 @@ function GraphCanvas({
               strokeWidth = 3;
             }
 
-            const midX = (fromNode.x + toNode.x) / 2;
-            const midY = (fromNode.y + toNode.y) / 2;
+            // Stop the line at the rim of the target node so its arrowhead stays visible.
+            const length = Math.hypot(toNode.x - fromNode.x, toNode.y - fromNode.y) || 1;
+            const reach = graph.directed ? 1 - 23 / length : 1;
+            const endX = fromNode.x + (toNode.x - fromNode.x) * reach;
+            const endY = fromNode.y + (toNode.y - fromNode.y) * reach;
+            // A→B and B→A share one line, so each weight sits nearer to the node it leaves.
+            const hasReverse =
+              graph.directed && graph.edges.some((e) => e.from === edge.to && e.to === edge.from);
+            const labelAt = hasReverse ? 0.32 : 0.5;
+            const midX = fromNode.x + (toNode.x - fromNode.x) * labelAt;
+            const midY = fromNode.y + (toNode.y - fromNode.y) * labelAt;
 
             return (
               <g key={idx}>
                 <line
                   x1={fromNode.x}
                   y1={fromNode.y}
-                  x2={toNode.x}
-                  y2={toNode.y}
+                  x2={endX}
+                  y2={endY}
                   stroke={strokeColor}
                   strokeWidth={strokeWidth}
                   strokeDasharray={strokeDash}
+                  markerEnd={graph.directed ? `url(#edge-arrow-${strokeColor.slice(1)})` : undefined}
                   className={active ? "animate-laser" : "transition-all duration-300"}
                 />
                 {edge.weight !== undefined && (
@@ -536,7 +569,7 @@ function GraphCanvas({
                       fill="none"
                       stroke="#8b5cf6"
                       strokeWidth="2.5"
-                      className="animate-ping opacity-75"
+                      className="animate-ping [transform-box:fill-box] origin-center opacity-75"
                     />
                     <circle
                       cx={node.x}
@@ -546,7 +579,7 @@ function GraphCanvas({
                       stroke="#c084fc"
                       strokeWidth="1.5"
                       strokeDasharray="4 3"
-                      className="animate-spin opacity-50"
+                      className="animate-spin [transform-box:fill-box] origin-center opacity-50"
                     />
                   </>
                 )}
@@ -698,6 +731,7 @@ function flattenTree(node: TreeNodeData | null | undefined): { nodes: FlatNode[]
 function TreeCanvas({ currentStep }: { currentStep: Step }) {
   const tree = currentStep.tree;
   const { nodes, edges } = flattenTree(tree);
+  const canvasHeight = Math.max(320, ...nodes.map((n) => n.y + 45));
 
   const activeVal = currentStep.activeNodeValue;
   const unbalancedVal = currentStep.unbalancedNodeValue;
@@ -747,7 +781,7 @@ function TreeCanvas({ currentStep }: { currentStep: Step }) {
         </div>
       ) : (
         <div className="relative z-10 w-full flex justify-center">
-          <svg viewBox="0 0 700 320" className="w-full max-w-3xl h-[280px] sm:h-[320px] overflow-visible">
+          <svg viewBox={`0 0 700 ${canvasHeight}`} className="w-full max-w-3xl h-[280px] sm:h-[320px] overflow-visible">
             {/* Edges */}
             {edges.map((edge, idx) => {
               const isPath = highlights.has(edge.fromVal) && highlights.has(edge.toVal);
@@ -809,7 +843,7 @@ function TreeCanvas({ currentStep }: { currentStep: Step }) {
                       fill="none"
                       stroke={isUnbalanced ? "#f43f5e" : "#8b5cf6"}
                       strokeWidth="3"
-                      className="animate-ping opacity-60"
+                      className="animate-ping [transform-box:fill-box] origin-center opacity-60"
                     />
                   )}
 

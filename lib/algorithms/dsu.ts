@@ -215,8 +215,11 @@ export function generateKruskalSteps(graph: GraphData = DEFAULT_KRUSKAL_GRAPH): 
   }
 
   // Final summary
+  const isConnected = acceptedCount === n - 1;
   steps.push({
-    description: `🎉 HOÀN TẤT THUẬT TOÁN KRUSKAL & DSU! Cây khung nhỏ nhất (MST) kết nối toàn bộ ${n} đỉnh với tổng cộng ${acceptedCount} cạnh, tổng chi phí tối ưu là ${totalMSTWeight}.`,
+    description: isConnected
+      ? `🎉 HOÀN TẤT THUẬT TOÁN KRUSKAL & DSU! Cây khung nhỏ nhất (MST) kết nối toàn bộ ${n} đỉnh với tổng cộng ${acceptedCount} cạnh, tổng chi phí tối ưu là ${totalMSTWeight}.`
+      : `Đã xét hết cạnh nhưng chỉ chọn được ${acceptedCount}/${n - 1} cạnh: đồ thị không liên thông nên không có cây khung. Kết quả là một rừng khung gồm ${n - acceptedCount} cây, tổng trọng số ${totalMSTWeight}.`,
     codeLine: 14,
     graph,
     dsuEdges: edgeStatuses.map((e) => ({ ...e })),

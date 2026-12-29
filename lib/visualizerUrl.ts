@@ -1,4 +1,5 @@
-import type { Algorithm, AlgorithmCategory } from "@/lib/types";
+import type { Algorithm, AlgorithmCategory, GraphData } from "@/lib/types";
+import { decodeGraph, encodeGraph, graphRuleOf } from "@/lib/graphInput";
 import { checkArrayInput } from "@/lib/inputRules";
 
 type Cell = [number, number];
@@ -9,12 +10,19 @@ export interface VisualizerUrlState {
   walls?: Cell[];
   start?: Cell;
   end?: Cell;
+  graph?: GraphData;
+  startNode?: string;
   /** 0-based */
   step: number;
   autoplay: boolean;
 }
 
 const ARRAY_CATEGORIES: AlgorithmCategory[] = ["sorting", "searching", "array", "tree"];
+
+/** Some algorithms in these categories (segment tree) run a fixed example instead. */
+export const takesArrayInput = (algorithm: Algorithm) =>
+  ARRAY_CATEGORIES.includes(algorithm.category) &&
+  Boolean(algorithm.defaultArray ?? algorithm.defaultTreeValues);
 
 const sameList = (a?: number[], b?: number[]) => a?.join() === b?.join();
 const parseNumber = (raw: string | null) =>
@@ -35,7 +43,7 @@ export function encodeVisualizerState(
 ): string {
   const params = new URLSearchParams();
 
-  if (ARRAY_CATEGORIES.includes(algorithm.category)) {
+  if (takesArrayInput(algorithm)) {
     const defaults = algorithm.defaultArray ?? algorithm.defaultTreeValues;
     if (state.array && !sameList(state.array, defaults)) params.set("a", state.array.join(","));
     if (state.target !== undefined && state.target !== algorithm.defaultTarget) {
@@ -57,6 +65,15 @@ export function encodeVisualizerState(
     }
   }
 
+  const rule = graphRuleOf(algorithm.id);
+  if (rule && state.graph && algorithm.defaultGraph) {
+    const encoded = encodeGraph(state.graph);
+    if (encoded !== encodeGraph(algorithm.defaultGraph)) params.set("g", encoded);
+    if (rule.hasStart && state.startNode && state.startNode !== state.graph.nodes[0].id) {
+      params.set("s", state.startNode);
+    }
+  }
+
   if (state.step > 0) params.set("step", String(state.step + 1));
   return params.toString().replace(/%2C/g, ",");
 }
@@ -70,12 +87,18 @@ export function decodeVisualizerState(algorithm: Algorithm, search: string): Vis
     autoplay: params.get("play") === "1",
   };
 
-  if (ARRAY_CATEGORIES.includes(algorithm.category)) {
+  if (takesArrayInput(algorithm)) {
     const numbers = params.get("a")?.split(",").map(parseNumber);
     if (numbers?.every((n) => n !== undefined) && !checkArrayInput(numbers as number[], algorithm.id)) {
       state.array = numbers as number[];
     }
     state.target = parseNumber(params.get("t"));
+  }
+
+  if (graphRuleOf(algorithm.id)) {
+    state.graph = params.has("g") ? decodeGraph(params.get("g")!, algorithm.id) : undefined;
+    const start = params.get("s");
+    if ((state.graph ?? algorithm.defaultGraph)?.nodes.some((n) => n.id === start)) state.startNode = start!;
   }
 
   const grid = defaultGridOf(algorithm);

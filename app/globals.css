@@ -183,3 +183,14 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Presentation mode: only the lesson stays on screen. */
+[data-presenting] body > :not(main) {
+  display: none;
+}
+
+@media (min-width: 1024px) and (min-height: 800px) {
+  .presentation-canvas {
+    zoom: 1.25;
+  }
+}

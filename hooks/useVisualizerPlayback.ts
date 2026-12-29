@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from "react";
 import confetti from "canvas-confetti";
-import { Algorithm, Step } from "@/lib/types";
+import { Algorithm, GraphData, Step } from "@/lib/types";
 import {
   generateRandomArray,
   generateNearlySortedArray,
@@ -39,11 +39,15 @@ export function useVisualizerPlayback({
   const [gridEnd, setGridEnd] = useState<[number, number]>(
     algorithm?.defaultGrid?.end || [7, 20]
   );
+  const [graph, setGraph] = useState<GraphData | undefined>(algorithm?.defaultGraph);
+  const [startNode, setStartNode] = useState<string | undefined>(algorithm?.defaultGraph?.nodes[0].id);
   const [steps, setSteps] = useState<Step[]>([]);
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [speed, setSpeed] = useState(500);
   const [soundEnabled, setSoundEnabled] = useState(false);
+  // Steps wait for the address bar: running the sample first would jump to its last step and celebrate.
+  const [isUrlRead, setIsUrlRead] = useState(false);
   // Where a shared link asked to begin; cleared as soon as the learner changes the input.
   const entryRef = useRef({ step: 0, autoplay: false });
 
@@ -66,7 +70,8 @@ export function useVisualizerPlayback({
         array: activeArr,
         treeValues: activeArr,
         target: activeTgt,
-        graph: algorithm.defaultGraph,
+        graph,
+        startNode,
         walls: activeWalls,
         start: activeStart,
         end: activeEnd,
@@ -77,10 +82,10 @@ export function useVisualizerPlayback({
       setCurrentStepIndex(Math.min(entryRef.current.step, generated.length - 1));
       setIsPlaying(entryRef.current.autoplay);
     },
-    [algorithm, arrayData, target, gridWalls, gridStart, gridEnd]
+    [algorithm, arrayData, target, gridWalls, gridStart, gridEnd, graph, startNode]
   );
 
-  // Restore input and position from the address bar. Must stay above the effect that builds steps.
+  // Restore input and position from the address bar.
   useEffect(() => {
     if (!algorithm) return;
     const fromUrl = decodeVisualizerState(algorithm, window.location.search);
@@ -93,11 +98,15 @@ export function useVisualizerPlayback({
       setGridStart(fromUrl.start);
       setGridEnd(fromUrl.end);
     }
+    if (fromUrl.graph) setGraph(fromUrl.graph);
+    const nextStart = fromUrl.startNode ?? fromUrl.graph?.nodes[0].id;
+    if (nextStart) setStartNode(nextStart);
+    setIsUrlRead(true);
   }, [algorithm]);
 
   useEffect(() => {
-    initSteps();
-  }, [initSteps]);
+    if (isUrlRead) initSteps();
+  }, [initSteps, isUrlRead]);
 
   // Audio & Confetti trigger on step change
   useEffect(() => {
@@ -318,6 +327,12 @@ export function useVisualizerPlayback({
     [initSteps, target]
   );
 
+  const handleGraphInput = useCallback((nextGraph: GraphData, nextStart?: string) => {
+    entryRef.current = { step: 0, autoplay: false };
+    setGraph(nextGraph);
+    setStartNode(nextStart ?? nextGraph.nodes[0].id);
+  }, []);
+
   const currentStep = steps[currentStepIndex] || {
     description: "Đang tải dữ liệu thuật toán...",
   };
@@ -328,6 +343,8 @@ export function useVisualizerPlayback({
     gridWalls,
     gridStart,
     gridEnd,
+    graph,
+    startNode,
     steps,
     currentStep,
     currentStepIndex,
@@ -347,5 +364,6 @@ export function useVisualizerPlayback({
     handleNearlySorted,
     handleReversed,
     handleCustomInput,
+    handleGraphInput,
   };
 }

@@ -45,9 +45,12 @@ interface ControlPanelProps {
   onNearlySorted?: () => void;
   onReversed?: () => void;
   onCustomInput?: (array: number[], target?: number) => void;
+  currentArray?: number[];
   currentTarget?: number;
   /** Returns a message when the list cannot be visualized. */
   checkInput?: (numbers: number[]) => string | null;
+  onGraphInput?: () => void;
+  onGraphReset?: () => void;
 }
 
 export function ControlPanel({
@@ -70,12 +73,15 @@ export function ControlPanel({
   onNearlySorted,
   onReversed,
   onCustomInput,
+  currentArray,
   currentTarget,
   checkInput,
+  onGraphInput,
+  onGraphReset,
 }: ControlPanelProps) {
   const [showCustomModal, setShowCustomModal] = useState(false);
   const [customTab, setCustomTab] = useState<"manual" | "file">("manual");
-  const [customArrayStr, setCustomArrayStr] = useState("");
+  const [customArrayStr, setCustomArrayStr] = useState(currentArray?.join(", ") ?? "");
   const [uploadedFileName, setUploadedFileName] = useState("");
   const [customTargetStr, setCustomTargetStr] = useState(
     currentTarget !== undefined ? String(currentTarget) : ""
@@ -323,7 +329,7 @@ export function ControlPanel({
       </div>
 
       {/* Bottom Row: Data Generation Options */}
-      {category !== "graph" && (
+      {(onRandomize || onCustomInput || onGraphInput) && (
         <div className="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
           {category === "pathfinding" ? (
             <div className="flex flex-wrap items-center gap-2">
@@ -356,6 +362,30 @@ export function ControlPanel({
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   <span>Xóa tường</span>
+                </button>
+              )}
+            </div>
+          ) : category === "graph" ? (
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-medium text-slate-600 dark:text-slate-400">Đồ thị:</span>
+              <button
+                type="button"
+                onClick={onRandomize}
+                disabled={isPlaying}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-50 transition-colors border border-slate-200 dark:border-slate-700"
+              >
+                <Shuffle className="w-3.5 h-3.5 text-emerald-500" />
+                <span>Ngẫu nhiên</span>
+              </button>
+              {onGraphReset && (
+                <button
+                  type="button"
+                  onClick={onGraphReset}
+                  disabled={isPlaying}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-50 transition-colors border border-slate-200 dark:border-slate-700"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Về đồ thị mẫu</span>
                 </button>
               )}
             </div>
@@ -424,7 +454,11 @@ export function ControlPanel({
 
           {onCustomInput && (
             <button
-              onClick={() => setShowCustomModal(true)}
+              onClick={() => {
+                setCustomArrayStr(currentArray?.join(", ") ?? "");
+                setInputError("");
+                setShowCustomModal(true);
+              }}
               disabled={isPlaying}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 disabled:opacity-50 transition-colors border border-emerald-200 dark:border-emerald-800"
             >
@@ -432,20 +466,39 @@ export function ControlPanel({
               <span>{category === "tree" ? "Tùy chỉnh dãy số cây..." : "Tùy chỉnh mảng..."}</span>
             </button>
           )}
+
+          {onGraphInput && (
+            <button
+              type="button"
+              onClick={onGraphInput}
+              disabled={isPlaying}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 disabled:opacity-50 transition-colors border border-emerald-200 dark:border-emerald-800"
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5" />
+              <span>Nhập đồ thị của bạn...</span>
+            </button>
+          )}
         </div>
       )}
 
       {/* Custom Input Modal */}
       {showCustomModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs animate-in fade-in">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="custom-input-title"
+          onKeyDown={(e) => e.key === "Escape" && setShowCustomModal(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs animate-in fade-in"
+        >
           <div className="w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
-              <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <h3 id="custom-input-title" className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <SlidersHorizontal className="w-4 h-4 text-emerald-500" />
                 <span>Tùy chỉnh dữ liệu đầu vào</span>
               </h3>
               <button
                 onClick={() => setShowCustomModal(false)}
+                aria-label="Đóng"
                 className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-sm"
               >
                 ✕
@@ -482,15 +535,20 @@ export function ControlPanel({
             {customTab === "manual" ? (
               <div className="space-y-3">
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Nhập các số nguyên phân cách bằng dấu phẩy hoặc khoảng trắng (3 đến 20 phần tử).
+                  Nhập các số nguyên phân cách bằng dấu phẩy hoặc khoảng trắng (3 đến {category === "tree" ? 12 : MAX_ITEMS} phần tử).
                 </p>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    Các phần tử mảng:
+                  <label
+                    htmlFor="custom-array"
+                    className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1"
+                  >
+                    {category === "tree" ? "Các số chèn vào cây, theo thứ tự:" : "Các phần tử mảng:"}
                   </label>
                   <input
+                    id="custom-array"
                     type="text"
+                    autoFocus
                     placeholder="Ví dụ: 35, 12, 89, 45, 60, 23, 78"
                     value={customArrayStr}
                     onChange={(e) => setCustomArrayStr(e.target.value)}
@@ -531,10 +589,14 @@ export function ControlPanel({
 
             {(category === "searching" || category === "array") && (
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label
+                  htmlFor="custom-target"
+                  className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1"
+                >
                   Giá trị mục tiêu (Target):
                 </label>
                 <input
+                  id="custom-target"
                   type="number"
                   placeholder="Ví dụ: 45"
                   value={customTargetStr}
@@ -545,7 +607,7 @@ export function ControlPanel({
             )}
 
             {inputError && (
-              <p className="text-xs text-rose-500 font-medium flex items-center gap-1.5">
+              <p role="alert" className="text-xs text-rose-500 font-medium flex items-center gap-1.5">
                 <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                 <span>{inputError}</span>
               </p>

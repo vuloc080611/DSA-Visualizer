@@ -21,8 +21,11 @@ import { StageCodeJudgeView } from "@/components/studio/StageCodeJudgeView";
 import { ConceptSandboxWidget } from "@/components/studio/ConceptSandboxWidget";
 import { useStudioProgress } from "@/hooks/useStudioProgress";
 import { useVisualizerPlayback } from "@/hooks/useVisualizerPlayback";
-import { encodeVisualizerState } from "@/lib/visualizerUrl";
+import { encodeVisualizerState, takesArrayInput } from "@/lib/visualizerUrl";
 import { checkArrayInput } from "@/lib/inputRules";
+import { graphRuleOf, randomGraph } from "@/lib/graphInput";
+import { GraphInputDialog } from "@/components/GraphInputDialog";
+import { PresentationView } from "@/components/PresentationView";
 import { useVisualizerQuiz } from "@/hooks/useVisualizerQuiz";
 import { useVisualizerChallenge } from "@/hooks/useVisualizerChallenge";
 import {
@@ -43,6 +46,7 @@ import {
   Lock,
   Code2,
   Terminal,
+  Presentation,
   Play,
   Pause,
 } from "lucide-react";
@@ -64,6 +68,10 @@ export function VisualizerClient({
 
   const [copiedLink, setCopiedLink] = useState(false);
   const [isExportModalOpen, setIsExportModalOpen] = useState(false);
+  const [isGraphInputOpen, setIsGraphInputOpen] = useState(false);
+  const [isPresenting, setIsPresenting] = useState(false);
+  const takesArray = Boolean(algorithm && takesArrayInput(algorithm));
+  const takesGraph = Boolean(algorithm && graphRuleOf(algorithm.id));
 
   const progress = useStudioProgress(lesson, initialStage, Boolean(lessonId));
   const playback = useVisualizerPlayback({ algorithm });
@@ -129,6 +137,8 @@ export function VisualizerClient({
           walls: playback.gridWalls,
           start: playback.gridStart,
           end: playback.gridEnd,
+          graph: playback.graph,
+          startNode: playback.startNode,
           step: playback.currentStepIndex,
         })
       : "";
@@ -138,6 +148,25 @@ export function VisualizerClient({
     setCopiedLink(true);
     setTimeout(() => setCopiedLink(false), 2000);
   };
+
+  const exitPresentation = useCallback(() => setIsPresenting(false), []);
+
+  if (algorithm && isPresenting) {
+    return (
+      <PresentationView
+        algorithm={algorithm}
+        step={playback.currentStep}
+        stepIndex={playback.currentStepIndex}
+        totalSteps={steps.length}
+        isPlaying={playback.isPlaying}
+        arraySize={playback.arrayData.length}
+        onPrev={playback.handlePrev}
+        onNext={playback.handleNext}
+        onPlayPause={playback.handlePlayPause}
+        onExit={exitPresentation}
+      />
+    );
+  }
 
   return (
     <div className="min-h-screen w-full max-w-full overflow-x-clip bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col">
@@ -209,6 +238,19 @@ export function VisualizerClient({
 
           {algorithm && (
             <>
+              {progress.activeStage === 2 && !challenge.isChallengeMode && (
+                <button
+                  type="button"
+                  onClick={() => setIsPresenting(true)}
+                  className="flex items-center whitespace-nowrap p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors cursor-pointer"
+                  title="Phóng to để chiếu trên lớp"
+                  aria-label="Trình chiếu toàn màn hình"
+                >
+                  <Presentation className="w-3.5 h-3.5 text-emerald-500" />
+                  <span className="hidden lg:inline ml-1">Trình chiếu</span>
+                </button>
+              )}
+
               <Link
                 href={`/playground?alg=${algorithm.id}`}
                 className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors flex items-center"
@@ -255,9 +297,9 @@ export function VisualizerClient({
                   ? "bg-slate-100 dark:bg-slate-800 text-[#e06c53] border-slate-300 dark:border-slate-700"
                   : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:text-slate-900 dark:hover:text-white"
               }`}
-              title={progress.isLessonPanelOpen ? "Đóng bảng giải thích" : "Mở bảng giải thích & mã giả"}
+              title={progress.isLessonPanelOpen ? "Đóng bảng giải thích" : "Mở bảng giải thích & code"}
             >
-              <span className="hidden sm:inline">Mã giả</span>
+              <span className="hidden sm:inline">Code</span>
               {progress.isLessonPanelOpen ? (
                 <PanelRightClose className="w-4 h-4" />
               ) : (
@@ -562,10 +604,9 @@ export function VisualizerClient({
                                     playback.gridStart,
                                     playback.gridEnd
                                   )
-                              : algorithm.category === "sorting" ||
-                                algorithm.category === "searching" ||
-                                algorithm.category === "array" ||
-                                algorithm.category === "tree"
+                              : takesGraph
+                              ? () => playback.handleGraphInput(randomGraph(algorithm.id))
+                              : takesArray
                               ? playback.handleRandomize
                               : undefined
                           }
@@ -577,30 +618,27 @@ export function VisualizerClient({
                                     playback.gridStart,
                                     playback.gridEnd
                                   )
-                              : algorithm.category === "sorting" ||
-                                algorithm.category === "searching" ||
-                                algorithm.category === "array" ||
-                                algorithm.category === "tree"
+                              : takesArray
                               ? playback.handleNearlySorted
                               : undefined
                           }
                           onReversed={
                             algorithm.category === "pathfinding"
                               ? () => playback.handleGridChange([], playback.gridStart, playback.gridEnd)
-                              : algorithm.category === "sorting" ||
-                                algorithm.category === "searching" ||
-                                algorithm.category === "array" ||
-                                algorithm.category === "tree"
+                              : takesArray
                               ? playback.handleReversed
                               : undefined
                           }
                           onCustomInput={
-                            algorithm.category === "sorting" ||
-                            algorithm.category === "searching" ||
-                            algorithm.category === "array"
-                              ? playback.handleCustomInput
+                            takesArray ? playback.handleCustomInput : undefined
+                          }
+                          onGraphInput={takesGraph ? () => setIsGraphInputOpen(true) : undefined}
+                          onGraphReset={
+                            takesGraph && algorithm.defaultGraph && playback.graph !== algorithm.defaultGraph
+                              ? () => playback.handleGraphInput(algorithm.defaultGraph!)
                               : undefined
                           }
+                          currentArray={playback.arrayData}
                           currentTarget={playback.target}
                           checkInput={(numbers) => checkArrayInput(numbers, algorithm.id)}
                         />
@@ -789,6 +827,16 @@ export function VisualizerClient({
             playback.setCurrentStepIndex(0);
             playback.setIsPlaying(true);
           }}
+        />
+      )}
+
+      {algorithm && isGraphInputOpen && playback.graph && (
+        <GraphInputDialog
+          algorithmId={algorithm.id}
+          graph={playback.graph}
+          startNode={playback.startNode}
+          onApply={playback.handleGraphInput}
+          onClose={() => setIsGraphInputOpen(false)}
         />
       )}
 
