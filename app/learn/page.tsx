@@ -116,6 +116,15 @@ export default function LearnCourseOverviewPage() {
           </div>
         </div>
 
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-semibold">
+          <Link href="/roadmap" className="text-slate-700 dark:text-slate-200 hover:text-emerald-600 dark:hover:text-emerald-400 underline underline-offset-4 decoration-slate-300 dark:decoration-slate-700">
+            Xem lộ trình theo 4 chặng
+          </Link>
+          <Link href="/cheatsheet" className="text-slate-700 dark:text-slate-200 hover:text-emerald-600 dark:hover:text-emerald-400 underline underline-offset-4 decoration-slate-300 dark:decoration-slate-700">
+            Bảng tra cứu Big-O
+          </Link>
+        </div>
+
         {/* Chapters Syllabus List */}
         <div className="space-y-4">
           {COURSE_CHAPTERS.map((chapter) => {
@@ -158,17 +167,18 @@ export default function LearnCourseOverviewPage() {
 
                     if (!isUnlocked) {
                       return (
-                        <div
+                        <Link
                           key={lesson.id}
-                          title="Hoàn thành (Pass) bài học trước đó để mở khóa"
-                          className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 opacity-60 cursor-not-allowed flex items-start justify-between gap-2"
+                          href={`/learn/${lesson.id}`}
+                          title="Bài này nằm sau trong lộ trình, bạn vẫn có thể xem trước"
+                          className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 hover:border-slate-300 dark:hover:border-slate-700 transition-colors flex items-start justify-between gap-2"
                         >
                           <div className="space-y-1 min-w-0">
-                            <div className="text-[11px] font-mono text-slate-400">{lesson.code}</div>
-                            <div className="text-xs font-bold text-slate-500 truncate">{lesson.title}</div>
+                            <div className="text-[11px] font-mono text-slate-500">{lesson.code}</div>
+                            <div className="text-xs font-bold text-slate-600 dark:text-slate-400 truncate">{lesson.title}</div>
                           </div>
                           <Lock className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
-                        </div>
+                        </Link>
                       );
                     }
 

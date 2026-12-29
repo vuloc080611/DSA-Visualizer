@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Heart, GraduationCap } from "lucide-react";
+import { ALGORITHMS } from "@/lib/algorithms";
 
 export function Footer() {
   return (
@@ -14,7 +15,7 @@ export function Footer() {
               </span>
             </div>
             <p className="text-sm text-slate-600 dark:text-slate-400 max-w-md leading-relaxed">
-              Dự án web ứng dụng trực quan hóa 12+ thuật toán Cấu trúc dữ liệu & Giải thuật tương tác cao, phục vụ học tập, ôn tập phỏng vấn kỹ thuật và tuyển dụng.
+              Xem {ALGORITHMS.length} thuật toán chạy từng bước, tự nhập dữ liệu và thử viết code ngay trên trình duyệt. Dành cho sinh viên học Cấu trúc dữ liệu & Giải thuật.
             </p>
             <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 pt-1">
               <GraduationCap className="w-4 h-4 text-emerald-500" />
@@ -58,19 +59,38 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Tech Stack */}
+          {/* Study tools */}
           <div>
             <h4 className="font-semibold text-sm text-slate-900 dark:text-white mb-3">
-              Tech Stack
+              Học và thực hành
             </h4>
-            <div className="flex flex-wrap gap-1.5 text-xs text-slate-600 dark:text-slate-400">
-              <span className="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Next.js 15</span>
-              <span className="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">TypeScript</span>
-              <span className="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Tailwind CSS</span>
-              <span className="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Framer Motion</span>
-              <span className="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">next-themes</span>
-              <span className="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Lucide React</span>
-            </div>
+            <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+              <li>
+                <Link href="/learn" className="hover:text-emerald-500 transition-colors">
+                  Khóa học
+                </Link>
+              </li>
+              <li>
+                <Link href="/roadmap" className="hover:text-emerald-500 transition-colors">
+                  Lộ trình học
+                </Link>
+              </li>
+              <li>
+                <Link href="/cheatsheet" className="hover:text-emerald-500 transition-colors">
+                  Bảng tra cứu Big-O
+                </Link>
+              </li>
+              <li>
+                <Link href="/compare" className="hover:text-emerald-500 transition-colors">
+                  So sánh thuật toán
+                </Link>
+              </li>
+              <li>
+                <Link href="/playground" className="hover:text-emerald-500 transition-colors">
+                  Playground
+                </Link>
+              </li>
+            </ul>
           </div>
         </div>
 

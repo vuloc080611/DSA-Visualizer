@@ -2,6 +2,8 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { searchAlgorithms } from "@/lib/search";
 import { ALGORITHMS } from "@/lib/algorithms";
 import { Search, X, ArrowRight } from "lucide-react";
 import { ComplexityBadge } from "./ComplexityBadge";
@@ -13,6 +15,7 @@ interface SearchModalProps {
 
 export function SearchModal({ isOpen, onClose }: SearchModalProps) {
   const [query, setQuery] = useState("");
+  const router = useRouter();
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -31,16 +34,16 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
   if (!isOpen) return null;
 
-  const filtered = ALGORITHMS.filter(
-    (alg) =>
-      alg.name.toLowerCase().includes(query.toLowerCase()) ||
-      alg.shortDescription.toLowerCase().includes(query.toLowerCase()) ||
-      alg.category.toLowerCase().includes(query.toLowerCase())
-  );
+  const filtered = searchAlgorithms(ALGORITHMS, query);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-150">
+    <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-150"
+      onClick={onClose}
+    >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Tìm kiếm thuật toán"
         className="relative w-full max-w-xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
@@ -53,10 +56,17 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
             placeholder="Tìm kiếm giải thuật (ví dụ: Quick Sort, BFS, Two Sum...)"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.nativeEvent.isComposing && filtered[0]) {
+                router.push(`/visualizer/${filtered[0].id}`);
+                onClose();
+              }
+            }}
             className="w-full px-3 py-4 bg-transparent text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none"
           />
           <button
             onClick={onClose}
+            aria-label="Đóng tìm kiếm"
             className="p-1 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             <X className="w-5 h-5" />
@@ -103,7 +113,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
         {/* Footer shortcuts */}
         <div className="px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span>Chọn:</span>
+            <span>Mở kết quả đầu tiên:</span>
             <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono">
               Enter
             </kbd>

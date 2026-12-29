@@ -264,19 +264,20 @@ export function StudioSyllabusSidebar({
 
                     if (!isUnlocked && !isActive) {
                       return (
-                        <div
+                        <Link
                           key={lesson.id}
-                          title="Pass bài trước đó để mở khóa bài này"
-                          className="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs text-slate-400 dark:text-slate-600 opacity-60 cursor-not-allowed select-none"
+                          href={`/learn/${lesson.id}`}
+                          title="Bài này nằm sau trong lộ trình, bạn vẫn có thể xem trước"
+                          className="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs text-slate-500 dark:text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-900/80 hover:text-slate-900 dark:hover:text-white transition-colors"
                         >
                           <div className="flex items-center gap-2 truncate">
                             <span className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-                              <Lock className="w-2.5 h-2.5 text-slate-400 dark:text-slate-500" />
+                              <Lock className="w-2.5 h-2.5" />
                             </span>
-                            <span className="font-mono text-[10px] opacity-80">{lesson.code}</span>
+                            <span className="font-mono text-[10px]">{lesson.code}</span>
                             <span className="truncate">{lesson.title}</span>
                           </div>
-                        </div>
+                        </Link>
                       );
                     }
 

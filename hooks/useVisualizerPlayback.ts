@@ -12,6 +12,7 @@ import {
   getPitchForValue,
   playCompletionSweep,
 } from "@/lib/utils";
+import { shouldIgnoreShortcut } from "@/lib/keyboard";
 
 interface UseVisualizerPlaybackOptions {
   algorithm?: Algorithm;
@@ -173,6 +174,7 @@ export function useVisualizerPlayback({
 
     if (currentStepIndex === steps.length - 1 && steps.length > 1) {
       confetti({
+        disableForReducedMotion: true,
         particleCount: 80,
         spread: 60,
         origin: { y: 0.7 },
@@ -207,9 +209,7 @@ export function useVisualizerPlayback({
   // Keyboard navigation shortcuts
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) {
-        return;
-      }
+      if (shouldIgnoreShortcut(e)) return;
       if (e.code === "Space") {
         e.preventDefault();
         setIsPlaying((prev) => !prev);
@@ -223,10 +223,6 @@ export function useVisualizerPlayback({
         if (currentStepIndex > 0) {
           setCurrentStepIndex((prev) => prev - 1);
         }
-      } else if (e.code === "KeyR") {
-        e.preventDefault();
-        setCurrentStepIndex(0);
-        setIsPlaying(false);
       }
     };
 

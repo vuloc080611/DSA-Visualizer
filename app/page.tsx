@@ -2,21 +2,22 @@
 
 import { useState, useMemo, useEffect } from "react";
 import { ALGORITHMS, CATEGORIES } from "@/lib/algorithms";
+import { searchAlgorithms } from "@/lib/search";
 import { AlgorithmCard } from "@/components/AlgorithmCard";
 import { AlgorithmCategory } from "@/lib/types";
+import { ALL_COURSE_LESSONS } from "@/lib/course";
 import { HeroConstellation } from "@/components/HeroConstellation";
 import { AnimatedCounter } from "@/components/AnimatedCounter";
 import { HeroLiveWidget } from "@/components/HeroLiveWidget";
 import {
   Search,
   Sparkles,
+  Play,
+  BookOpen,
   Code2,
   Cpu,
   Layers,
-  Zap,
   ArrowRight,
-  Swords,
-  Terminal,
   Map,
   TrendingUp,
 } from "lucide-react";
@@ -30,21 +31,7 @@ export default function HomePage() {
   useEffect(() => {
     const syncCategoryFromHash = () => {
       const hash = window.location.hash.replace("#", "").toLowerCase();
-      if (
-        [
-          "sorting",
-          "searching",
-          "graph",
-          "array",
-          "tree",
-          "pathfinding",
-          "linked-list",
-          "stack-queue",
-          "dp",
-          "backtracking",
-          "string",
-        ].includes(hash)
-      ) {
+      if (hash && hash !== "all" && CATEGORIES.some((cat) => cat.id === hash)) {
         setSelectedCategory(hash as AlgorithmCategory);
         const el = document.getElementById("algorithms");
         if (el) {
@@ -75,14 +62,11 @@ export default function HomePage() {
   }, []);
 
   const filteredAlgorithms = useMemo(() => {
-    return ALGORITHMS.filter((alg) => {
-      const matchCategory = selectedCategory === "all" || alg.category === selectedCategory;
-      const matchSearch =
-        alg.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        alg.shortDescription.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        alg.category.toLowerCase().includes(searchQuery.toLowerCase());
-      return matchCategory && matchSearch;
-    });
+    const inCategory =
+      selectedCategory === "all"
+        ? ALGORITHMS
+        : ALGORITHMS.filter((alg) => alg.category === selectedCategory);
+    return searchAlgorithms(inCategory, searchQuery);
   }, [selectedCategory, searchQuery]);
 
   return (
@@ -105,7 +89,7 @@ export default function HomePage() {
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-emerald-50/90 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 shadow-sm backdrop-blur-md"
           >
             <Sparkles className="w-3.5 h-3.5 text-emerald-500 animate-pulse" />
-            <span>Interactive Algorithm Visualization Web App • Next.js 16</span>
+            <span>Miễn phí • Không cần đăng ký</span>
           </motion.div>
 
           {/* Title with Shimmer Gradient */}
@@ -138,7 +122,7 @@ export default function HomePage() {
             style={{ fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" }}
             className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed"
           >
-            Học và ôn tập {ALGORITHMS.length} thuật toán kinh điển từ Sorting, Searching, Graph, Cây BST/AVL, Bảng băm, Heap, Mê cung 2D, Quy hoạch động đến Quay lui với 42 bài học chuẩn và trình chấm code trực tiếp.
+            Học và ôn tập {ALGORITHMS.length} thuật toán kinh điển từ Sorting, Searching, Graph, Cây BST/AVL, Bảng băm, Heap, Mê cung 2D, Quy hoạch động đến Quay lui với {ALL_COURSE_LESSONS.length} bài học và trình chấm code ngay trên trình duyệt.
           </motion.p>
 
           {/* Quick CTA Buttons with Radiant Glow */}
@@ -148,27 +132,20 @@ export default function HomePage() {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="flex flex-wrap items-center justify-center gap-4 pt-2"
           >
+            <Link
+              href="/visualizer/quick-sort"
+              className="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-600/25 flex items-center gap-2 transition-colors"
+            >
+              <Play className="w-4 h-4 fill-current" />
+              <span>Xem Quick Sort chạy</span>
+            </Link>
             <a
               href="#algorithms"
-              className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-600 hover:from-emerald-400 hover:to-teal-500 text-white font-bold text-sm shadow-[0_0_25px_rgba(16,185,129,0.45)] hover:shadow-[0_0_40px_rgba(16,185,129,0.7)] flex items-center gap-2 transition-all hover:scale-105 active:scale-95 cursor-pointer"
+              className="px-6 py-3.5 rounded-xl bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 font-bold text-sm border border-slate-300 dark:border-slate-700 hover:border-emerald-500 dark:hover:border-emerald-500 flex items-center gap-2 transition-colors"
             >
-              <span>Khám phá thuật toán</span>
+              <span>Chọn trong {ALGORITHMS.length} thuật toán</span>
               <ArrowRight className="w-4 h-4" />
             </a>
-            <Link
-              href="/compare"
-              className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-400 hover:to-orange-500 text-white font-bold text-sm shadow-[0_0_25px_rgba(245,158,11,0.45)] hover:shadow-[0_0_40px_rgba(245,158,11,0.7)] flex items-center gap-2 transition-all hover:scale-105 active:scale-95 cursor-pointer"
-            >
-              <Swords className="w-4 h-4" />
-              <span>Đua 4 làn (Race)</span>
-            </Link>
-            <Link
-              href="/playground"
-              className="px-6 py-3.5 rounded-xl bg-slate-900/90 dark:bg-slate-900/90 hover:bg-slate-800 text-white font-bold text-sm border-2 border-emerald-500/50 hover:border-emerald-400 shadow-[0_0_25px_rgba(16,185,129,0.25)] hover:shadow-[0_0_35px_rgba(16,185,129,0.5)] flex items-center gap-2 transition-all hover:scale-105 active:scale-95 cursor-pointer"
-            >
-              <Terminal className="w-4 h-4 text-emerald-400" />
-              <span>Live Playground</span>
-            </Link>
           </motion.div>
 
           {/* Hero Live Interactive Mini-Visualizer Sandbox */}
@@ -231,7 +208,7 @@ export default function HomePage() {
               <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">C++, Python, TS</div>
             </motion.div>
 
-            {/* Card 4: 60 FPS */}
+            {/* Card 4: Bài học */}
             <motion.div
               whileHover={{ y: -6, scale: 1.03 }}
               className="relative group p-4 rounded-2xl bg-white/70 dark:bg-slate-900/70 border border-slate-200/90 dark:border-slate-800/90 backdrop-blur-md shadow-sm hover:border-purple-500 hover:shadow-[0_0_30px_rgba(139,92,246,0.35)] transition-all overflow-hidden"
@@ -239,11 +216,11 @@ export default function HomePage() {
               <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-purple-500 to-pink-500 opacity-60 group-hover:opacity-100 transition-opacity" />
               <div className="flex items-center justify-between mb-1">
                 <span className="text-2xl sm:text-3xl font-black text-purple-500 font-mono">
-                  <AnimatedCounter target={60} suffix=" FPS" />
+                  <AnimatedCounter target={ALL_COURSE_LESSONS.length} />
                 </span>
-                <Zap className="w-5 h-5 text-purple-500" />
+                <BookOpen className="w-5 h-5 text-purple-500" />
               </div>
-              <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">Framer Motion</div>
+              <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">Bài học theo lộ trình</div>
             </motion.div>
           </motion.div>
 
@@ -358,6 +335,7 @@ export default function HomePage() {
             <input
               type="text"
               placeholder="Tìm kiếm thuật toán..."
+              aria-label="Tìm kiếm thuật toán"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full pl-9 pr-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all shadow-sm"
