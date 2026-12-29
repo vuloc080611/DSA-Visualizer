@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { CourseLesson } from "@/lib/course/types";
-import { runCodeChallenge, JudgeRunResult } from "@/lib/course/codeRunner";
+import type { JudgeRunResult } from "@/lib/course/codeRunner";
+import { judgeLessonCode } from "@/lib/playground/sandboxClient";
 import {
   Play,
   RotateCcw,
@@ -39,8 +40,11 @@ export function StageCodeJudgeView({
   const [result, setResult] = useState<JudgeRunResult | null>(null);
   const [showHintIndex, setShowHintIndex] = useState(0);
   const [showSolution, setShowSolution] = useState(false);
+  const [isJudging, setIsJudging] = useState(false);
+  const activeLessonRef = useRef(lesson.id);
 
   useEffect(() => {
+    activeLessonRef.current = lesson.id;
     setCode(spec?.starterCode || "");
     setResult(null);
     setShowHintIndex(0);
@@ -49,8 +53,12 @@ export function StageCodeJudgeView({
 
   if (!spec) return null;
 
-  const handleRunTests = () => {
-    const runRes = runCodeChallenge(code, spec);
+  const handleRunTests = async () => {
+    if (isJudging) return;
+    setIsJudging(true);
+    const runRes = await judgeLessonCode(code, spec);
+    setIsJudging(false);
+    if (activeLessonRef.current !== lesson.id) return;
     setResult(runRes);
     if (runRes.allPassed) {
       onCodeAllPassed();
@@ -167,10 +175,11 @@ export function StageCodeJudgeView({
               </button>
               <button
                 onClick={handleRunTests}
+                disabled={isJudging}
                 className="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs font-extrabold flex items-center gap-1.5 shadow-md shadow-emerald-500/20 cursor-pointer transition-all"
               >
                 <Play className="w-3.5 h-3.5 fill-current" />
-                <span>Chạy Test Cases</span>
+                <span>{isJudging ? "Đang chấm…" : "Chạy Test Cases"}</span>
               </button>
             </div>
           </div>

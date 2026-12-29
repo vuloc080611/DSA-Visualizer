@@ -47,7 +47,7 @@ import {
   PLAYGROUND_CHALLENGES,
   PLAYGROUND_PRESETS,
 } from "@/lib/playground/presets";
-import { executePlaygroundCode } from "@/lib/playground/sandboxEngine";
+import { runPlayground } from "@/lib/playground/sandboxClient";
 import {
   decodePlaygroundShareHash,
   deleteSnippetFromLibrary,
@@ -114,6 +114,11 @@ export default function PlaygroundPage() {
   const [solvedTaskIds, setSolvedTaskIds] = useState<string[]>([]);
   const [shareCopied, setShareCopied] = useState(false);
 
+  // Code opened from someone else's link: never run or saved over the visitor's draft on its own.
+  const [isSharedCode, setIsSharedCode] = useState(false);
+  const [isRunning, setIsRunning] = useState(false);
+  const latestRunRef = useRef(0);
+
   const isDirty = code !== lastExecutedCode;
   const frames = execResult.frames;
   const currentFrame: PlaygroundFrame = frames[currentStepIndex] || {
@@ -132,11 +137,19 @@ export default function PlaygroundPage() {
       nextInput: PlaygroundInputConfig,
       fnName?: string
     ) => {
+      const runId = ++latestRunRef.current;
       setIsPlaying(false);
-      const res = executePlaygroundCode(nextCode, nextMode, nextInput, fnName);
-      setExecResult(res);
-      setLastExecutedCode(nextCode);
-      setCurrentStepIndex(0);
+      setIsRunning(true);
+      void runPlayground({ code: nextCode, mode: nextMode, input: nextInput, functionName: fnName }).then(
+        (res) => {
+          // A newer run has started since; its result is the one to show.
+          if (runId !== latestRunRef.current) return;
+          setIsRunning(false);
+          setExecResult(res);
+          setLastExecutedCode(nextCode);
+          setCurrentStepIndex(0);
+        }
+      );
     },
     []
   );
@@ -168,7 +181,7 @@ export default function PlaygroundPage() {
       setCode(shared.code);
       setInputConfig(base);
       setInputSyncKey((k) => k + 1);
-      runSimulation(shared.code, shared.mode, base);
+      setIsSharedCode(true);
       return;
     }
 
@@ -208,7 +221,7 @@ export default function PlaygroundPage() {
 
   // Debounced auto-save draft to localStorage (NO code execution on keystroke!)
   useEffect(() => {
-    if (!initializedRef.current || arenaMode !== "sandbox") return;
+    if (!initializedRef.current || arenaMode !== "sandbox" || isSharedCode) return;
     const t = setTimeout(() => {
       savePlaygroundDraft({
         mode,
@@ -218,7 +231,7 @@ export default function PlaygroundPage() {
       });
     }, 450);
     return () => clearTimeout(t);
-  }, [arenaMode, mode, selectedPresetId, code, inputConfig]);
+  }, [arenaMode, isSharedCode, mode, selectedPresetId, code, inputConfig]);
 
   // Sound feedback synchronized cleanly to step changes
   useEffect(() => {
@@ -286,7 +299,31 @@ export default function PlaygroundPage() {
   }, [code, mode, inputConfig, frames.length, runSimulation]);
 
   // Handlers
+  const leaveSharedCode = () => {
+    if (!isSharedCode) return;
+    setIsSharedCode(false);
+    window.history.replaceState(null, "", window.location.pathname);
+  };
+
+  const handleReturnToDraft = () => {
+    leaveSharedCode();
+    const draft = loadPlaygroundDraft();
+    if (!draft) {
+      handleSelectPreset(defaultPreset.id);
+      return;
+    }
+    const draftInput = { ...DEFAULT_PLAYGROUND_INPUT, ...draft.input };
+    setArenaMode("sandbox");
+    setMode(draft.mode);
+    setSelectedPresetId(draft.presetId || defaultPreset.id);
+    setCode(draft.code);
+    setInputConfig(draftInput);
+    setInputSyncKey((k) => k + 1);
+    runSimulation(draft.code, draft.mode, draftInput);
+  };
+
   const handleSelectMode = (nextMode: PlaygroundMode) => {
+    leaveSharedCode();
     setArenaMode("sandbox");
     const firstPreset = PLAYGROUND_PRESETS.find((p) => p.mode === nextMode);
     if (firstPreset) {
@@ -306,6 +343,7 @@ export default function PlaygroundPage() {
   const handleSelectPreset = (presetId: string) => {
     const preset = getPresetById(presetId);
     if (!preset) return;
+    leaveSharedCode();
     const nextIn = buildInputFromPreset(preset);
     setArenaMode("sandbox");
     setMode(preset.mode);
@@ -318,6 +356,7 @@ export default function PlaygroundPage() {
   };
 
   const handleSwitchArena = (nextArena: ArenaMode) => {
+    if (nextArena === "bug-hunt" || nextArena === "quest") leaveSharedCode();
     setArenaMode(nextArena);
     if (nextArena === "bug-hunt" || nextArena === "quest") {
       const firstTask = PLAYGROUND_CHALLENGES.find((t) => t.kind === nextArena);
@@ -451,13 +490,31 @@ export default function PlaygroundPage() {
             className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white shadow-lg shadow-emerald-500/25 transition-all cursor-pointer"
           >
             <Play className="w-4 h-4 fill-white" />
-            <span>Chạy &amp; Mô phỏng</span>
+            <span>{isRunning ? "Đang chạy…" : "Chạy & Mô phỏng"}</span>
             <kbd className="hidden sm:inline-block px-1.5 py-[1px] rounded bg-black/20 text-[10px] font-mono border border-white/20">
               Ctrl+↵
             </kbd>
           </button>
         </div>
       </div>
+
+      {isSharedCode && (
+        <div
+          role="status"
+          className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm text-amber-900 dark:text-amber-100"
+        >
+          <p>
+            <strong>Đây là code người khác chia sẻ.</strong> Bạn đọc qua rồi bấm Chạy. Bài đang viết của bạn vẫn được giữ.
+          </p>
+          <button
+            type="button"
+            onClick={handleReturnToDraft}
+            className="shrink-0 self-start sm:self-auto px-3 py-2 rounded-xl text-xs font-bold border border-amber-600/40 hover:bg-amber-500/15 transition-colors cursor-pointer"
+          >
+            Về bài của tôi
+          </button>
+        </div>
+      )}
 
       {/* ================= ARENA & SCENE RIBBON ================= */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">

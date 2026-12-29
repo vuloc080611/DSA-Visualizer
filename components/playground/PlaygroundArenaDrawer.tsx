@@ -22,11 +22,8 @@ import {
   PlaygroundChallengeTask,
 } from "@/lib/playground/types";
 import { PLAYGROUND_CHALLENGES } from "@/lib/playground/presets";
-import { runPlaygroundChallengeCheck } from "@/lib/playground/sandboxEngine";
-import {
-  getBenchmarkReferenceAlgorithms,
-  runHeadToHeadBenchmark,
-} from "@/lib/playground/benchmark";
+import { benchmarkCode, checkPlaygroundChallenge } from "@/lib/playground/sandboxClient";
+import { getBenchmarkReferenceAlgorithms } from "@/lib/playground/benchmark";
 
 interface PlaygroundArenaDrawerProps {
   arenaMode: ArenaMode;
@@ -56,6 +53,7 @@ export function PlaygroundArenaDrawer({
   const [refAlgId, setRefAlgId] = useState<string>("merge-sort");
   const [benchArrayType, setBenchArrayType] = useState<"random" | "nearly" | "reversed">("random");
   const [benchReport, setBenchReport] = useState<BenchmarkReport | null>(null);
+  const [isBusy, setIsBusy] = useState(false);
 
   if (arenaMode === "sandbox") return null;
 
@@ -86,9 +84,11 @@ export function PlaygroundArenaDrawer({
 
           <button
             type="button"
-            onClick={() => {
-              const rep = runHeadToHeadBenchmark(code, refAlgId, benchArrayType);
-              setBenchReport(rep);
+            disabled={isBusy}
+            onClick={async () => {
+              setIsBusy(true);
+              setBenchReport(await benchmarkCode({ code, referenceId: refAlgId, arrayType: benchArrayType }));
+              setIsBusy(false);
             }}
             className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-md shadow-amber-500/20 cursor-pointer"
           >
@@ -236,8 +236,10 @@ export function PlaygroundArenaDrawer({
   const activeTask = tasks.find((t) => t.id === activeTaskId) || tasks[0];
   const isSolved = solvedTaskIds.includes(activeTask.id);
 
-  const handleRunChallenge = () => {
-    const res = runPlaygroundChallengeCheck(code, activeTask);
+  const handleRunChallenge = async () => {
+    setIsBusy(true);
+    const res = await checkPlaygroundChallenge(code, activeTask);
+    setIsBusy(false);
     setCheckResult(res);
     if (res.allPassed) {
       onMarkTaskSolved(activeTask.id);
@@ -342,6 +344,7 @@ export function PlaygroundArenaDrawer({
           <button
             type="button"
             onClick={handleRunChallenge}
+            disabled={isBusy}
             className="px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-500 hover:bg-emerald-600 text-slate-950 flex items-center gap-1.5 shadow-md shadow-emerald-500/25 cursor-pointer"
           >
             <Play className="w-3.5 h-3.5 fill-current" />
