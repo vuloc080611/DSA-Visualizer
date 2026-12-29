@@ -14,7 +14,7 @@ export function ChallengeHintBanner({ prompt, feedback, activeHint }: ChallengeH
   return (
     <div className="space-y-2">
       {/* Task Prompt Banner */}
-      <div className="p-3.5 rounded-2xl bg-slate-900 border border-slate-800 text-slate-200 text-xs sm:text-sm font-medium flex items-center justify-between shadow-sm">
+      <div className="p-3.5 rounded-2xl bg-slate-900 border border-slate-800 text-slate-200 text-xs sm:text-sm font-medium flex items-center justify-between shadow-sm on-dark">
         <div className="flex items-center gap-2.5">
           <div className="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
             <Sparkles className="w-3.5 h-3.5" />
@@ -37,7 +37,7 @@ export function ChallengeHintBanner({ prompt, feedback, activeHint }: ChallengeH
                 ? "bg-emerald-950/70 border-emerald-500/50 text-emerald-200"
                 : feedback.type === "error"
                 ? "bg-rose-950/70 border-rose-500/50 text-rose-200 animate-shake"
-                : "bg-slate-900 border-slate-700 text-slate-200"
+                : "bg-slate-900 border-slate-700 text-slate-200 on-dark"
             }`}
           >
             {feedback.type === "success" ? (

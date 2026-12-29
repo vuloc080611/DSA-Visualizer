@@ -54,6 +54,8 @@ export interface GraphEdge {
 export interface GraphData {
   nodes: GraphNode[];
   edges: GraphEdge[];
+  /** Draws arrowheads. */
+  directed?: boolean;
 }
 
 export interface TreeNodeData {
@@ -70,7 +72,7 @@ export interface TreeNodeData {
 export interface Step {
   stepIndex?: number;
   description: string;
-  codeLine?: number; // 1-based line of code to highlight
+  codeLine?: number; // key into Algorithm.stepLines, not a line number
   
   // Array/Sorting/Searching states
   array?: number[];
@@ -274,11 +276,9 @@ export interface GridConfig {
   walls?: [number, number][];
 }
 
-export interface AlgorithmCode {
-  cpp: string;
-  python: string;
-  typescript: string;
-}
+export type CodeLanguage = "java" | "cpp" | "python" | "typescript";
+
+export type AlgorithmCode = Record<CodeLanguage, string>;
 
 export interface AlgorithmRunConfig {
   array?: number[];
@@ -316,6 +316,8 @@ export interface Algorithm {
     dataStructure?: string;
   };
   code: AlgorithmCode;
+  /** Per language: a step's `codeLine` → the 1-based line to highlight. */
+  stepLines: Record<CodeLanguage, Record<number, number>>;
   defaultArray?: number[];
   defaultGraph?: GraphData;
   defaultTreeValues?: number[];

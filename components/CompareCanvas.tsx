@@ -116,7 +116,7 @@ export function CompareCanvas({
         {/* Real-time Counters */}
         <div className="grid grid-cols-2 gap-2 text-xs font-mono pt-1">
           <div className="flex items-center justify-between p-2 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60">
-            <span className="text-slate-500 dark:text-slate-400 flex items-center gap-1">
+            <span className="text-muted flex items-center gap-1">
               <Activity className="w-3.5 h-3.5 text-amber-500" />
               So sánh:
             </span>
@@ -126,7 +126,7 @@ export function CompareCanvas({
           </div>
 
           <div className="flex items-center justify-between p-2 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60">
-            <span className="text-slate-500 dark:text-slate-400 flex items-center gap-1">
+            <span className="text-muted flex items-center gap-1">
               <ArrowLeftRight className="w-3.5 h-3.5 text-rose-500" />
               Hoán đổi:
             </span>
@@ -197,10 +197,10 @@ export function CompareCanvas({
 
       {/* Progress & Step Description Footer */}
       <div className="mt-3 space-y-1.5">
-        <div className="flex justify-between items-center text-xs font-mono text-slate-500 dark:text-slate-400">
+        <div className="flex justify-between items-center text-xs font-mono text-muted">
           <span>
             {isFinished ? (
-              <span className="text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
+              <span className="text-good font-semibold flex items-center gap-1">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 Về đích
               </span>
@@ -227,7 +227,7 @@ export function CompareCanvas({
           />
         </div>
 
-        <p className="text-[11px] text-slate-600 dark:text-slate-400 truncate h-4 font-medium">
+        <p className="text-[11px] text-muted truncate h-4 font-medium">
           {currentStep.description}
         </p>
       </div>

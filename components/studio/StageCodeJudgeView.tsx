@@ -92,7 +92,7 @@ export function StageCodeJudgeView({
             <h3 className="text-base font-bold text-slate-900 dark:text-white">{spec.title}</h3>
           </div>
           {isCodePassed && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-500 text-xs font-bold border border-emerald-500/30">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/15 text-good text-xs font-bold border border-emerald-500/30">
               <CheckCircle2 className="w-3.5 h-3.5" />
               Đã Pass Test Cases
             </span>
@@ -108,7 +108,7 @@ export function StageCodeJudgeView({
           {spec.hints.length > 0 && (
             <button
               onClick={() => setShowHintIndex((prev) => (prev < spec.hints.length ? prev + 1 : 0))}
-              className="px-3 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+              className="px-3 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-warn border border-amber-500/30 text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
             >
               <Lightbulb className="w-3.5 h-3.5" />
               <span>{showHintIndex === 0 ? "Xem gợi ý" : `Gợi ý (${showHintIndex}/${spec.hints.length})`}</span>
@@ -133,9 +133,9 @@ export function StageCodeJudgeView({
         )}
 
         {showSolution && (
-          <div className="rounded-xl bg-slate-950 border border-slate-800 p-4 space-y-2">
-            <div className="flex items-center justify-between text-[11px] text-slate-400">
-              <span className="font-bold text-amber-400">Đáp án tham khảo (Nên tự gõ lại để ghi nhớ!)</span>
+          <div className="rounded-xl bg-slate-950 border border-slate-800 p-4 space-y-2 on-dark">
+            <div className="flex items-center justify-between text-[11px] text-muted">
+              <span className="font-bold text-warn">Đáp án tham khảo (Nên tự gõ lại để ghi nhớ!)</span>
               <button
                 onClick={() => setCode(spec.solutionCode)}
                 className="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold cursor-pointer"
@@ -153,12 +153,12 @@ export function StageCodeJudgeView({
       {/* Main Split: Code Editor + Test Case Results */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Left/Top: JavaScript Code Editor (7 cols) */}
-        <div className="lg:col-span-7 rounded-2xl border border-slate-800 bg-slate-950 overflow-hidden flex flex-col shadow-lg">
-          <div className="px-4 py-2.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+        <div className="lg:col-span-7 rounded-2xl border border-slate-800 bg-slate-950 overflow-hidden flex flex-col shadow-lg on-dark">
+          <div className="px-4 py-2.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between on-dark">
             <div className="flex items-center gap-2 text-xs font-mono text-slate-300">
               <span className="w-2.5 h-2.5 rounded-full bg-[#e06c53]" />
               <span>solution.js</span>
-              <span className="text-[10px] text-slate-500">({spec.functionName})</span>
+              <span className="text-[10px] text-muted">({spec.functionName})</span>
             </div>
 
             <div className="flex items-center gap-2">
@@ -167,7 +167,7 @@ export function StageCodeJudgeView({
                   setCode(spec.starterCode);
                   setResult(null);
                 }}
-                className="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white hover:bg-slate-800 flex items-center gap-1 cursor-pointer"
+                className="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-muted hover:text-white hover:bg-slate-800 flex items-center gap-1 cursor-pointer"
                 title="Khôi phục khung code mặc định"
               >
                 <RotateCcw className="w-3 h-3" />
@@ -190,11 +190,11 @@ export function StageCodeJudgeView({
             onKeyDown={handleKeyDown}
             spellCheck={false}
             rows={15}
-            className="w-full flex-1 bg-slate-950 text-slate-100 font-mono text-[15px] sm:text-[13px] p-4 leading-relaxed focus:outline-none resize-y min-h-[300px]"
+            className="w-full flex-1 bg-slate-950 text-slate-100 font-mono text-[15px] sm:text-[13px] p-4 leading-relaxed focus:outline-none resize-y min-h-[300px] on-dark"
             placeholder="// Viết mã JavaScript của bạn tại đây..."
           />
 
-          <div className="px-4 py-2 bg-slate-900/70 border-t border-slate-800 text-[11px] text-slate-500 flex items-center justify-between">
+          <div className="px-4 py-2 bg-slate-900/70 border-t border-slate-800 text-[11px] text-muted flex items-center justify-between">
             <span>Hỗ trợ phím Tab thụt lề • Chạy an toàn trực tiếp trong trình duyệt</span>
             <span>Ctrl + Enter để Chấm bài</span>
           </div>
@@ -212,8 +212,8 @@ export function StageCodeJudgeView({
                 <span
                   className={`text-xs font-mono font-bold px-2 py-0.5 rounded-md ${
                     result.allPassed
-                      ? "bg-emerald-500/15 text-emerald-500"
-                      : "bg-rose-500/15 text-rose-500"
+                      ? "bg-emerald-500/15 text-good"
+                      : "bg-rose-500/15 text-bad"
                   }`}
                 >
                   {result.passedCount}/{result.totalCount} Passed
@@ -222,7 +222,7 @@ export function StageCodeJudgeView({
             </div>
 
             {result?.compileError && (
-              <div className="rounded-xl bg-rose-500/10 border border-rose-500/30 p-3 text-xs text-rose-500 font-mono space-y-1">
+              <div className="rounded-xl bg-rose-500/10 border border-rose-500/30 p-3 text-xs text-bad font-mono space-y-1">
                 <div className="font-bold flex items-center gap-1.5">
                   <AlertTriangle className="w-4 h-4" />
                   <span>Lỗi biên dịch / Cú pháp:</span>
@@ -260,23 +260,23 @@ export function StageCodeJudgeView({
                     </div>
                     <div className="flex items-center gap-1.5 shrink-0">
                       {tc.isEdgeCase && (
-                        <span className="px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-500 text-[10px] font-bold">
+                        <span className="px-1.5 py-0.2 rounded bg-amber-500/15 text-warn text-[10px] font-bold">
                           Edge
                         </span>
                       )}
                       {tc.passed !== null && (
-                        <span className="text-[10px] font-mono text-slate-400">{tc.durationMs}ms</span>
+                        <span className="text-[10px] font-mono text-muted">{tc.durationMs}ms</span>
                       )}
                     </div>
                   </div>
 
-                  <div className="font-mono text-[11px] text-slate-500 dark:text-slate-400 space-y-0.5 break-all">
-                    <div><span className="text-slate-400">Input:</span> {tc.inputDisplay}</div>
-                    <div><span className="text-slate-400">Expected:</span> <span className="text-emerald-500">{tc.expectedDisplay}</span></div>
+                  <div className="font-mono text-[11px] text-muted space-y-0.5 break-all">
+                    <div><span className="text-muted">Input:</span> {tc.inputDisplay}</div>
+                    <div><span className="text-muted">Expected:</span> <span className="text-good">{tc.expectedDisplay}</span></div>
                     {tc.passed === false && (
                       <div>
-                        <span className="text-slate-400">Actual:</span>{" "}
-                        <span className="text-rose-500">{tc.error ? `${tc.actualDisplay} (${tc.error})` : tc.actualDisplay}</span>
+                        <span className="text-muted">Actual:</span>{" "}
+                        <span className="text-bad">{tc.error ? `${tc.actualDisplay} (${tc.error})` : tc.actualDisplay}</span>
                       </div>
                     )}
                   </div>
@@ -285,8 +285,8 @@ export function StageCodeJudgeView({
             </div>
 
             {result && result.logs.length > 0 && (
-              <div className="rounded-xl bg-slate-950 border border-slate-800 p-3 space-y-1">
-                <div className="text-[10px] font-mono font-bold text-slate-400 uppercase">Console Output:</div>
+              <div className="rounded-xl bg-slate-950 border border-slate-800 p-3 space-y-1 on-dark">
+                <div className="text-[10px] font-mono font-bold text-muted uppercase">Console Output:</div>
                 {result.logs.map((log, i) => (
                   <div key={i} className="text-[11px] font-mono text-cyan-300">
                     &gt; {log}
@@ -299,7 +299,7 @@ export function StageCodeJudgeView({
           {/* Victory / Next Lesson Unlock Card */}
           {(result?.allPassed || isCodePassed) && (
             <div className="rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-4 space-y-3">
-              <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold text-sm">
+              <div className="flex items-center gap-2 text-good font-bold text-sm">
                 <Sparkles className="w-5 h-5 shrink-0" />
                 <span>
                   {isLessonPassed
@@ -310,7 +310,7 @@ export function StageCodeJudgeView({
               {isLessonPassed && nextLesson && (
                 <Link
                   href={`/learn/${nextLesson.id}`}
-                  className="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 transition-all"
+                  className="w-full py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 transition-all"
                 >
                   <span className="truncate">Sang bài tiếp theo ({nextLesson.code}): {nextLesson.title}</span>
                   <ArrowRight className="w-4 h-4 shrink-0" />

@@ -33,7 +33,7 @@ export function ComplexityBadge({ label, value, className }: ComplexityBadgeProp
         className
       )}
     >
-      <span className="text-[10px] font-sans uppercase font-bold tracking-wider opacity-70">
+      <span className="text-[10px] font-sans uppercase font-bold tracking-wider">
         {label}:
       </span>
       <span>{value}</span>

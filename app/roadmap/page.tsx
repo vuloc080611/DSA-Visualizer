@@ -74,9 +74,9 @@ export default function RoadmapPage() {
     const c = overall.completedCount;
     if (c >= 28) return { title: "Huyền Thoại Giải Thuật (Grandmaster)", color: "text-purple-400", level: 5 };
     if (c >= 20) return { title: "Cao Thủ Cấu Trúc Dữ Liệu (Architect)", color: "text-blue-400", level: 4 };
-    if (c >= 12) return { title: "Chiến Binh Giải Thuật (Specialist)", color: "text-amber-400", level: 3 };
-    if (c >= 5) return { title: "Tập Sự Luyện Code (Apprentice)", color: "text-emerald-400", level: 2 };
-    return { title: "Tân Thủ Bắt Đầu (Novice)", color: "text-slate-400", level: 1 };
+    if (c >= 12) return { title: "Chiến Binh Giải Thuật (Specialist)", color: "text-warn", level: 3 };
+    if (c >= 5) return { title: "Tập Sự Luyện Code (Apprentice)", color: "text-good", level: 2 };
+    return { title: "Tân Thủ Bắt Đầu (Novice)", color: "text-muted", level: 1 };
   }, [overall.completedCount]);
 
   // Find next uncompleted algorithm to recommend
@@ -135,7 +135,7 @@ export default function RoadmapPage() {
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 dark:text-white">
                 Lộ Trình Học DSA <span className="bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 dark:from-emerald-400 dark:via-teal-300 dark:to-cyan-400 bg-clip-text text-transparent">Chuyên Sâu</span>
               </h1>
-              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
+              <p className="text-sm sm:text-base text-muted max-w-2xl leading-relaxed">
                 Chinh phục {TOTAL_ROADMAP_ALGORITHMS} giải thuật cốt lõi theo 4 chặng từ cơ bản đến nâng cao. Tiến độ được lưu tự động trên máy giúp bạn duy trì thói quen luyện code mỗi ngày.
               </p>
             </div>
@@ -143,15 +143,15 @@ export default function RoadmapPage() {
             {/* Quick stats & Level card */}
             <div className="flex flex-wrap sm:flex-nowrap items-center gap-3">
               <div className="flex-1 sm:flex-initial bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 min-w-[160px] text-center shadow-xs dark:shadow-none">
-                <div className="flex items-center justify-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 mb-1">
+                <div className="flex items-center justify-center gap-1.5 text-xs text-muted mb-1">
                   <Flame className="w-4 h-4 text-amber-500 dark:text-amber-400" />
                   <span>Kinh nghiệm</span>
                 </div>
-                <div className="text-2xl font-black text-amber-600 dark:text-amber-400">{overall.xp.toLocaleString()} <span className="text-xs text-amber-600/80 dark:text-amber-500/80 font-normal">XP</span></div>
+                <div className="text-2xl font-black text-warn">{overall.xp.toLocaleString()} <span className="text-xs text-warn font-normal">XP</span></div>
               </div>
 
               <div className="flex-1 sm:flex-initial bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 min-w-[180px] text-center shadow-xs dark:shadow-none">
-                <div className="flex items-center justify-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 mb-1">
+                <div className="flex items-center justify-center gap-1.5 text-xs text-muted mb-1">
                   <Zap className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
                   <span>Danh hiệu</span>
                 </div>
@@ -183,7 +183,7 @@ export default function RoadmapPage() {
                 )}
                 <button
                   onClick={() => setShowResetConfirm(true)}
-                  className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-300 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 text-xs text-muted hover:text-slate-800 dark:hover:text-slate-300 transition-colors cursor-pointer"
                   title="Đặt lại toàn bộ tiến độ"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
@@ -211,7 +211,7 @@ export default function RoadmapPage() {
               <Trophy className="w-5 h-5 text-amber-500 dark:text-amber-400" />
               <h2 className="text-xl font-bold text-slate-900 dark:text-white">Huy Hiệu Chinh Phục (Milestone Badges)</h2>
             </div>
-            <span className="text-xs text-slate-500 dark:text-slate-400">
+            <span className="text-xs text-muted">
               Hoàn thành 100% từng chặng để mở khóa huy hiệu vinh danh
             </span>
           </div>
@@ -228,7 +228,7 @@ export default function RoadmapPage() {
                   className={`relative overflow-hidden rounded-2xl p-5 border transition-all duration-300 ${
                     isUnlocked
                       ? "bg-gradient-to-b from-white to-emerald-50/40 dark:from-slate-900 dark:to-slate-950 border-emerald-500/40 shadow-[0_0_20px_rgba(16,185,129,0.12)] ring-1 ring-emerald-500/20"
-                      : "bg-white/80 dark:bg-slate-900/40 border-slate-200 dark:border-slate-800/80 opacity-85 dark:opacity-70 hover:opacity-100 dark:hover:opacity-90"
+                      : "bg-white/80 dark:bg-slate-900/40 border-slate-200 dark:border-slate-800/80"
                   }`}
                 >
                   {isUnlocked && (
@@ -238,7 +238,7 @@ export default function RoadmapPage() {
                   )}
 
                   {!isUnlocked && (
-                    <div className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 text-[10px] font-medium border border-slate-200 dark:border-slate-700/50 flex items-center gap-1">
+                    <div className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800/80 text-muted text-[10px] font-medium border border-slate-200 dark:border-slate-700/50 flex items-center gap-1">
                       <Lock className="w-3 h-3" /> {tierProgress.completedCount}/{tierProgress.totalCount}
                     </div>
                   )}
@@ -248,13 +248,13 @@ export default function RoadmapPage() {
                       className={`w-12 h-12 rounded-xl flex items-center justify-center ${
                         isUnlocked
                           ? `bg-gradient-to-tr ${tier.badge.color} text-white shadow-lg`
-                          : "bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500"
+                          : "bg-slate-100 dark:bg-slate-800 text-muted"
                       }`}
                     >
                       <IconComponent className="w-6 h-6" />
                     </div>
                     <div>
-                      <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                      <div className="text-[11px] font-semibold text-muted uppercase tracking-wider">
                         Chặng {tier.tierNumber}
                       </div>
                       <h3 className={`text-sm font-bold ${isUnlocked ? "text-slate-900 dark:text-white" : "text-slate-700 dark:text-slate-300"}`}>
@@ -263,7 +263,7 @@ export default function RoadmapPage() {
                     </div>
                   </div>
 
-                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-3">
+                  <p className="text-xs text-muted leading-relaxed mb-3">
                     {tier.badge.description}
                   </p>
 
@@ -289,8 +289,8 @@ export default function RoadmapPage() {
               onClick={() => setActiveTierFilter("all")}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                 activeTierFilter === "all"
-                  ? "bg-emerald-500 text-white dark:text-slate-950 font-bold shadow-md shadow-emerald-500/20"
-                  : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800"
+                  ? "bg-emerald-700 text-white dark:text-slate-950 font-bold shadow-md shadow-emerald-500/20 dark:bg-emerald-500"
+                  : "bg-white dark:bg-slate-900 text-muted hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800"
               }`}
             >
               Tất cả 4 chặng ({TOTAL_ROADMAP_ALGORITHMS})
@@ -301,8 +301,8 @@ export default function RoadmapPage() {
                 onClick={() => setActiveTierFilter(tier.tierNumber)}
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                   activeTierFilter === tier.tierNumber
-                    ? "bg-slate-900 dark:bg-slate-800 text-white border border-slate-700 dark:border-slate-600 shadow-sm"
-                    : "bg-white dark:bg-slate-900/60 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800/80"
+                    ? "bg-slate-900 dark:bg-slate-800 text-white border border-slate-700 dark:border-slate-600 shadow-sm on-dark"
+                    : "bg-white dark:bg-slate-900/60 text-muted hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800/80"
                 }`}
               >
                 Chặng {tier.tierNumber} ({tier.algorithmIds.length})
@@ -317,7 +317,7 @@ export default function RoadmapPage() {
               className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                 viewMode === "timeline"
                   ? "bg-emerald-50 dark:bg-slate-800 text-emerald-700 dark:text-emerald-400 shadow-sm"
-                  : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                  : "text-muted hover:text-slate-900 dark:hover:text-white"
               }`}
             >
               <GitCommit className="w-3.5 h-3.5" />
@@ -328,7 +328,7 @@ export default function RoadmapPage() {
               className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                 viewMode === "grid"
                   ? "bg-emerald-50 dark:bg-slate-800 text-emerald-700 dark:text-emerald-400 shadow-sm"
-                  : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                  : "text-muted hover:text-slate-900 dark:hover:text-white"
               }`}
             >
               <LayoutGrid className="w-3.5 h-3.5" />
@@ -358,7 +358,7 @@ export default function RoadmapPage() {
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                            <span className="text-xs font-bold text-muted uppercase tracking-wider">
                               Chặng {tier.tierNumber} • {tier.englishTitle}
                             </span>
                             {tierProgress.isUnlocked && (
@@ -370,7 +370,7 @@ export default function RoadmapPage() {
                           <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-0.5">
                             {tier.title}
                           </h2>
-                          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-3xl">
+                          <p className="text-xs sm:text-sm text-muted mt-1 max-w-3xl">
                             {tier.description}
                           </p>
                         </div>
@@ -378,7 +378,7 @@ export default function RoadmapPage() {
 
                       {/* Tier progress indicator */}
                       <div className="sm:text-right shrink-0">
-                        <div className="text-xs text-slate-500 dark:text-slate-400 mb-1">
+                        <div className="text-xs text-muted mb-1">
                           Tiến độ chặng: <strong className="text-slate-900 dark:text-white">{tierProgress.completedCount}/{tierProgress.totalCount}</strong>
                         </div>
                         <div className="w-32 bg-slate-200 dark:bg-slate-950 rounded-full h-2 overflow-hidden border border-slate-300 dark:border-slate-800">
@@ -404,8 +404,8 @@ export default function RoadmapPage() {
                               onClick={() => handleToggle(alg.id, tier.tierNumber)}
                               className={`absolute -left-[31px] sm:-left-[39px] top-4 w-7 h-7 rounded-full flex items-center justify-center transition-all cursor-pointer ${
                                 isDone
-                                  ? "bg-emerald-500 text-white dark:text-slate-950 ring-4 ring-emerald-500/20 scale-105"
-                                  : "bg-white dark:bg-slate-900 border-2 border-slate-300 dark:border-slate-700 text-slate-500 hover:border-slate-400 dark:hover:border-slate-500 hover:text-slate-800 dark:hover:text-slate-300"
+                                  ? "bg-emerald-700 text-white dark:text-slate-950 ring-4 ring-emerald-500/20 scale-105 dark:bg-emerald-500"
+                                  : "bg-white dark:bg-slate-900 border-2 border-slate-300 dark:border-slate-700 text-muted hover:border-slate-400 dark:hover:border-slate-500 hover:text-slate-800 dark:hover:text-slate-300"
                               }`}
                               title={isDone ? "Đánh dấu chưa học" : "Đánh dấu đã hoàn thành"}
                             >
@@ -426,14 +426,14 @@ export default function RoadmapPage() {
                                     <h3 className={`text-base font-bold ${isDone ? "text-emerald-700 dark:text-emerald-300" : "text-slate-900 dark:text-white"}`}>
                                       {alg.name}
                                     </h3>
-                                    <span className="text-xs px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-mono">
+                                    <span className="text-xs px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-muted font-mono">
                                       {alg.complexity.average}
                                     </span>
-                                    <span className="text-xs px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-mono">
+                                    <span className="text-xs px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-muted font-mono">
                                       Space: {alg.complexity.space}
                                     </span>
                                   </div>
-                                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                  <p className="text-xs sm:text-sm text-muted leading-relaxed">
                                     {alg.shortDescription}
                                   </p>
                                 </div>
@@ -492,7 +492,7 @@ export default function RoadmapPage() {
                           >
                             <div className="space-y-2">
                               <div className="flex items-center justify-between">
-                                <span className="text-[11px] font-mono text-slate-500">#{index + 1}</span>
+                                <span className="text-[11px] font-mono text-muted">#{index + 1}</span>
                                 <div className="flex items-center gap-1.5">
                                   <span className="text-[11px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono">
                                     {alg.complexity.average}
@@ -504,7 +504,7 @@ export default function RoadmapPage() {
                                 {alg.name}
                               </h3>
 
-                              <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
+                              <p className="text-xs text-muted line-clamp-2 leading-relaxed">
                                 {alg.shortDescription}
                               </p>
                             </div>
@@ -515,7 +515,7 @@ export default function RoadmapPage() {
                                 className={`text-xs px-2.5 py-1 rounded-lg flex items-center gap-1 transition-all cursor-pointer ${
                                   isDone
                                     ? "bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 font-semibold"
-                                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                                    : "text-muted hover:text-slate-900 dark:hover:text-white"
                                 }`}
                               >
                                 {isDone ? <CheckCircle2 className="w-3.5 h-3.5" /> : <Circle className="w-3.5 h-3.5" />}
@@ -547,7 +547,7 @@ export default function RoadmapPage() {
             <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
               Cần tra cứu nhanh độ phức tạp Big-O của cả {TOTAL_ROADMAP_ALGORITHMS} thuật toán?
             </h3>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-xl">
+            <p className="text-xs sm:text-sm text-muted max-w-xl">
               Khám phá trang Big-O Cheat Sheet với biểu đồ toán học so sánh trực quan các hàm tăng trưởng O(1) đến O(2^N) và bảng lọc ma trận toàn diện.
             </p>
           </div>
@@ -581,7 +581,7 @@ export default function RoadmapPage() {
               </div>
               <div className="text-center space-y-2">
                 <h3 className="text-lg font-bold text-slate-900 dark:text-white">Đặt lại toàn bộ tiến độ?</h3>
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <p className="text-xs sm:text-sm text-muted leading-relaxed">
                   Hành động này sẽ xóa các đánh dấu đã hoàn thành của toàn bộ {TOTAL_ROADMAP_ALGORITHMS} thuật toán trên thiết bị này. Điểm XP và huy hiệu sẽ được tính lại từ đầu.
                 </p>
               </div>

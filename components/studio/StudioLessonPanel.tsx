@@ -3,6 +3,7 @@
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import { Algorithm, Step } from "@/lib/types";
+import { SyncedCode } from "@/components/studio/SyncedCode";
 import {
   Lightbulb,
   ArrowRight,
@@ -37,7 +38,6 @@ export function StudioLessonPanel({
   isCompleted = false,
   nextLesson = null,
 }: StudioLessonPanelProps) {
-  const [selectedLang, setSelectedLang] = useState<"pseudocode" | "python" | "cpp" | "typescript">("pseudocode");
   const [isCodeExpanded, setIsCodeExpanded] = useState(true);
 
   const totalSteps = Math.max(1, steps.length);
@@ -62,7 +62,7 @@ export function StudioLessonPanel({
 
   // Derive dynamic Step Title
   const stepTitle = useMemo(() => {
-    if (isLastStep) return "Thuật toán đã hoàn thành xuất sắc!";
+    if (isLastStep) return "Thuật toán đã chạy xong";
     if (isFirstStep) return `Khởi tạo thuật toán ${algorithm.name}`;
     if (currentStep.swapping && currentStep.swapping.length >= 2) {
       return `Hoán đổi cặp phần tử [${currentStep.swapping[0]}] ⇄ [${currentStep.swapping[1]}]`;
@@ -82,7 +82,7 @@ export function StudioLessonPanel({
   // Context-aware Pedagogical Tip / Callout
   const calloutTip = useMemo(() => {
     if (algorithm.category === "sorting") {
-      if (currentStep.swapping) {
+      if (currentStep.swapping && algorithm.properties?.inPlace) {
         return "Hoán đổi tại chỗ (In-Place) giúp thuật toán không phải cấp phát mảng phụ, tiết kiệm bộ nhớ O(1) Space.";
       }
       return "Với đầu vào nhỏ, hầu như thuật toán nào cũng nhanh. Sự chênh lệch giữa O(N²) và O(N log N) bùng nổ khi N vượt quá 10.000 phần tử.";
@@ -93,10 +93,10 @@ export function StudioLessonPanel({
       }
       return "Tìm kiếm tuyến tính O(N) không yêu cầu mảng phải sắp xếp trước, trong khi Binary Search O(log N) bắt buộc mảng phải có thứ tự.";
     }
-    if (algorithm.category === "graph") {
+    if (algorithm.id === "bfs" || algorithm.id === "dfs") {
       return "Hàng đợi FIFO trong BFS đảm bảo tìm được đường đi có số cạnh ít nhất, trong khi ngăn xếp LIFO trong DFS đi sâu nhất có thể trước khi quay lui.";
     }
-    if (algorithm.category === "tree") {
+    if (algorithm.id === "bst" || algorithm.id === "avl-tree") {
       return "Cây nhị phân tự cân bằng (AVL) đảm bảo chiều cao h luôn xấp xỉ 1.44 log2(N), ngăn chặn hiện tượng cây suy biến thành danh sách liên kết O(N).";
     }
     if (algorithm.category === "dp") {
@@ -115,60 +115,6 @@ export function StudioLessonPanel({
     return "Tiếp: Bước tiếp theo →";
   }, [isLastStep, steps, currentStepIndex]);
 
-  // Pseudocode generation
-  const pseudocodeLines = useMemo(() => {
-    if (selectedLang === "pseudocode") {
-      if (algorithm.category === "sorting") {
-        return [
-          "function sort(arr):",
-          "  for i = 0 to n - 1:",
-          "    for j = 0 to n - i - 1:",
-          "      if arr[j] > arr[j + 1]:",
-          "        swap(arr[j], arr[j + 1])",
-          "  return arr",
-        ];
-      }
-      if (algorithm.id === "binary-search") {
-        return [
-          "function binarySearch(arr, target):",
-          "  left = 0, right = n - 1",
-          "  while left <= right:",
-          "    mid = left + (right - left) // 2",
-          "    if arr[mid] == target: return mid",
-          "    else if arr[mid] < target: left = mid + 1",
-          "    else: right = mid - 1",
-          "  return -1",
-        ];
-      }
-      return [
-        `function ${algorithm.id.replace(/-/g, "_")}(data):`,
-        "  initialize state variables",
-        "  while conditions hold:",
-        "    process current element",
-        "    transition to next step",
-        "  return optimal result",
-      ];
-    }
-    const codeStr = algorithm.code[selectedLang] || "";
-    return codeStr.split("\n");
-  }, [selectedLang, algorithm]);
-
-  // Active line calculation
-  const activeLineIndex = useMemo(() => {
-    if (currentStep.codeLine !== undefined && currentStep.codeLine > 0) {
-      return currentStep.codeLine - 1;
-    }
-    if (isFirstStep) return 0;
-    if (isLastStep) return pseudocodeLines.length - 1;
-    if (currentStep.swapping && currentStep.swapping.length > 0) {
-      return Math.min(4, pseudocodeLines.length - 2);
-    }
-    if (currentStep.highlights && currentStep.highlights.length > 0) {
-      return Math.min(3, pseudocodeLines.length - 3);
-    }
-    return 1;
-  }, [currentStep, isFirstStep, isLastStep, pseudocodeLines.length]);
-
   if (!isOpen) return null;
 
   return (
@@ -182,16 +128,16 @@ export function StudioLessonPanel({
         {/* Step Progress & Tag */}
         <div className="space-y-1.5">
           <div className="flex items-center justify-between text-xs">
-            <div className="font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[11px] flex items-center gap-1.5">
+            <div className="font-bold text-muted uppercase tracking-wider text-[11px] flex items-center gap-1.5">
               <span>BƯỚC {currentStepIndex + 1} / {totalSteps}</span>
               {isCompleted && (
-                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-500 text-[10px] font-bold">
+                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-good text-[10px] font-bold">
                   <CheckCircle2 className="w-3 h-3" />
                   ĐÃ PASS
                 </span>
               )}
             </div>
-            <span className="px-2 py-0.5 rounded-full font-bold text-[10px] tracking-wide uppercase bg-[#e06c53]/15 text-[#e06c53] border border-[#e06c53]/30">
+            <span className="px-2 py-0.5 rounded-full font-bold text-[10px] tracking-wide uppercase bg-[#e06c53]/15 text-brand border border-[#e06c53]/30">
               {stepTag}
             </span>
           </div>
@@ -245,7 +191,7 @@ export function StudioLessonPanel({
                 onStepChange(currentStepIndex + 1);
               }
             }}
-            className="flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-[#e06c53] hover:bg-[#d05c43] text-white shadow-md shadow-[#e06c53]/25 hover:shadow-[#e06c53]/40 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+            className="flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-brand-solid hover:bg-brand-solid-hover text-white shadow-md shadow-[#e06c53]/25 hover:shadow-[#e06c53]/40 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <span>{nextActionLabel}</span>
           </button>
@@ -254,14 +200,14 @@ export function StudioLessonPanel({
         {/* Pass Gate / Next Lesson Unlock Banner */}
         {isCompleted ? (
           <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 space-y-2">
-            <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 text-xs font-bold">
+            <div className="flex items-center gap-1.5 text-good text-xs font-bold">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
               <span>Bạn đã Pass bài học này!</span>
             </div>
             {nextLesson && (
               <Link
                 href={`/learn/${nextLesson.id}`}
-                className="w-full py-2 px-3 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-600 text-white shadow-md shadow-emerald-500/20 transition-all flex items-center justify-center gap-1.5"
+                className="w-full py-2 px-3 rounded-xl text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white shadow-md shadow-emerald-500/20 transition-all flex items-center justify-center gap-1.5"
               >
                 <span className="truncate">Học bài tiếp theo: {nextLesson.name}</span>
                 <ArrowRight className="w-3.5 h-3.5 shrink-0" />
@@ -269,90 +215,51 @@ export function StudioLessonPanel({
             )}
           </div>
         ) : (
-          <div className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5 pt-0.5">
+          <div className="text-[11px] text-muted flex items-center gap-1.5 pt-0.5">
             <Sparkles className="w-3.5 h-3.5 text-[#e06c53] shrink-0" />
             <span>Xem hết mô phỏng đến bước cuối hoặc thắng Challenge để Pass & mở bài tiếp theo.</span>
           </div>
         )}
       </div>
 
-      {/* ================= 2. SYNCHRONIZED PSEUDOCODE ================= */}
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 overflow-hidden shadow-xs">
-        <div className="px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-          <div className="flex items-center gap-2">
+      {/* ================= 2. CODE IN SYNC WITH THE STEP ================= */}
+      <div className="shrink-0 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 overflow-hidden shadow-xs">
+        <button
+          type="button"
+          onClick={() => setIsCodeExpanded((prev) => !prev)}
+          aria-expanded={isCodeExpanded}
+          className="w-full px-4 py-2.5 flex items-center justify-between cursor-pointer"
+        >
+          <span className="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-white">
             <Code2 className="w-4 h-4 text-[#e06c53]" />
-            <span className="text-xs font-bold text-slate-900 dark:text-white">
-              Mã giả & Code
-            </span>
-          </div>
-
-          <div className="flex items-center gap-1">
-            <select
-              value={selectedLang}
-              onChange={(e) =>
-                setSelectedLang(e.target.value as "pseudocode" | "python" | "cpp" | "typescript")
-              }
-              className="text-[11px] font-mono bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-0.5 text-slate-700 dark:text-slate-300 focus:outline-none"
-            >
-              <option value="pseudocode">Mã giả</option>
-              <option value="python">Python</option>
-              <option value="cpp">C++</option>
-              <option value="typescript">TypeScript</option>
-            </select>
-            <button
-              onClick={() => setIsCodeExpanded((prev) => !prev)}
-              className="p-1 rounded text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
-            >
-              {isCodeExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-            </button>
-          </div>
-        </div>
-
-        {isCodeExpanded && (
-          <div className="p-2 font-mono text-[11px] leading-relaxed overflow-x-auto bg-slate-950 text-slate-200 max-h-60 overflow-y-auto">
-            {pseudocodeLines.map((line, idx) => {
-              const isActive = idx === activeLineIndex;
-
-              return (
-                <div
-                  key={idx}
-                  className={`flex items-start px-2 py-0.5 rounded transition-colors ${
-                    isActive
-                      ? "bg-[#e06c53]/25 text-white font-bold border-l-2 border-[#e06c53]"
-                      : "text-slate-400 hover:bg-slate-900"
-                  }`}
-                >
-                  <span className="w-6 shrink-0 text-slate-600 select-none text-right pr-2">
-                    {idx + 1}
-                  </span>
-                  <span className="shrink-0 w-3 text-[#e06c53] font-bold">
-                    {isActive ? "▶" : " "}
-                  </span>
-                  <span className="whitespace-pre truncate">{line}</span>
-                </div>
-              );
-            })}
-          </div>
-        )}
+            Code đang chạy
+          </span>
+          {isCodeExpanded ? (
+            <ChevronUp className="w-3.5 h-3.5 text-slate-500" />
+          ) : (
+            <ChevronDown className="w-3.5 h-3.5 text-slate-500" />
+          )}
+        </button>
+        {isCodeExpanded && <SyncedCode algorithm={algorithm} step={currentStep} className="h-72" />}
       </div>
 
       {/* ================= 3. STEP METRICS & BIG-O SUMMARY ================= */}
       <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 p-3.5 space-y-2 text-xs">
-        <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 font-semibold text-[11px]">
+        <div className="flex items-center justify-between text-muted font-semibold text-[11px]">
           <span>Chỉ số giải thuật</span>
           <Cpu className="w-3.5 h-3.5 text-[#e06c53]" />
         </div>
 
         <div className="grid grid-cols-2 gap-2 text-center">
           <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-2">
-            <div className="text-[10px] text-slate-400">Độ phức tạp Time</div>
-            <div className="font-bold font-mono text-emerald-500 text-xs">
+            <div className="text-[10px] text-muted">Độ phức tạp Time</div>
+            <div className="font-bold font-mono text-good text-xs">
               {algorithm.complexity.average}
             </div>
           </div>
           <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-2">
-            <div className="text-[10px] text-slate-400">Bộ nhớ Space</div>
-            <div className="font-bold font-mono text-cyan-500 text-xs">
+            <div className="text-[10px] text-muted">Bộ nhớ Space</div>
+            <div className="font-bold font-mono text-info text-xs">
               {algorithm.complexity.space}
             </div>
           </div>

@@ -3,9 +3,26 @@
 @tailwind utilities;
 
 :root {
+  --ink-muted: #475569;
+  --ink-good: #047857;
+  --ink-warn: #92400e;
+  --ink-info: #155e75;
+  --ink-bad: #9f1239;
+  --ink-brand: #9f3a22;
   --background: #f8fafc;
   --foreground: #0f172a;
   --font-inter: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* .on-dark: panels that stay dark in the light theme too (editor, console, code). */
+.dark,
+.on-dark {
+  --ink-muted: #94a3b8;
+  --ink-good: #34d399;
+  --ink-warn: #fbbf24;
+  --ink-info: #22d3ee;
+  --ink-bad: #fb7185;
+  --ink-brand: #f08a73;
 }
 
 .dark {
@@ -181,5 +198,16 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Presentation mode: only the lesson stays on screen. */
+[data-presenting] body > :not(main) {
+  display: none;
+}
+
+@media (min-width: 1024px) and (min-height: 800px) {
+  .presentation-canvas {
+    zoom: 1.25;
   }
 }

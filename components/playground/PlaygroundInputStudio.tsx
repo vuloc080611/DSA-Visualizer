@@ -154,8 +154,8 @@ export function PlaygroundInputStudio({
         <div
           className={`px-3 py-2 rounded-xl text-xs font-medium flex items-center gap-2 ${
             notice.type === "error"
-              ? "bg-rose-500/10 border border-rose-500/30 text-rose-500"
-              : "bg-emerald-500/10 border border-emerald-500/30 text-emerald-500"
+              ? "bg-rose-500/10 border border-rose-500/30 text-bad"
+              : "bg-emerald-500/10 border border-emerald-500/30 text-good"
           }`}
         >
           {notice.type === "error" ? <AlertCircle className="w-4 h-4 shrink-0" /> : <CheckCircle2 className="w-4 h-4 shrink-0" />}
@@ -243,7 +243,7 @@ export function PlaygroundInputStudio({
               <button
                 type="button"
                 onClick={applyArrayAndTarget}
-                className="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:opacity-90 cursor-pointer whitespace-nowrap"
+                className="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:opacity-90 cursor-pointer whitespace-nowrap on-dark"
               >
                 Áp dụng
               </button>
@@ -267,8 +267,8 @@ export function PlaygroundInputStudio({
             }}
             className={`border border-dashed rounded-xl py-2 px-3 text-center text-[11px] transition-colors ${
               isDragging
-                ? "border-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/30 text-emerald-500"
-                : "border-slate-200 dark:border-slate-800 text-slate-400"
+                ? "border-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/30 text-good"
+                : "border-slate-200 dark:border-slate-800 text-muted"
             }`}
           >
             Kéo thả file CSV, JSON hoặc TXT vào đây để nạp mảng bài tập
@@ -328,7 +328,7 @@ export function PlaygroundInputStudio({
               </button>
             </div>
           </div>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+          <p className="text-[11px] text-muted">
             Mẹo: Bấm trực tiếp vào từng ô lưới bên phải để dựng chướng ngại vật rồi chạy BFS/DP lại!
           </p>
         </div>
@@ -382,7 +382,7 @@ export function PlaygroundInputStudio({
             <button
               type="button"
               onClick={applyCustomEdges}
-              className="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900 cursor-pointer"
+              className="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900 cursor-pointer on-dark"
             >
               Dựng đồ thị
             </button>
@@ -441,7 +441,7 @@ export function PlaygroundInputStudio({
                 onChangeInput(next);
                 onApplyAndRun(next);
               }}
-              className="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900 cursor-pointer"
+              className="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900 cursor-pointer on-dark"
             >
               Áp dụng
             </button>
@@ -506,7 +506,7 @@ export function PlaygroundInputStudio({
                 onChangeInput(next);
                 onApplyAndRun(next);
               }}
-              className="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900 cursor-pointer"
+              className="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900 cursor-pointer on-dark"
             >
               Áp dụng
             </button>

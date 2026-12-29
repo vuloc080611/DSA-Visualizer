@@ -53,13 +53,13 @@ export function StagePracticeView({
             <span>Kiểm tra Hiểu Bản Chất ({questions.length} câu hỏi tình huống)</span>
           </div>
           {isPracticePassed && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-500 text-xs font-bold border border-emerald-500/30">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/15 text-good text-xs font-bold border border-emerald-500/30">
               <CheckCircle2 className="w-3.5 h-3.5" />
               Chặng 3 Đã đạt
             </span>
           )}
         </div>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+        <p className="text-xs sm:text-sm text-muted">
           Trả lời đúng toàn bộ {questions.length} câu hỏi bên dưới để chứng minh bạn nắm vững cơ chế và trường hợp biên trước khi chuyển sang viết code.
         </p>
       </div>
@@ -76,7 +76,7 @@ export function StagePracticeView({
               className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-5 space-y-3 shadow-xs"
             >
               <div className="text-sm font-bold text-slate-900 dark:text-white leading-snug">
-                <span className="text-[#e06c53] font-mono mr-1.5">Câu {qIdx + 1}.</span>
+                <span className="text-brand font-mono mr-1.5">Câu {qIdx + 1}.</span>
                 {q.question}
               </div>
 
@@ -91,7 +91,7 @@ export function StagePracticeView({
                     if (isAnswer) {
                       btnStyle = "border-emerald-500 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-semibold";
                     } else if (isSelected && !isAnswer) {
-                      btnStyle = "border-rose-500 bg-rose-500/15 text-rose-600 dark:text-rose-400";
+                      btnStyle = "border-rose-500 bg-rose-500/15 text-bad";
                     }
                   } else if (isSelected) {
                     btnStyle = "border-[#e06c53] bg-[#e06c53]/10 text-slate-900 dark:text-white font-semibold";
@@ -140,13 +140,13 @@ export function StagePracticeView({
           <button
             onClick={handleSubmit}
             disabled={!allAnswered}
-            className="ml-auto px-6 py-3 rounded-2xl bg-[#e06c53] hover:bg-[#d05c43] disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-sm shadow-lg shadow-[#e06c53]/25 transition-all cursor-pointer"
+            className="ml-auto px-6 py-3 rounded-2xl bg-brand-solid hover:bg-brand-solid-hover disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-sm shadow-lg shadow-[#e06c53]/25 transition-all cursor-pointer"
           >
             Kiểm tra Đáp án
           </button>
         ) : !isAllCorrect ? (
           <div className="w-full flex items-center justify-between gap-3 bg-rose-500/10 border border-rose-500/30 p-4 rounded-2xl">
-            <div className="text-xs sm:text-sm text-rose-600 dark:text-rose-400 font-semibold">
+            <div className="text-xs sm:text-sm text-bad font-semibold">
               Bạn đạt {correctCount}/{questions.length} câu đúng. Hãy xem giải thích và làm lại để đạt 100%!
             </div>
             <button
@@ -159,7 +159,7 @@ export function StagePracticeView({
           </div>
         ) : (
           <div className="w-full flex items-center justify-between flex-wrap gap-3 bg-emerald-500/10 border border-emerald-500/30 p-4 rounded-2xl">
-            <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 text-sm font-bold">
+            <div className="flex items-center gap-2 text-good text-sm font-bold">
               <Sparkles className="w-4 h-4" />
               <span>
                 {hasNextCodeStage
@@ -170,7 +170,7 @@ export function StagePracticeView({
             {hasNextCodeStage && (
               <button
                 onClick={onContinueNextStage}
-                className="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer shadow-md shadow-emerald-500/20"
+                className="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer shadow-md shadow-emerald-500/20"
               >
                 <span>Sang Chặng 4: Code & Chấm bài</span>
                 <ArrowRight className="w-4 h-4" />

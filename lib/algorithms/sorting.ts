@@ -39,7 +39,7 @@ export function generateBubbleSortSteps(initialArray: number[]): Step[] {
           array: [...arr],
           swapping: [j, j + 1],
           sorted: [...sortedIndices],
-          description: `Do ${arr[j + 1]} < ${arr[j]}, đổi chỗ (swap) hai phần tử.`,
+          description: `Do ${arr[j + 1]} > ${arr[j]}, đổi chỗ (swap) hai phần tử.`,
           comparisons,
           swaps,
           codeLine: 5,
@@ -632,12 +632,14 @@ export function generateHeapSortSteps(initialArray: number[]): Step[] {
 
 export function generateCountingSortSteps(initialArray: number[]): Step[] {
   const source = initialArray.length > 0 ? initialArray : [4, 2, 2, 8, 3, 3, 1, 7];
-  // Scale down large values if needed or keep manageable integer range [0..20] for counting demo
-  const arr = source.map((v) => Math.max(0, Math.min(20, Math.round(v % 15))));
+  const arr = [...source];
   const steps: Step[] = [];
   const n = arr.length;
   const maxVal = Math.max(...arr, 0);
-  const count = Array(maxVal + 1).fill(0);
+  const count: number[] = Array(maxVal + 1).fill(0);
+  // Up to 100 counters; only the ones in use are worth showing.
+  const showCounts = () =>
+    count.flatMap((c, val) => (c > 0 ? [`${val}: ${c}`] : [])).join(", ") || "tất cả bằng 0";
 
   steps.push({
     array: [...arr],
@@ -647,7 +649,7 @@ export function generateCountingSortSteps(initialArray: number[]): Step[] {
     codeLine: 1,
     extraInfo: {
       "Miền giá trị K": `0..${maxVal}`,
-      "Mảng đếm count[]": `[${count.join(", ")}]`,
+      "Mảng đếm count[]": showCounts(),
     },
   });
 
@@ -664,7 +666,7 @@ export function generateCountingSortSteps(initialArray: number[]): Step[] {
       codeLine: 4,
       extraInfo: {
         "Đang đếm": `val = ${val}`,
-        "Mảng đếm count[]": `[${count.join(", ")}]`,
+        "Mảng đếm count[]": showCounts(),
       },
     });
   }
@@ -689,7 +691,7 @@ export function generateCountingSortSteps(initialArray: number[]): Step[] {
         codeLine: 8,
         extraInfo: {
           "Giá trị đang ghi": val,
-          "Mảng đếm count[]": `[${count.join(", ")}]`,
+          "Mảng đếm count[]": showCounts(),
         },
       });
       writeIdx++;

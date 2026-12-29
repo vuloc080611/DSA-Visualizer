@@ -72,6 +72,7 @@ export function generateIntervalSchedulingSteps(initialActivities?: IntervalActi
     if (act.start >= lastEndTime) {
       // Non-overlapping -> Pick
       intervalsState[i].status = "selected";
+      const previousEnd = lastEndTime;
       lastEndTime = act.end;
       selectedCount++;
       steps.push({
@@ -79,7 +80,7 @@ export function generateIntervalSchedulingSteps(initialActivities?: IntervalActi
         selectedIntervalsCount: selectedCount,
         currentIntervalId: act.id,
         lastEndTime: lastEndTime,
-        description: `Thỏa mãn (${act.start}h >= ${act.end - (act.end - act.start)}h >= ${lastEndTime}h)! Phòng đã trống. Tham lam chọn '${act.name}'! Mốc phòng bận mới: ${lastEndTime}h.`,
+        description: `Thỏa mãn (${act.start}h >= ${previousEnd}h)! Phòng đã trống. Tham lam chọn '${act.name}'! Mốc phòng bận mới: ${lastEndTime}h.`,
         codeLine: 5,
       });
     } else {

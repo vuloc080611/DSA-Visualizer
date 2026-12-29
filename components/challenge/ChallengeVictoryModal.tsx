@@ -63,7 +63,7 @@ export function ChallengeVictoryModal({
       return {
         label: "CHƯA HOÀN THÀNH",
         grade: "F",
-        color: "text-rose-500",
+        color: "text-bad",
         border: "border-rose-500/40",
         bg: "bg-rose-500/10",
         desc: "Bạn đã hết mạng sống! Hãy thử lại và suy nghĩ kỹ hơn ở từng bước.",
@@ -74,7 +74,7 @@ export function ChallengeVictoryModal({
         return {
           label: "XUẤT SẮC TUYỆT ĐỐI",
           grade: "S",
-          color: "text-amber-400",
+          color: "text-warn",
           border: "border-amber-400/50",
           bg: "bg-amber-400/10",
           desc: "Đỉnh cao! Bạn giải hoàn hảo không sai một bước và không cần trợ giúp!",
@@ -83,7 +83,7 @@ export function ChallengeVictoryModal({
         return {
           label: "THÀNH THẠO GIẢI THUẬT",
           grade: "A",
-          color: "text-emerald-400",
+          color: "text-good",
           border: "border-emerald-400/50",
           bg: "bg-emerald-400/10",
           desc: "Rất tốt! Bạn nắm rất vững nguyên lý hoạt động của thuật toán này.",
@@ -92,7 +92,7 @@ export function ChallengeVictoryModal({
         return {
           label: "ĐÃ NẮM ĐƯỢC CƠ BẢN",
           grade: "B",
-          color: "text-cyan-400",
+          color: "text-info",
           border: "border-cyan-400/50",
           bg: "bg-cyan-400/10",
           desc: "Tốt lắm! Bạn đã giải xong, hãy thử lại để đạt hạng S nhé!",
@@ -116,7 +116,7 @@ export function ChallengeVictoryModal({
       <motion.div
         initial={{ scale: 0.9, opacity: 0, y: 20 }}
         animate={{ scale: 1, opacity: 1, y: 0 }}
-        className="w-full max-w-md rounded-3xl bg-slate-900 border border-slate-800 p-6 shadow-2xl text-center space-y-6 relative overflow-hidden"
+        className="w-full max-w-md rounded-3xl bg-slate-900 border border-slate-800 p-6 shadow-2xl text-center space-y-6 relative overflow-hidden on-dark"
       >
         {/* Ambient Top Glow */}
         <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-500" />
@@ -137,13 +137,13 @@ export function ChallengeVictoryModal({
               </>
             )}
           </div>
-          <p className="mt-3 text-xs font-bold uppercase tracking-wider text-slate-400">
+          <p className="mt-3 text-xs font-bold uppercase tracking-wider text-muted">
             {rankInfo.label}
           </p>
           <h2 className="text-xl sm:text-2xl font-black text-white mt-1">
             {isGameOver ? "Hết mạng sống!" : `Chinh phục ${algorithm.name}!`}
           </h2>
-          <p className="text-xs text-slate-400 mt-1 max-w-xs leading-relaxed">
+          <p className="text-xs text-muted mt-1 max-w-xs leading-relaxed">
             {rankInfo.desc}
           </p>
         </div>
@@ -151,31 +151,31 @@ export function ChallengeVictoryModal({
         {/* Metrics Grid */}
         <div className="grid grid-cols-2 gap-2.5 text-xs">
           <div className="p-3 rounded-2xl bg-slate-800/60 border border-slate-700/60 space-y-1">
-            <span className="text-slate-400 flex items-center justify-center gap-1">
+            <span className="text-muted flex items-center justify-center gap-1">
               <Trophy className="w-3.5 h-3.5 text-amber-400" />
               Điểm tích lũy
             </span>
-            <span className="text-lg font-black font-mono text-amber-400">{stats.score} XP</span>
+            <span className="text-lg font-black font-mono text-warn">{stats.score} XP</span>
           </div>
 
           <div className="p-3 rounded-2xl bg-slate-800/60 border border-slate-700/60 space-y-1">
-            <span className="text-slate-400 flex items-center justify-center gap-1">
+            <span className="text-muted flex items-center justify-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
               Độ chính xác
             </span>
-            <span className="text-lg font-black font-mono text-emerald-400">{accuracy}%</span>
+            <span className="text-lg font-black font-mono text-good">{accuracy}%</span>
           </div>
 
           <div className="p-3 rounded-2xl bg-slate-800/60 border border-slate-700/60 space-y-1">
-            <span className="text-slate-400 flex items-center justify-center gap-1">
+            <span className="text-muted flex items-center justify-center gap-1">
               <Flame className="w-3.5 h-3.5 text-orange-400" />
               Combo cao nhất
             </span>
-            <span className="text-lg font-black font-mono text-orange-400">x{stats.maxStreak}</span>
+            <span className="text-lg font-black font-mono text-warn">x{stats.maxStreak}</span>
           </div>
 
           <div className="p-3 rounded-2xl bg-slate-800/60 border border-slate-700/60 space-y-1">
-            <span className="text-slate-400 flex items-center justify-center gap-1">
+            <span className="text-muted flex items-center justify-center gap-1">
               <Clock className="w-3.5 h-3.5 text-sky-400" />
               Thời gian
             </span>

@@ -26,13 +26,13 @@ export function GreedyIntervalCanvas({ currentStep }: GreedyIntervalCanvasProps)
             <Calendar className="w-4 h-4 text-[#e06c53]" />
             <span>Trục Thời Gian Sự Kiện (0h → 16h)</span>
           </div>
-          <span className="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold border border-emerald-500/30">
+          <span className="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-good font-bold border border-emerald-500/30">
             Đã chọn: {selectedCount} sự kiện
           </span>
         </div>
 
         {lastEnd > 0 && (
-          <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-amber-600 dark:text-amber-400">
+          <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-warn">
             <Clock className="w-3.5 h-3.5" />
             <span>Phòng bận đến: <strong className="text-white bg-amber-600 px-1.5 py-0.5 rounded">{lastEnd}h</strong></span>
           </div>
@@ -40,7 +40,7 @@ export function GreedyIntervalCanvas({ currentStep }: GreedyIntervalCanvasProps)
       </div>
 
       {/* Main Timeline Viewport */}
-      <div className="w-full relative rounded-2xl bg-slate-950 p-4 border border-slate-800 overflow-hidden shadow-inner">
+      <div className="w-full relative rounded-2xl bg-slate-950 p-4 border border-slate-800 overflow-hidden shadow-inner on-dark">
         {/* Time Ticks Header */}
         <div className="relative w-full h-8 border-b border-slate-800 mb-3 flex items-center">
           {timeTicks.map((hour) => {
@@ -51,7 +51,7 @@ export function GreedyIntervalCanvas({ currentStep }: GreedyIntervalCanvasProps)
                 style={{ left: `${leftPercent}%` }}
                 className="absolute -translate-x-1/2 flex flex-col items-center"
               >
-                <span className="text-[10px] font-mono font-bold text-slate-400">
+                <span className="text-[10px] font-mono font-bold text-muted">
                   {hour}h
                 </span>
                 <span className="w-px h-2 bg-slate-700 mt-1" />
@@ -113,7 +113,7 @@ export function GreedyIntervalCanvas({ currentStep }: GreedyIntervalCanvasProps)
                       : isInspecting
                       ? "bg-amber-500 text-slate-950 font-bold ring-2 ring-amber-300 scale-[1.02] shadow-amber-500/40"
                       : isOverlapping
-                      ? "bg-slate-800/60 text-slate-500 border border-slate-700 line-through opacity-50"
+                      ? "bg-slate-800/60 text-muted border border-slate-700 line-through opacity-50"
                       : "bg-slate-800 text-slate-300 border border-slate-700/80 hover:border-slate-500"
                   }`}
                 >
@@ -134,7 +134,7 @@ export function GreedyIntervalCanvas({ currentStep }: GreedyIntervalCanvasProps)
       </div>
 
       {/* Legend */}
-      <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-slate-500 pt-1">
+      <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-muted pt-1">
         <div className="flex items-center gap-1.5">
           <span className="w-3 h-3 rounded-full bg-emerald-500" />
           <span>Đã tham lam chọn</span>

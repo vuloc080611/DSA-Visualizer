@@ -448,7 +448,7 @@ export default function PlaygroundPage() {
               <Zap className="w-3 h-3" />
               Interactive Studio 2.0
             </span>
-            <span className="text-[11px] text-slate-500 font-mono">
+            <span className="text-[11px] text-muted font-mono">
               5 Cấu trúc • Loop Guard • Variable Watch
             </span>
           </div>
@@ -456,7 +456,7 @@ export default function PlaygroundPage() {
             <Terminal className="w-7 h-7 sm:w-8 sm:h-8 text-emerald-500 shrink-0" />
             <span>Live Code Playground</span>
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-3xl">
+          <p className="text-xs sm:text-sm text-muted mt-1 max-w-3xl">
             Viết thuật toán JavaScript trên Mảng, Mê cung 2D, Đồ thị, Cây &amp; Stack/List. Soi từng dòng code, theo dõi biến trực tiếp, săn Bug hoặc đọ Big-O!
           </p>
         </div>
@@ -525,8 +525,8 @@ export default function PlaygroundPage() {
             onClick={() => handleSwitchArena("sandbox")}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
               arenaMode === "sandbox"
-                ? "bg-white dark:bg-slate-800 text-emerald-600 dark:text-emerald-400 shadow-xs"
-                : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                ? "bg-white dark:bg-slate-800 text-good shadow-xs"
+                : "text-muted hover:text-slate-900 dark:hover:text-white"
             }`}
           >
             <Code2 className="w-3.5 h-3.5" />
@@ -538,7 +538,7 @@ export default function PlaygroundPage() {
             className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
               arenaMode === "bug-hunt"
                 ? "bg-rose-500 text-white shadow-sm"
-                : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                : "text-muted hover:text-slate-900 dark:hover:text-white"
             }`}
           >
             <Bug className="w-3.5 h-3.5" />
@@ -550,7 +550,7 @@ export default function PlaygroundPage() {
             className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
               arenaMode === "quest"
                 ? "bg-amber-500 text-slate-950 shadow-sm"
-                : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                : "text-muted hover:text-slate-900 dark:hover:text-white"
             }`}
           >
             <Flame className="w-3.5 h-3.5" />
@@ -562,7 +562,7 @@ export default function PlaygroundPage() {
             className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
               arenaMode === "benchmark"
                 ? "bg-sky-500 text-slate-950 shadow-sm"
-                : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                : "text-muted hover:text-slate-900 dark:hover:text-white"
             }`}
           >
             <Gauge className="w-3.5 h-3.5" />
@@ -581,7 +581,7 @@ export default function PlaygroundPage() {
                 className={`px-2.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                   mode === id
                     ? "bg-emerald-500 text-slate-950 shadow-xs"
-                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                    : "text-muted hover:text-slate-900 dark:hover:text-white"
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -609,7 +609,7 @@ export default function PlaygroundPage() {
       {/* Preset Selector Strip (when in Sandbox mode) */}
       {arenaMode === "sandbox" && (
         <div className="flex flex-wrap items-center gap-2 p-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs">
-          <span className="text-xs font-bold text-slate-500 dark:text-slate-400 px-1">
+          <span className="text-xs font-bold text-muted px-1">
             Mẫu {MODE_TABS.find((m) => m.id === mode)?.label}:
           </span>
           {modePresets.map((preset) => {
@@ -627,7 +627,7 @@ export default function PlaygroundPage() {
                 title={preset.description}
               >
                 <span>{preset.title}</span>
-                <span className="text-[10px] font-mono opacity-75">{preset.badge}</span>
+                <span className="text-[10px] font-mono">{preset.badge}</span>
               </button>
             );
           })}
@@ -641,8 +641,8 @@ export default function PlaygroundPage() {
           onClick={() => setMobilePane("editor")}
           className={`flex-1 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer ${
             mobilePane === "editor"
-              ? "bg-white dark:bg-slate-800 text-emerald-500 shadow-xs"
-              : "text-slate-500"
+              ? "bg-white dark:bg-slate-800 text-good shadow-xs"
+              : "text-muted"
           }`}
         >
           <Code2 className="w-3.5 h-3.5" />
@@ -653,8 +653,8 @@ export default function PlaygroundPage() {
           onClick={() => setMobilePane("stage")}
           className={`flex-1 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer ${
             mobilePane === "stage"
-              ? "bg-white dark:bg-slate-800 text-emerald-500 shadow-xs"
-              : "text-slate-500"
+              ? "bg-white dark:bg-slate-800 text-good shadow-xs"
+              : "text-muted"
           }`}
         >
           <Sparkles className="w-3.5 h-3.5" />
@@ -726,12 +726,12 @@ export default function PlaygroundPage() {
                 <button
                   type="button"
                   onClick={() => setSoundEnabled((s) => !s)}
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
+                  className="p-1.5 rounded-lg text-muted hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
                   title={soundEnabled ? "Tắt âm thanh" : "Bật âm thanh"}
                 >
                   {soundEnabled ? <Volume2 className="w-4 h-4 text-emerald-500" /> : <VolumeX className="w-4 h-4" />}
                 </button>
-                <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 rounded-full border border-emerald-300 dark:border-emerald-800">
+                <span className="text-xs font-mono font-bold text-good bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 rounded-full border border-emerald-300 dark:border-emerald-800">
                   Bước {currentStepIndex + 1} / {Math.max(frames.length, 1)}
                 </span>
               </div>
@@ -741,7 +741,7 @@ export default function PlaygroundPage() {
             <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 text-xs font-medium text-slate-700 dark:text-slate-200 min-h-[40px] flex items-center justify-between gap-2">
               <span>{currentFrame.description}</span>
               {currentFrame.line && (
-                <span className="text-[10px] font-mono text-amber-500 shrink-0 font-bold">
+                <span className="text-[10px] font-mono text-warn shrink-0 font-bold">
                   L{currentFrame.line}
                 </span>
               )}
@@ -782,6 +782,7 @@ export default function PlaygroundPage() {
 
                 <input
                   type="range"
+                  aria-label="Bước đang xem"
                   min={0}
                   max={Math.max(frames.length - 1, 0)}
                   value={currentStepIndex}
@@ -825,7 +826,7 @@ export default function PlaygroundPage() {
                       if (currentStepIndex >= frames.length - 1) setCurrentStepIndex(0);
                       setIsPlaying((p) => !p);
                     }}
-                    className="p-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white shadow-md shadow-emerald-500/25 cursor-pointer"
+                    className="p-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white shadow-md shadow-emerald-500/25 cursor-pointer"
                     title={isPlaying ? "Tạm dừng (Space)" : "Phát (Space)"}
                   >
                     {isPlaying ? <Pause className="w-4 h-4 fill-white" /> : <Play className="w-4 h-4 fill-white" />}
@@ -857,8 +858,8 @@ export default function PlaygroundPage() {
                       onClick={() => setSpeed(Number(spd))}
                       className={`px-2 py-1 rounded-lg font-mono font-bold cursor-pointer ${
                         speed === spd
-                          ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900"
-                          : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400"
+                          ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900 on-dark"
+                          : "bg-slate-100 dark:bg-slate-800 text-muted"
                       }`}
                     >
                       {label}

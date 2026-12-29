@@ -102,9 +102,9 @@ export function AlgorithmCard({ algorithm }: AlgorithmCardProps) {
             <span>{getCategoryLabel(algorithm.category)}</span>
           </div>
 
-          <div className="flex items-center gap-1.5 text-[11px] text-slate-400 font-mono">
+          <div className="flex items-center gap-1.5 text-[11px] text-muted font-mono">
             {algorithm.properties?.stable && (
-              <span className="px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
+              <span className="px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/40 text-good border border-emerald-200 dark:border-emerald-800">
                 Stable
               </span>
             )}
@@ -122,7 +122,7 @@ export function AlgorithmCard({ algorithm }: AlgorithmCardProps) {
         </h3>
 
         {/* Short Description */}
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed mb-4">
+        <p className="text-xs sm:text-sm text-muted line-clamp-2 leading-relaxed mb-4">
           {algorithm.shortDescription}
         </p>
 

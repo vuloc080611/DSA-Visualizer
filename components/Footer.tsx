@@ -11,13 +11,13 @@ export function Footer() {
           <div className="md:col-span-2 space-y-3">
             <div className="flex items-center gap-2">
               <span className="font-bold text-lg text-slate-900 dark:text-white">
-                DSA <span className="text-emerald-500">Visualizer</span>
+                DSA <span className="text-good">Visualizer</span>
               </span>
             </div>
-            <p className="text-sm text-slate-600 dark:text-slate-400 max-w-md leading-relaxed">
+            <p className="text-sm text-muted max-w-md leading-relaxed">
               Xem {ALGORITHMS.length} thuật toán chạy từng bước, tự nhập dữ liệu và thử viết code ngay trên trình duyệt. Dành cho sinh viên học Cấu trúc dữ liệu & Giải thuật.
             </p>
-            <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 pt-1">
+            <div className="flex items-center gap-2 text-xs text-muted pt-1">
               <GraduationCap className="w-4 h-4 text-emerald-500" />
               <span>
                 Thực hiện bởi: <strong>Vũ Lộc</strong> – Sinh viên năm 3 CNTT, Trường Đại học Công nghiệp TP.HCM (IUH)
@@ -30,7 +30,7 @@ export function Footer() {
             <h4 className="font-semibold text-sm text-slate-900 dark:text-white mb-3">
               Chủ đề thuật toán
             </h4>
-            <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+            <ul className="space-y-2 text-sm text-muted">
               <li>
                 <Link href="/#sorting" className="hover:text-emerald-500 transition-colors">
                   Sorting (Sắp xếp)
@@ -64,7 +64,7 @@ export function Footer() {
             <h4 className="font-semibold text-sm text-slate-900 dark:text-white mb-3">
               Học và thực hành
             </h4>
-            <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+            <ul className="space-y-2 text-sm text-muted">
               <li>
                 <Link href="/learn" className="hover:text-emerald-500 transition-colors">
                   Khóa học
@@ -95,7 +95,7 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 dark:text-slate-400 gap-3">
+        <div className="pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-muted gap-3">
           <p>© 2026 DSA Visualizer. Mọi quyền được bảo lưu.</p>
           <div className="flex items-center gap-1">
             <span>Built with passion &</span>
