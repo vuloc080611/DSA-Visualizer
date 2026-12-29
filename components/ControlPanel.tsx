@@ -21,6 +21,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { MAX_ITEMS } from "@/lib/inputRules";
 
 interface ControlPanelProps {
   isPlaying: boolean;
@@ -45,6 +46,8 @@ interface ControlPanelProps {
   onReversed?: () => void;
   onCustomInput?: (array: number[], target?: number) => void;
   currentTarget?: number;
+  /** Returns a message when the list cannot be visualized. */
+  checkInput?: (numbers: number[]) => string | null;
 }
 
 export function ControlPanel({
@@ -68,6 +71,7 @@ export function ControlPanel({
   onReversed,
   onCustomInput,
   currentTarget,
+  checkInput,
 }: ControlPanelProps) {
   const [showCustomModal, setShowCustomModal] = useState(false);
   const [customTab, setCustomTab] = useState<"manual" | "file">("manual");
@@ -113,8 +117,7 @@ export function ControlPanel({
           return;
         }
 
-        // Limit to max 25 for clear visualization
-        const finalNumbers = numbers.slice(0, 25);
+        const finalNumbers = numbers.slice(0, MAX_ITEMS);
         setCustomArrayStr(finalNumbers.join(", "));
       } catch (err: unknown) {
         const message = err instanceof Error ? err.message : "Định dạng không hợp lệ";
@@ -136,8 +139,9 @@ export function ControlPanel({
           return num;
         });
 
-      if (numbers.length < 3 || numbers.length > 20) {
-        setInputError("Số lượng phần tử nên từ 3 đến 20 số để hiển thị tốt nhất.");
+      const problem = checkInput?.(numbers);
+      if (problem) {
+        setInputError(problem);
         return;
       }
 
@@ -513,7 +517,7 @@ export function ControlPanel({
                     <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
                       {uploadedFileName ? uploadedFileName : "Chọn hoặc kéo thả tệp tại đây"}
                     </span>
-                    <span className="text-[10px] text-slate-400">.csv, .json, .txt (tối đa 25 số)</span>
+                    <span className="text-[10px] text-slate-400">.csv, .json, .txt (tối đa {MAX_ITEMS} số)</span>
                   </label>
                 </div>
 

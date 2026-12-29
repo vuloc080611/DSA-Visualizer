@@ -133,7 +133,7 @@ export default function HomePage() {
             className="flex flex-wrap items-center justify-center gap-4 pt-2"
           >
             <Link
-              href="/visualizer/quick-sort"
+              href="/visualizer/quick-sort?play=1"
               className="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-600/25 flex items-center gap-2 transition-colors"
             >
               <Play className="w-4 h-4 fill-current" />

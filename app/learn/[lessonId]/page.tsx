@@ -18,13 +18,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const lesson = getLessonById(lessonId);
   if (!lesson) {
     return {
-      title: "Bài học không tồn tại - DSA Visualizer",
+      title: "Bài học không tồn tại",
     };
   }
 
   return {
-    title: `${lesson.code}. ${lesson.title} | Khóa học DSA`,
+    title: `${lesson.code}. ${lesson.title}`,
     description: lesson.subtitle,
+    alternates: { canonical: `/learn/${lesson.id}` },
   };
 }
 

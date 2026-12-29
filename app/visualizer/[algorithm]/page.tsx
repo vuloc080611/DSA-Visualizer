@@ -18,15 +18,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const alg = getAlgorithmById(algorithmId);
   if (!alg) {
     return {
-      title: "Thuật toán không tồn tại - DSA Visualizer",
+      title: "Thuật toán không tồn tại",
     };
   }
 
   return {
-    title: `${alg.name} Visualizer - Trực quan hóa giải thuật | DSA Visualizer`,
+    title: `${alg.name}: xem chạy từng bước`,
     description: alg.shortDescription,
+    alternates: { canonical: `/visualizer/${alg.id}` },
     openGraph: {
-      title: `${alg.name} - Trực quan hóa giải thuật tương tác`,
+      title: `${alg.name}: xem chạy từng bước`,
       description: alg.shortDescription,
       type: "website",
     },

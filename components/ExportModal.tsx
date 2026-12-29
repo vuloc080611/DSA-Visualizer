@@ -1,5 +1,6 @@
 "use client";
 
+import { SITE_URL } from "@/lib/site";
 import { useState } from "react";
 import { Video, Camera, Check, Sparkles, X } from "lucide-react";
 import { Step, Algorithm } from "@/lib/types";
@@ -135,7 +136,7 @@ export function ExportModal({
       // Watermark footer
       ctx.fillStyle = "#64748b";
       ctx.font = "13px system-ui";
-      ctx.fillText("dsa-visualizer-one-beta.vercel.app • Next.js 15", 50, 645);
+      ctx.fillText(new URL(SITE_URL).host, 50, 645);
 
       // Trigger download
       const dataUrl = canvas.toDataURL("image/png");
