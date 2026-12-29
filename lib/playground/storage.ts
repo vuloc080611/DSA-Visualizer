@@ -80,6 +80,29 @@ export function deleteSnippetFromLibrary(id: string): SavedPlaygroundSnippet[] {
   return updated;
 }
 
+const SHARED_MODES: readonly PlaygroundMode[] = ["array", "grid", "graph", "tree", "linear"];
+const MAX_SHARED_CODE = 20_000;
+const MAX_SHARED_ITEMS = 50;
+
+/** A link is outside input: keep only fields of the right type and a sensible size. */
+function parseSharedPayload(raw: unknown) {
+  if (!raw || typeof raw !== "object") return null;
+  const { mode, code, array, target } = raw as Record<string, unknown>;
+  if (typeof code !== "string" || code.length > MAX_SHARED_CODE) return null;
+  if (!SHARED_MODES.includes(mode as PlaygroundMode)) return null;
+
+  const isNumberList =
+    Array.isArray(array) &&
+    array.length <= MAX_SHARED_ITEMS &&
+    array.every((n) => typeof n === "number" && Number.isFinite(n));
+  return {
+    mode: mode as PlaygroundMode,
+    code,
+    array: isNumberList ? (array as number[]) : undefined,
+    target: typeof target === "number" && Number.isFinite(target) ? target : undefined,
+  };
+}
+
 export function encodePlaygroundShareHash(payload: {
   mode: PlaygroundMode;
   code: string;
@@ -115,11 +138,7 @@ export function decodePlaygroundShareHash(hash: string): {
       bytes[i] = binary.charCodeAt(i);
     }
     const json = new TextDecoder().decode(bytes);
-    const parsed = JSON.parse(json);
-    if (parsed && typeof parsed.code === "string" && parsed.mode) {
-      return parsed;
-    }
-    return null;
+    return parseSharedPayload(JSON.parse(json));
   } catch {
     return null;
   }

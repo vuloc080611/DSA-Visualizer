@@ -83,13 +83,15 @@ npm run build       # Production Next.js 16 build verification
 npm run test:e2e    # Playwright end-to-end browser tests (runs against production build)
 ```
 
-### Playground Isolation & Termination Guards
-Both `lib/playground/sandboxEngine.ts` and `lib/course/codeRunner.ts` apply defense-in-depth guards for client-side educational execution:
-- **Character-Aware Loop Instrumentation:** Injects `__tick()` guards into `for`, `while`, and `do...while` loops (including **braceless** `while (true);` and `for (;;);` loops and nested-parenthesis conditions) while skipping string literals and comments.
-- **Hard Execution Caps:** Enforces maximum loop iterations (`150,000` ops in Playground / `120,000` in Course Runner), frame cap (`2,000` frames), and wall-clock timeout (`1,200ms` / `1,000ms`).
-- **Global Shadowing & Identifier Validation:** Shadows browser/host globals (`window`, `document`, `globalThis`, `fetch`, `localStorage`, `sessionStorage`, `process`, `require`, `Function`, etc.) to `undefined` and validates function names against `/^[a-zA-Z_$][a-zA-Z0-9_$]*$/`.
+### How user code runs
+Code from the Playground, the lesson judge and the benchmark never runs on the page itself:
 
-*(Note: Because code runs client-side in the user's browser for educational visualization, these guards prevent accidental tab freezes and casual global access; they are not intended as a multi-tenant server-side security sandbox.)*
+- **Fresh Web Worker per run** (`lib/playground/sandboxClient.ts`): no DOM, cookies or `localStorage`, and the worker is terminated after every run or after 4 seconds, which also stops runaway recursion.
+- **Locked-down globals** (`lib/playground/workerLockdown.ts`): `fetch`, `XMLHttpRequest`, `WebSocket`, `indexedDB`, `importScripts` and similar are removed from the worker's global object and its prototypes before user code starts.
+- **Loop guards** (`sandboxEngine.ts`, `codeRunner.ts`): iteration, frame and time caps give a readable error with the line number long before the hard timeout.
+- **Shared links are inert**: opening `#share=…` shows the code and waits for the reader to press Run. It never overwrites their own draft.
+
+This protects visitors of a site with no accounts or secrets. It is not meant for running untrusted code next to sensitive data; dynamic `import()` for example is not blocked.
 
 ---
 

@@ -1,4 +1,5 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
+import { PLAYGROUND_CHALLENGES } from "../lib/playground/presets";
 
 test.describe("DSA Visualizer E2E", () => {
   test("home page loads cleanly and filters algorithms by search query", async ({ page }) => {
@@ -183,4 +184,81 @@ test.describe("DSA Visualizer E2E", () => {
       }
     });
   }
+
+  test.describe("code playground isolation", () => {
+    const shareUrl = (code: string) =>
+      `/playground#share=${Buffer.from(JSON.stringify({ mode: "array", code })).toString("base64")}`;
+    const run = (page: Page) => page.getByRole("button", { name: /Chạy & Mô phỏng/ }).click();
+
+    test("a shared link waits for the reader and keeps their own draft", async ({ page }) => {
+      const draft = { mode: "array", presetId: "bubble-sort", code: "function run(a) { return a; } // mine", input: {} };
+      await page.goto("/playground");
+      await page.evaluate((d) => localStorage.setItem("dsa_pg_draft_v2", JSON.stringify(d)), draft);
+
+      await page.goto("/cheatsheet");
+      await page.goto(shareUrl(`function run(a, viz) { console.log("ran-shared"); viz(a); }`));
+      await expect(page.getByText("Đây là code người khác chia sẻ.")).toBeVisible();
+      await page.waitForTimeout(1200);
+      await expect(page.getByText("ran-shared", { exact: true })).toHaveCount(0);
+      expect(await page.evaluate(() => localStorage.getItem("dsa_pg_draft_v2"))).toContain("// mine");
+
+      await run(page);
+      await expect(page.getByText("ran-shared", { exact: true }).first()).toBeVisible();
+
+      await page.getByRole("button", { name: "Về bài của tôi" }).click();
+      await expect(page.locator("textarea").first()).toHaveValue(/\/\/ mine/);
+      expect(page.url()).not.toContain("#share");
+    });
+
+    test("user code cannot reach the page, storage or network", async ({ page }) => {
+      await page.goto(
+        shareUrl(`function run(a, viz) {
+          const g = (function () {}).constructor("return this")();
+          const seen = ["document", "localStorage", "fetch", "XMLHttpRequest", "indexedDB", "importScripts", "postMessage"]
+            .map((k) => k + ":" + typeof g[k]).join(" ");
+          console.log(seen);
+          console.log("proto:" + typeof Object.getPrototypeOf(Object.getPrototypeOf(g)).fetch);
+          viz(a);
+        }`)
+      );
+      await run(page);
+      await expect(
+        page.getByText(
+          "document:undefined localStorage:undefined fetch:undefined XMLHttpRequest:undefined indexedDB:undefined importScripts:undefined postMessage:undefined"
+        ).first()
+      ).toBeVisible();
+      await expect(page.getByText("proto:undefined").first()).toBeVisible();
+    });
+
+    test("lesson judge, bug hunt and benchmark still report results", async ({ page }) => {
+      await page.goto("/visualizer/linear-search");
+      await page.getByRole("button", { name: /4\. Code & Chấm bài/ }).click();
+      await page.locator("textarea").fill(
+        "function linearSearch(arr, target) { for (let i = 0; i < arr.length; i++) if (arr[i] === target) return i; return -1; }"
+      );
+      await page.getByRole("button", { name: "Chạy Test Cases" }).click();
+      await expect(page.getByText("Đã Pass Test Cases")).toBeVisible();
+
+      await page.goto("/playground");
+      await page.getByRole("button", { name: /Benchmark Big-O/ }).click();
+      await page.getByRole("button", { name: /Chạy Benchmark/ }).click();
+      await expect(page.getByText("N = 150").first()).toBeVisible();
+
+      await page.getByRole("button", { name: /Săn Bug/ }).click();
+      await page.getByRole("button", { name: /Kiểm tra Test Cases/ }).click();
+      const bugTask = PLAYGROUND_CHALLENGES.find((t) => t.kind === "bug-hunt")!;
+      await expect(page.getByText(bugTask.testCases[0].name).first()).toBeVisible();
+    });
+
+    test("runaway recursion is stopped while the page stays usable", async ({ page }) => {
+      await page.goto(
+        shareUrl(`function fib(n) { return n < 2 ? n : fib(n - 1) + fib(n - 2); }
+        function run(a, viz) { viz(a); return fib(70); }`)
+      );
+      await run(page);
+      await page.getByRole("button", { name: /Thư viện/ }).click({ timeout: 1500 });
+      await page.keyboard.press("Escape");
+      await expect(page.getByText(/Đã dừng vì code chạy quá lâu/).first()).toBeVisible({ timeout: 8000 });
+    });
+  });
 });
