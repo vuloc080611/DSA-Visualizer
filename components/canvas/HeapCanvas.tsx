@@ -53,13 +53,13 @@ export function HeapCanvas({ currentStep }: HeapCanvasProps) {
           <span className="font-bold text-slate-800 dark:text-slate-200">
             Cấu Trúc Đống Nhị Phân (Binary Min Heap)
           </span>
-          <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+          <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-muted">
             N = {heap.length} phần tử
           </span>
         </div>
 
         {extracted !== undefined && (
-          <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 font-bold border border-emerald-500/30">
+          <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-good font-bold border border-emerald-500/30">
             <Award className="w-3.5 h-3.5" />
             <span>Đã lấy giá trị Min: {extracted}</span>
           </div>
@@ -67,9 +67,9 @@ export function HeapCanvas({ currentStep }: HeapCanvasProps) {
       </div>
 
       {/* Tree Visualization SVG Stage */}
-      <div className="w-full h-64 sm:h-72 relative rounded-2xl bg-slate-950 p-2 border border-slate-800 flex items-center justify-center overflow-hidden shadow-inner">
+      <div className="w-full h-64 sm:h-72 relative rounded-2xl bg-slate-950 p-2 border border-slate-800 flex items-center justify-center overflow-hidden shadow-inner on-dark">
         {heap.length === 0 ? (
-          <div className="text-slate-600 font-mono text-xs italic">
+          <div className="text-muted font-mono text-xs italic">
             Đống đang rỗng (Empty Heap)
           </div>
         ) : (
@@ -160,13 +160,13 @@ export function HeapCanvas({ currentStep }: HeapCanvasProps) {
 
       {/* 1D Array Representation Cells */}
       <div className="w-full space-y-1.5">
-        <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+        <div className="text-[11px] font-semibold text-muted">
           Mảng lưu trữ thực tế bên dưới (heap[i] với con trái: 2i+1, con phải: 2i+2):
         </div>
 
-        <div className="flex items-center gap-1.5 overflow-x-auto p-2 rounded-xl bg-slate-900 border border-slate-800">
+        <div className="flex items-center gap-1.5 overflow-x-auto p-2 rounded-xl bg-slate-900 border border-slate-800 on-dark">
           {heap.length === 0 ? (
-            <span className="text-slate-600 text-xs italic px-2">[]</span>
+            <span className="text-muted text-xs italic px-2">[]</span>
           ) : (
             heap.map((val, idx) => {
               const isComparing = highlights.includes(idx);
@@ -181,13 +181,13 @@ export function HeapCanvas({ currentStep }: HeapCanvasProps) {
                         : isComparing
                         ? "bg-amber-500 text-slate-950 border-amber-300 font-black shadow-sm"
                         : idx === 0
-                        ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/40"
+                        ? "bg-emerald-500/20 text-good border-emerald-500/40"
                         : "bg-slate-800 text-slate-200 border-slate-700"
                     }`}
                   >
                     {val}
                   </div>
-                  <span className="text-[9px] font-mono text-slate-500 mt-1">
+                  <span className="text-[9px] font-mono text-muted mt-1">
                     [{idx}]
                   </span>
                 </div>

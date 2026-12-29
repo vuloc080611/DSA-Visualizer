@@ -128,16 +128,16 @@ export function StudioLessonPanel({
         {/* Step Progress & Tag */}
         <div className="space-y-1.5">
           <div className="flex items-center justify-between text-xs">
-            <div className="font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[11px] flex items-center gap-1.5">
+            <div className="font-bold text-muted uppercase tracking-wider text-[11px] flex items-center gap-1.5">
               <span>BƯỚC {currentStepIndex + 1} / {totalSteps}</span>
               {isCompleted && (
-                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-500 text-[10px] font-bold">
+                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-good text-[10px] font-bold">
                   <CheckCircle2 className="w-3 h-3" />
                   ĐÃ PASS
                 </span>
               )}
             </div>
-            <span className="px-2 py-0.5 rounded-full font-bold text-[10px] tracking-wide uppercase bg-[#e06c53]/15 text-[#e06c53] border border-[#e06c53]/30">
+            <span className="px-2 py-0.5 rounded-full font-bold text-[10px] tracking-wide uppercase bg-[#e06c53]/15 text-brand border border-[#e06c53]/30">
               {stepTag}
             </span>
           </div>
@@ -191,7 +191,7 @@ export function StudioLessonPanel({
                 onStepChange(currentStepIndex + 1);
               }
             }}
-            className="flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-[#e06c53] hover:bg-[#d05c43] text-white shadow-md shadow-[#e06c53]/25 hover:shadow-[#e06c53]/40 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+            className="flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-brand-solid hover:bg-brand-solid-hover text-white shadow-md shadow-[#e06c53]/25 hover:shadow-[#e06c53]/40 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <span>{nextActionLabel}</span>
           </button>
@@ -200,14 +200,14 @@ export function StudioLessonPanel({
         {/* Pass Gate / Next Lesson Unlock Banner */}
         {isCompleted ? (
           <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 space-y-2">
-            <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 text-xs font-bold">
+            <div className="flex items-center gap-1.5 text-good text-xs font-bold">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
               <span>Bạn đã Pass bài học này!</span>
             </div>
             {nextLesson && (
               <Link
                 href={`/learn/${nextLesson.id}`}
-                className="w-full py-2 px-3 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-600 text-white shadow-md shadow-emerald-500/20 transition-all flex items-center justify-center gap-1.5"
+                className="w-full py-2 px-3 rounded-xl text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white shadow-md shadow-emerald-500/20 transition-all flex items-center justify-center gap-1.5"
               >
                 <span className="truncate">Học bài tiếp theo: {nextLesson.name}</span>
                 <ArrowRight className="w-3.5 h-3.5 shrink-0" />
@@ -215,7 +215,7 @@ export function StudioLessonPanel({
             )}
           </div>
         ) : (
-          <div className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5 pt-0.5">
+          <div className="text-[11px] text-muted flex items-center gap-1.5 pt-0.5">
             <Sparkles className="w-3.5 h-3.5 text-[#e06c53] shrink-0" />
             <span>Xem hết mô phỏng đến bước cuối hoặc thắng Challenge để Pass & mở bài tiếp theo.</span>
           </div>
@@ -223,7 +223,7 @@ export function StudioLessonPanel({
       </div>
 
       {/* ================= 2. CODE IN SYNC WITH THE STEP ================= */}
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 overflow-hidden shadow-xs">
+      <div className="shrink-0 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 overflow-hidden shadow-xs">
         <button
           type="button"
           onClick={() => setIsCodeExpanded((prev) => !prev)}
@@ -245,21 +245,21 @@ export function StudioLessonPanel({
 
       {/* ================= 3. STEP METRICS & BIG-O SUMMARY ================= */}
       <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 p-3.5 space-y-2 text-xs">
-        <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 font-semibold text-[11px]">
+        <div className="flex items-center justify-between text-muted font-semibold text-[11px]">
           <span>Chỉ số giải thuật</span>
           <Cpu className="w-3.5 h-3.5 text-[#e06c53]" />
         </div>
 
         <div className="grid grid-cols-2 gap-2 text-center">
           <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-2">
-            <div className="text-[10px] text-slate-400">Độ phức tạp Time</div>
-            <div className="font-bold font-mono text-emerald-500 text-xs">
+            <div className="text-[10px] text-muted">Độ phức tạp Time</div>
+            <div className="font-bold font-mono text-good text-xs">
               {algorithm.complexity.average}
             </div>
           </div>
           <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-2">
-            <div className="text-[10px] text-slate-400">Bộ nhớ Space</div>
-            <div className="font-bold font-mono text-cyan-500 text-xs">
+            <div className="text-[10px] text-muted">Bộ nhớ Space</div>
+            <div className="font-bold font-mono text-info text-xs">
               {algorithm.complexity.space}
             </div>
           </div>

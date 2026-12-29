@@ -60,7 +60,7 @@ export function GraphInputDialog({ algorithmId, graph, startNode, onApply, onClo
           <label htmlFor="graph-edges" className="block text-sm font-semibold text-slate-700 dark:text-slate-300">
             Danh sách cạnh
           </label>
-          <p id="graph-edges-help" className="text-xs text-slate-600 dark:text-slate-400">
+          <p id="graph-edges-help" className="text-xs text-muted">
             Mỗi dòng một cạnh {rule.directed ? "có hướng" : "vô hướng"}:{" "}
             <code className="font-mono">{rule.weighted ? "A B 4" : "A B"}</code>
             {rule.weighted ? " (hai đỉnh rồi trọng số)" : ""}. Tối đa {MAX_NODES} đỉnh, {MAX_EDGES} cạnh.
@@ -79,7 +79,7 @@ export function GraphInputDialog({ algorithmId, graph, startNode, onApply, onClo
             }}
             className={`${FIELD} resize-y`}
           />
-          <p id="graph-edges-error" role="alert" className="text-xs font-medium text-rose-600 dark:text-rose-400 min-h-4">
+          <p id="graph-edges-error" role="alert" className="text-xs font-medium text-bad min-h-4">
             {showError ? parsed.error : ""}
           </p>
         </div>
@@ -113,7 +113,7 @@ export function GraphInputDialog({ algorithmId, graph, startNode, onApply, onClo
           </button>
           <button
             type="submit"
-            className="px-4 py-2 rounded-xl text-sm font-bold text-white bg-emerald-700 hover:bg-emerald-600 cursor-pointer"
+            className="px-4 py-2 rounded-xl text-sm font-bold text-white bg-emerald-700 hover:bg-emerald-800 cursor-pointer"
           >
             Vẽ và chạy
           </button>

@@ -60,7 +60,7 @@ function IntroJourneyWidget({ onInteract }: { onInteract?: () => void }) {
           <Compass className="w-4 h-4 text-[#e06c53]" />
           <span>Thử tương tác quy trình 4 chặng học của mỗi bài</span>
         </div>
-        <span className="text-xs text-slate-500">Bấm từng chặng bên dưới để khám phá</span>
+        <span className="text-xs text-muted">Bấm từng chặng bên dưới để khám phá</span>
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -77,14 +77,14 @@ function IntroJourneyWidget({ onInteract }: { onInteract?: () => void }) {
                 : "border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 hover:border-slate-400"
             }`}
           >
-            <div className="text-[11px] font-mono font-bold text-[#e06c53]">CHẶNG {st.num}</div>
+            <div className="text-[11px] font-mono font-bold text-brand">CHẶNG {st.num}</div>
             <div className="text-xs font-bold text-slate-900 dark:text-white mt-0.5">{st.title}</div>
           </button>
         ))}
       </div>
 
-      <div className="rounded-xl bg-slate-950 border border-slate-800 p-4 text-slate-200 space-y-2">
-        <div className="flex items-center gap-2 text-xs font-mono text-emerald-400">
+      <div className="rounded-xl bg-slate-950 border border-slate-800 p-4 text-slate-200 space-y-2 on-dark">
+        <div className="flex items-center gap-2 text-xs font-mono text-good">
           <CheckCircle2 className="w-4 h-4" />
           <span>Chi tiết Chặng {stages[activeStage].num}: {stages[activeStage].title}</span>
         </div>
@@ -131,13 +131,13 @@ function RamAdtWidget({ onInteract }: { onInteract?: () => void }) {
         </div>
         <button
           onClick={handleInsertHead}
-          className="px-3 py-1.5 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-xs font-bold hover:bg-amber-500/25 transition-colors cursor-pointer"
+          className="px-3 py-1.5 rounded-xl bg-amber-500/15 text-warn border border-amber-500/30 text-xs font-bold hover:bg-amber-500/25 transition-colors cursor-pointer"
         >
           {arr.length >= 7 ? "Reset mảng" : "+ Thử chèn vào đầu mảng (O(N))"}
         </button>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 p-4 rounded-2xl bg-slate-950 border border-slate-800">
+      <div className="flex flex-wrap items-center gap-2 p-4 rounded-2xl bg-slate-950 border border-slate-800 on-dark">
         {arr.map((val, idx) => {
           const addr = `0x${(baseAddr + idx * 4).toString(16).toUpperCase()}`;
           const isSelected = selectedIdx === idx;
@@ -147,11 +147,11 @@ function RamAdtWidget({ onInteract }: { onInteract?: () => void }) {
               onClick={() => handleSelect(idx)}
               className={`flex flex-col items-center px-4 py-2.5 rounded-xl border font-mono transition-all cursor-pointer ${
                 isSelected
-                  ? "bg-[#e06c53] text-white border-orange-300 shadow-lg scale-105"
-                  : "bg-slate-900 text-slate-200 border-slate-700 hover:border-slate-500"
+                  ? "bg-brand-solid text-white border-orange-300 shadow-lg scale-105"
+                  : "bg-slate-900 text-slate-200 border-slate-700 hover:border-slate-500 on-dark"
               }`}
             >
-              <span className="text-[10px] opacity-75">{addr}</span>
+              <span className="text-[10px]">{addr}</span>
               <span className="text-lg font-extrabold my-0.5">{val}</span>
               <span className="text-[10px] opacity-85">arr[{idx}]</span>
             </button>
@@ -187,7 +187,7 @@ function BigOGrowthWidget({ onInteract }: { onInteract?: () => void }) {
           <span>Đếm số bước khi thay đổi kích thước đầu vào N</span>
         </div>
         <div className="flex items-center gap-3">
-          <span className="font-mono text-sm font-bold px-3 py-1 rounded-full bg-[#e06c53]/15 text-[#e06c53] border border-[#e06c53]/30">
+          <span className="font-mono text-sm font-bold px-3 py-1 rounded-full bg-[#e06c53]/15 text-brand border border-[#e06c53]/30">
             N = {n}
           </span>
         </div>
@@ -205,16 +205,16 @@ function BigOGrowthWidget({ onInteract }: { onInteract?: () => void }) {
         className="w-full accent-[#e06c53] cursor-pointer"
       />
 
-      <div className="space-y-3 bg-slate-950 rounded-2xl p-4 border border-slate-800">
+      <div className="space-y-3 bg-slate-950 rounded-2xl p-4 border border-slate-800 on-dark">
         {items.map((item) => {
           const widthPct = Math.max(2, Math.min(100, Math.round((item.steps / maxSteps) * 100)));
           return (
             <div key={item.label} className="space-y-1">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-bold text-slate-200">{item.label} <span className="text-slate-500 font-normal">({item.desc})</span></span>
+                <span className="font-bold text-slate-200">{item.label} <span className="text-muted font-normal">({item.desc})</span></span>
                 <span className="font-mono font-bold text-slate-100">{item.steps.toLocaleString()} bước</span>
               </div>
-              <div className="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden">
+              <div className="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden on-dark">
                 <div className={`h-full rounded-full transition-all duration-300 ${item.color}`} style={{ width: `${widthPct}%` }} />
               </div>
             </div>
@@ -247,7 +247,7 @@ function RecursionStackWidget({ onInteract }: { onInteract?: () => void }) {
         <div className="flex items-center gap-2">
           <button
             onClick={() => setStep(0)}
-            className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+            className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-muted hover:text-slate-900 dark:hover:text-white cursor-pointer"
             title="Reset"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -257,7 +257,7 @@ function RecursionStackWidget({ onInteract }: { onInteract?: () => void }) {
               setStep((s) => (s + 1) % frames.length);
               onInteract?.();
             }}
-            className="px-3.5 py-1.5 rounded-xl bg-[#e06c53] hover:bg-[#d05c43] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+            className="px-3.5 py-1.5 rounded-xl bg-brand-solid hover:bg-brand-solid-hover text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer"
           >
             <Play className="w-3.5 h-3.5" />
             <span>Bước tiếp ({step + 1}/{frames.length})</span>
@@ -265,14 +265,14 @@ function RecursionStackWidget({ onInteract }: { onInteract?: () => void }) {
         </div>
       </div>
 
-      <div className="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-2 min-h-[180px] flex flex-col-reverse justify-start">
+      <div className="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-2 min-h-[180px] flex flex-col-reverse justify-start on-dark">
         {frames[step].stack.map((frame, i) => (
           <div
             key={i}
             className={`px-3.5 py-2 rounded-xl font-mono text-xs font-bold border ${
               i === frames[step].stack.length - 1
                 ? "bg-[#e06c53]/20 text-orange-300 border-[#e06c53]/50"
-                : "bg-slate-900 text-slate-300 border-slate-700"
+                : "bg-slate-900 text-slate-300 border-slate-700 on-dark"
             }`}
           >
             Stack[{i}]: {frame}
@@ -280,7 +280,7 @@ function RecursionStackWidget({ onInteract }: { onInteract?: () => void }) {
         ))}
       </div>
 
-      <p className="text-xs font-medium text-slate-600 dark:text-emerald-400 bg-slate-100 dark:bg-slate-950 p-3 rounded-xl border border-slate-200 dark:border-slate-800">
+      <p className="text-xs font-medium text-muted dark:text-emerald-400 bg-slate-100 dark:bg-slate-950 p-3 rounded-xl border border-slate-200 dark:border-slate-800">
         {frames[step].note}
       </p>
     </div>
@@ -337,17 +337,17 @@ function CapstonePatternWidget({ onInteract }: { onInteract?: () => void }) {
                 : "border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950"
             }`}
           >
-            <div className="font-mono text-xs font-bold text-emerald-500">{p.limit}</div>
-            <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">{p.target}</div>
+            <div className="font-mono text-xs font-bold text-good">{p.limit}</div>
+            <div className="text-[11px] text-muted mt-0.5">{p.target}</div>
           </button>
         ))}
       </div>
 
-      <div className="rounded-xl bg-slate-950 border border-slate-800 p-4 space-y-2 text-xs">
-        <div className="font-bold text-amber-400">
+      <div className="rounded-xl bg-slate-950 border border-slate-800 p-4 space-y-2 text-xs on-dark">
+        <div className="font-bold text-warn">
           Vũ khí nên dùng: <span className="text-white">{patterns[selectedConstraint].algos}</span>
         </div>
-        <p className="text-slate-400">{patterns[selectedConstraint].hint}</p>
+        <p className="text-muted">{patterns[selectedConstraint].hint}</p>
       </div>
     </div>
   );

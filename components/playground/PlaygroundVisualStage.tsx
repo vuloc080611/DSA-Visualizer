@@ -100,12 +100,12 @@ function ArrayStage({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
           {frame.target !== undefined && (
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 border border-cyan-500/30">
+            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-cyan-500/15 text-info border border-cyan-500/30">
               Target: {frame.target}
             </span>
           )}
           {frame.window && (
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/30">
+            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-amber-500/15 text-warn border border-amber-500/30">
               Window [{frame.window[0]}..{frame.window[1]}]
             </span>
           )}
@@ -131,8 +131,8 @@ function ArrayStage({
               onClick={() => onArrayViewChange(id)}
               className={`px-2 py-1 rounded-lg flex items-center gap-1 transition-all cursor-pointer ${
                 arrayView === id
-                  ? "bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-2xs"
-                  : "text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
+                  ? "bg-white dark:bg-slate-900 text-good shadow-2xs"
+                  : "text-muted hover:text-slate-800 dark:hover:text-slate-200"
               }`}
             >
               <Icon className="w-3.5 h-3.5" />
@@ -145,7 +145,7 @@ function ArrayStage({
       {/* Stage Area */}
       <div className="relative h-64 sm:h-72 w-full rounded-xl bg-slate-50/70 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800/80 p-3 flex flex-col justify-between overflow-hidden select-none">
         {arr.length === 0 ? (
-          <div className="m-auto text-xs text-slate-400 font-mono">Mảng rỗng</div>
+          <div className="m-auto text-xs text-muted font-mono">Mảng rỗng</div>
         ) : arrayView === "boxes" ? (
           <div className="my-auto w-full overflow-x-auto no-scrollbar py-3">
             <div className="flex items-center justify-center gap-1.5 min-w-max px-2">
@@ -159,9 +159,9 @@ function ArrayStage({
                 const ptrs = pointersByIndex[idx] || [];
 
                 let boxClass = "bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100";
-                if (isNaNVal) boxClass = "bg-rose-500/20 border-rose-500 text-rose-400 animate-pulse";
-                else if (isSorted) boxClass = "bg-emerald-500/20 border-emerald-500 text-emerald-600 dark:text-emerald-300";
-                else if (isSwapping) boxClass = "bg-rose-500/20 border-rose-500 text-rose-600 dark:text-rose-300 -translate-y-1.5 shadow-md";
+                if (isNaNVal) boxClass = "bg-rose-500/20 border-rose-500 text-bad animate-pulse";
+                else if (isSorted) boxClass = "bg-emerald-500/20 border-emerald-500 text-good";
+                else if (isSwapping) boxClass = "bg-rose-500/20 border-rose-500 text-bad -translate-y-1.5 shadow-md";
                 else if (isPivot) boxClass = "bg-purple-500/20 border-purple-500 text-purple-600 dark:text-purple-300";
                 else if (isHighlight) boxClass = "bg-amber-400/25 border-amber-500 text-amber-700 dark:text-amber-300 -translate-y-0.5";
                 else if (inWindow) boxClass = "bg-sky-500/10 border-sky-400/60 text-slate-800 dark:text-slate-100";
@@ -186,7 +186,7 @@ function ArrayStage({
                       {isNaNVal ? "NaN!" : val}
                     </div>
 
-                    <span className="text-[10px] font-mono text-slate-400">[{idx}]</span>
+                    <span className="text-[10px] font-mono text-muted">[{idx}]</span>
                   </div>
                 );
               })}
@@ -225,11 +225,11 @@ function ArrayStage({
                     title={`arr[${idx}] = ${val}`}
                   />
                   {ptrs.length > 0 && (
-                    <span className="text-[9px] font-mono font-bold text-amber-500 mb-3 truncate max-w-full">
+                    <span className="text-[9px] font-mono font-bold text-warn mb-3 truncate max-w-full">
                       {ptrs.join(",")}
                     </span>
                   )}
-                  <span className="text-[9px] font-mono text-slate-400">
+                  <span className="text-[9px] font-mono text-muted">
                     {isNaNVal ? "NaN" : val}
                   </span>
                 </div>
@@ -278,7 +278,7 @@ function ArrayStage({
                   <span
                     className={`text-[10px] font-mono font-bold mb-0.5 ${
                       isNaNVal
-                        ? "text-rose-500"
+                        ? "text-bad"
                         : safeVal < 0
                         ? "text-indigo-400"
                         : "text-slate-600 dark:text-slate-300"
@@ -292,7 +292,7 @@ function ArrayStage({
                       !isNaNVal && safeVal < 0 ? "opacity-80 border-b-2 border-indigo-300" : ""
                     }`}
                   />
-                  <span className="text-[9px] font-mono text-slate-400 mt-1">
+                  <span className="text-[9px] font-mono text-muted mt-1">
                     {arr.length <= 16 ? `[${idx}]` : idx}
                   </span>
                 </div>
@@ -321,7 +321,7 @@ function GridStage({
   return (
     <div className="space-y-2.5">
       <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-        <div className="flex flex-wrap items-center gap-2 text-slate-500 dark:text-slate-400">
+        <div className="flex flex-wrap items-center gap-2 text-muted">
           <span className="flex items-center gap-1">
             <span className="w-2.5 h-2.5 rounded-xs bg-emerald-500" /> Start
           </span>
@@ -339,13 +339,13 @@ function GridStage({
           </span>
         </div>
         {canEditGrid && (
-          <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
+          <span className="text-good font-semibold">
             Bấm vào ô trống để vẽ/xóa tường
           </span>
         )}
       </div>
 
-      <div className="rounded-xl bg-slate-950 p-3 border border-slate-800 overflow-x-auto flex items-center justify-center min-h-[256px]">
+      <div className="rounded-xl bg-slate-950 p-3 border border-slate-800 overflow-x-auto flex items-center justify-center min-h-[256px] on-dark">
         <div
           className="grid gap-1"
           style={{ gridTemplateColumns: `repeat(${cols}, minmax(26px, 34px))` }}
@@ -361,8 +361,8 @@ function GridStage({
               const isVisited = hasCoord(frame.gridVisited, r, c);
               const isHighlight = hasCoord(frame.gridHighlights, r, c);
 
-              let cellCls = "bg-slate-900 border-slate-800 text-slate-400";
-              if (isWall) cellCls = "bg-slate-700 border-slate-600 text-slate-400";
+              let cellCls = "bg-slate-900 border-slate-800 text-muted on-dark";
+              if (isWall) cellCls = "bg-slate-700 border-slate-600 text-muted";
               else if (isStart) cellCls = "bg-emerald-500 border-emerald-300 text-slate-950 font-extrabold";
               else if (isEnd) cellCls = "bg-rose-500 border-rose-300 text-white font-extrabold";
               else if (isCurrent) cellCls = "bg-amber-400 border-amber-200 text-slate-950 font-extrabold scale-105 shadow-md";
@@ -413,7 +413,7 @@ function GraphStage({ frame }: { frame: PlaygroundFrame }) {
 
   return (
     <div className="space-y-3">
-      <div className="w-full h-64 rounded-xl bg-slate-950 border border-slate-800 p-2 flex items-center justify-center overflow-hidden">
+      <div className="w-full h-64 rounded-xl bg-slate-950 border border-slate-800 p-2 flex items-center justify-center overflow-hidden on-dark">
         <svg viewBox="0 0 600 320" className="w-full h-full">
           <defs>
             <marker id="pg-arrow" markerWidth="8" markerHeight="8" refX="22" refY="4" orient="auto">
@@ -523,12 +523,12 @@ function GraphStage({ frame }: { frame: PlaygroundFrame }) {
       {(frontier.length > 0 || Object.keys(distances).length > 0 || visited.length > 0) && (
         <div className="flex flex-wrap gap-2 text-[11px] font-mono">
           {frontier.length > 0 && (
-            <span className="px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-600 dark:text-cyan-300">
+            <span className="px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-info">
               Frontier: [{frontier.join(", ")}]
             </span>
           )}
           {visited.length > 0 && (
-            <span className="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-300">
+            <span className="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-good">
               Visited: {visited.join(" → ")}
             </span>
           )}
@@ -610,9 +610,9 @@ function TreeStage({ frame }: { frame: PlaygroundFrame }) {
 
   return (
     <div className="space-y-3">
-      <div className="w-full h-60 rounded-xl bg-slate-950 border border-slate-800 p-2 flex items-center justify-center overflow-hidden">
+      <div className="w-full h-60 rounded-xl bg-slate-950 border border-slate-800 p-2 flex items-center justify-center overflow-hidden on-dark">
         {nodes.length === 0 ? (
-          <div className="text-xs text-slate-500 font-mono">Cây rỗng (Empty Tree)</div>
+          <div className="text-xs text-muted font-mono">Cây rỗng (Empty Tree)</div>
         ) : (
           <svg viewBox="0 0 600 260" className="w-full h-full">
             {nodes.map((node) =>
@@ -681,7 +681,7 @@ function TreeStage({ frame }: { frame: PlaygroundFrame }) {
       {/* Heap array strip when Heap mode is used */}
       {heapArr && heapArr.length > 0 && (
         <div className="flex flex-wrap items-center justify-center gap-1.5 font-mono text-xs">
-          <span className="text-slate-400 mr-1 flex items-center gap-1">
+          <span className="text-muted mr-1 flex items-center gap-1">
             <Layers className="w-3.5 h-3.5 text-emerald-500" />
             Mảng Heap:
           </span>
@@ -693,13 +693,13 @@ function TreeStage({ frame }: { frame: PlaygroundFrame }) {
                 key={idx}
                 className={`px-2.5 py-1 rounded-lg border font-bold ${
                   isSwap
-                    ? "bg-rose-500/20 border-rose-500 text-rose-400"
+                    ? "bg-rose-500/20 border-rose-500 text-bad"
                     : isAct
-                    ? "bg-emerald-500/20 border-emerald-500 text-emerald-400"
+                    ? "bg-emerald-500/20 border-emerald-500 text-good"
                     : "bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200"
                 }`}
               >
-                <span className="text-[10px] text-slate-400 mr-1">[{idx}]</span>
+                <span className="text-[10px] text-muted mr-1">[{idx}]</span>
                 {val}
               </div>
             );
@@ -718,17 +718,17 @@ function LinearStage({ frame }: { frame: PlaygroundFrame }) {
     <div className="space-y-3">
       {frame.linearAction && (
         <div className="flex items-center justify-between px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs">
-          <span className="text-slate-500 flex items-center gap-1.5 font-semibold">
+          <span className="text-muted flex items-center gap-1.5 font-semibold">
             <Sparkles className="w-3.5 h-3.5 text-emerald-500" />
             Thao tác:
           </span>
-          <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">
+          <span className="font-mono font-bold text-good">
             {frame.linearAction}
           </span>
         </div>
       )}
 
-      <div className="min-h-[224px] rounded-xl bg-slate-950 border border-slate-800 p-4 flex items-center justify-center overflow-x-auto">
+      <div className="min-h-[224px] rounded-xl bg-slate-950 border border-slate-800 p-4 flex items-center justify-center overflow-x-auto on-dark">
         {kind === "linked-list" && frame.list ? (
           <div className="flex flex-wrap items-center justify-center gap-2 py-4">
             {frame.list.map((node, idx) => {
@@ -766,11 +766,11 @@ function LinearStage({ frame }: { frame: PlaygroundFrame }) {
                           ? "bg-amber-500/20 border-amber-400 text-amber-200"
                           : pointersHere.includes("prev")
                           ? "bg-emerald-500/20 border-emerald-400 text-emerald-200"
-                          : "bg-slate-900 border-slate-700 text-slate-100"
+                          : "bg-slate-900 border-slate-700 text-slate-100 on-dark"
                       }`}
                     >
                       <span>{String(node.value)}</span>
-                      <span className="text-[10px] text-slate-500 border-l border-slate-700 pl-2">
+                      <span className="text-[10px] text-muted border-l border-slate-700 pl-2">
                         → {node.next || "null"}
                       </span>
                     </div>
@@ -779,7 +779,7 @@ function LinearStage({ frame }: { frame: PlaygroundFrame }) {
                   {idx < frame.list!.length - 1 && (
                     <ArrowRight
                       className={`w-4 h-4 shrink-0 ${
-                        nextNodeExists ? "text-emerald-400" : "text-slate-700"
+                        nextNodeExists ? "text-good" : "text-slate-700"
                       }`}
                     />
                   )}
@@ -789,13 +789,13 @@ function LinearStage({ frame }: { frame: PlaygroundFrame }) {
           </div>
         ) : kind === "queue" && frame.queue ? (
           <div className="w-full space-y-2">
-            <div className="flex justify-between text-[11px] font-mono text-slate-400 px-1">
-              <span className="text-emerald-400 font-bold">← FRONT</span>
-              <span className="text-cyan-400 font-bold">BACK ←</span>
+            <div className="flex justify-between text-[11px] font-mono text-muted px-1">
+              <span className="text-good font-bold">← FRONT</span>
+              <span className="text-info font-bold">BACK ←</span>
             </div>
             <div className="min-h-[84px] border-t-4 border-b-4 border-slate-700 bg-slate-900/60 p-3 flex items-center gap-2 overflow-x-auto rounded-lg">
               {frame.queue.length === 0 ? (
-                <span className="m-auto text-xs text-slate-500 font-mono">Queue rỗng</span>
+                <span className="m-auto text-xs text-muted font-mono">Queue rỗng</span>
               ) : (
                 frame.queue.map((item, idx) => (
                   <div
@@ -816,7 +816,7 @@ function LinearStage({ frame }: { frame: PlaygroundFrame }) {
           /* Vertical Stack LIFO */
           <div className="w-48 h-48 border-b-4 border-l-4 border-r-4 border-slate-700 rounded-b-2xl bg-slate-900/50 p-2 flex flex-col-reverse items-center gap-1.5 overflow-y-auto">
             {!frame.stack || frame.stack.length === 0 ? (
-              <span className="m-auto text-xs text-slate-500 font-mono">Stack rỗng</span>
+              <span className="m-auto text-xs text-muted font-mono">Stack rỗng</span>
             ) : (
               frame.stack.map((item, idx) => {
                 const isTop = idx === frame.stack!.length - 1;

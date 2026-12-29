@@ -178,8 +178,8 @@ export function VisualizerClient({
             onClick={progress.handleToggleSidebar}
             className={`p-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors border cursor-pointer shrink-0 ${
               progress.isSidebarOpen
-                ? "bg-slate-100 dark:bg-slate-800 text-[#e06c53] border-slate-300 dark:border-slate-700"
-                : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:text-slate-900 dark:hover:text-white"
+                ? "bg-slate-100 dark:bg-slate-800 text-brand border-slate-300 dark:border-slate-700"
+                : "bg-white dark:bg-slate-900 text-muted border-slate-200 dark:border-slate-800 hover:text-slate-900 dark:hover:text-white"
             }`}
             title={progress.isSidebarOpen ? "Ẩn danh mục khóa học" : "Hiện danh mục khóa học"}
           >
@@ -193,9 +193,9 @@ export function VisualizerClient({
 
           {progress.chapter && (
             <div className="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300">
-              <span className="font-mono text-[#e06c53] font-bold">[{progress.chapter.code}]</span>
+              <span className="font-mono text-brand font-bold">[{progress.chapter.code}]</span>
               <span className="truncate">{progress.chapter.title}</span>
-              <span className="text-[10px] text-slate-400 font-mono">
+              <span className="text-[10px] text-muted font-mono">
                 • Bài {progress.courseNav.indexInChapter}/{progress.chapter.lessonIds.length}
               </span>
             </div>
@@ -204,7 +204,7 @@ export function VisualizerClient({
           <div className="h-4 w-px bg-slate-200 dark:bg-slate-800 hidden md:block" />
 
           <h1 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white truncate">
-            <span className="font-mono text-[#e06c53] mr-1.5 text-sm">{lesson.code}</span>
+            <span className="font-mono text-brand mr-1.5 text-sm">{lesson.code}</span>
             {lesson.title}
           </h1>
         </div>
@@ -215,8 +215,8 @@ export function VisualizerClient({
           <div
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all border shadow-xs ${
               progress.isCompletedInRoadmap
-                ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/40"
-                : "bg-slate-100 dark:bg-slate-900 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-800"
+                ? "bg-emerald-500/15 text-good border-emerald-500/40"
+                : "bg-slate-100 dark:bg-slate-900 text-muted border-slate-200 dark:border-slate-800"
             }`}
             title={
               progress.isCompletedInRoadmap
@@ -242,7 +242,7 @@ export function VisualizerClient({
                 <button
                   type="button"
                   onClick={() => setIsPresenting(true)}
-                  className="flex items-center whitespace-nowrap p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors cursor-pointer"
+                  className="flex items-center whitespace-nowrap p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl text-xs font-medium text-muted hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors cursor-pointer"
                   title="Phóng to để chiếu trên lớp"
                   aria-label="Trình chiếu toàn màn hình"
                 >
@@ -253,7 +253,7 @@ export function VisualizerClient({
 
               <Link
                 href={`/playground?alg=${algorithm.id}`}
-                className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors flex items-center"
+                className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl text-xs font-medium text-muted hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors flex items-center"
                 title="Mở thuật toán này trong Live Code Playground"
                 aria-label="Mở trong Playground"
               >
@@ -263,7 +263,7 @@ export function VisualizerClient({
 
               <button
                 onClick={() => setIsExportModalOpen(true)}
-                className="flex items-center whitespace-nowrap p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors cursor-pointer"
+                className="flex items-center whitespace-nowrap p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl text-xs font-medium text-muted hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors cursor-pointer"
                 title="Xuất Video / Ảnh động / Snapshot PNG"
                 aria-label="Xuất ảnh hoặc video"
               >
@@ -276,9 +276,9 @@ export function VisualizerClient({
           {/* Share button */}
           <button
             onClick={handleShare}
-            className="flex items-center whitespace-nowrap p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors cursor-pointer"
+            className="flex items-center whitespace-nowrap p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl text-xs font-medium text-muted hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors cursor-pointer"
             title="Sao chép link giữ nguyên dữ liệu và bước đang xem"
-            aria-label="Sao chép link giữ nguyên dữ liệu và bước đang xem"
+            aria-label={copiedLink ? "Đã chép link" : "Chia sẻ: chép link giữ nguyên dữ liệu và bước đang xem"}
           >
             {copiedLink ? (
               <Check className="w-3.5 h-3.5 text-emerald-500" />
@@ -294,8 +294,8 @@ export function VisualizerClient({
               onClick={() => progress.setIsLessonPanelOpen((prev) => !prev)}
               className={`p-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors border cursor-pointer ${
                 progress.isLessonPanelOpen
-                  ? "bg-slate-100 dark:bg-slate-800 text-[#e06c53] border-slate-300 dark:border-slate-700"
-                  : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:text-slate-900 dark:hover:text-white"
+                  ? "bg-slate-100 dark:bg-slate-800 text-brand border-slate-300 dark:border-slate-700"
+                  : "bg-white dark:bg-slate-900 text-muted border-slate-200 dark:border-slate-800 hover:text-slate-900 dark:hover:text-white"
               }`}
               title={progress.isLessonPanelOpen ? "Đóng bảng giải thích" : "Mở bảng giải thích & code"}
             >
@@ -328,19 +328,19 @@ export function VisualizerClient({
                 <Lock className="w-8 h-8" />
               </div>
               <div className="space-y-2">
-                <span className="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-500/10 text-amber-500 border border-amber-500/20">
+                <span className="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-500/10 text-warn border border-amber-500/20">
                   Chưa tới bài này
                 </span>
                 <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white">
                   {lesson.code}. {lesson.title}
                 </h2>
-                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <p className="text-sm text-muted leading-relaxed">
                   Khóa học đi theo thứ tự, nên bạn nên qua bài trước đó
                   {progress.courseNav.prev ? (
                     <>
                       {" "}
                       (
-                      <span className="text-[#e06c53] font-semibold">
+                      <span className="text-brand font-semibold">
                         {progress.courseNav.prev.code}. {progress.courseNav.prev.title}
                       </span>
                       )
@@ -352,7 +352,7 @@ export function VisualizerClient({
               {progress.frontierLesson && (
                 <Link
                   href={`/learn/${progress.frontierLesson.id}`}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-[#e06c53] hover:bg-[#d05c43] text-white font-bold text-sm shadow-lg shadow-[#e06c53]/25 transition-all"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-brand-solid hover:bg-brand-solid-hover text-white font-bold text-sm shadow-lg shadow-[#e06c53]/25 transition-all"
                 >
                   <span>
                     Học tiếp: {progress.frontierLesson.code}. {progress.frontierLesson.title}
@@ -374,20 +374,20 @@ export function VisualizerClient({
               <div className="flex flex-col gap-3 pb-3 border-b border-slate-200/80 dark:border-slate-800/80">
                 <div className="min-w-0">
                   {lessonId && (
-                  <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-1">
+                  <div className="flex items-center gap-2 text-xs text-muted mb-1">
                     {progress.chapter && (
-                      <span className="px-2 py-0.5 rounded-full bg-[#e06c53]/10 text-[#e06c53] font-bold border border-[#e06c53]/25">
+                      <span className="px-2 py-0.5 rounded-full bg-[#e06c53]/10 text-brand font-bold border border-[#e06c53]/25">
                         Chương {progress.chapter.code}: {progress.chapter.title}
                       </span>
                     )}
                     <span>•</span>
-                    <span className="font-mono font-semibold text-slate-400">{lesson.code}</span>
+                    <span className="font-mono font-semibold text-muted">{lesson.code}</span>
                   </div>
                   )}
                   <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
                     {lesson.title}
                   </h2>
-                  <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                  <p className="text-xs sm:text-sm text-muted mt-1">
                     {lesson.subtitle}
                   </p>
                 </div>
@@ -442,10 +442,10 @@ export function VisualizerClient({
                       onClick={() => progress.setActiveStage(tab.stage)}
                       className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                         isActive
-                          ? "bg-[#e06c53] text-white border-[#e06c53] shadow-md shadow-[#e06c53]/25"
+                          ? "bg-brand-solid text-white border-[#e06c53] shadow-md shadow-[#e06c53]/25"
                           : tab.done
-                          ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/15"
-                          : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:text-slate-900 dark:hover:text-white"
+                          ? "bg-emerald-500/10 text-good border-emerald-500/30 hover:bg-emerald-500/15"
+                          : "bg-white dark:bg-slate-900 text-muted border-slate-200 dark:border-slate-800 hover:text-slate-900 dark:hover:text-white"
                       }`}
                     >
                       {tab.done && !isActive ? (
@@ -489,8 +489,8 @@ export function VisualizerClient({
                             }}
                             className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                               !challenge.isChallengeMode
-                                ? "bg-white dark:bg-slate-800 text-[#e06c53] shadow-sm border border-[#e06c53]/20"
-                                : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                                ? "bg-white dark:bg-slate-800 text-brand shadow-sm border border-[#e06c53]/20"
+                                : "text-muted hover:text-slate-900 dark:hover:text-white"
                             }`}
                           >
                             <Eye className="w-4 h-4 text-[#e06c53]" />
@@ -506,7 +506,7 @@ export function VisualizerClient({
                             className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                               challenge.isChallengeMode
                                 ? "bg-gradient-to-r from-[#e06c53] to-amber-500 text-white shadow-md shadow-[#e06c53]/25"
-                                : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                                : "text-muted hover:text-slate-900 dark:hover:text-white"
                             }`}
                           >
                             <Gamepad2 className="w-4 h-4 text-amber-200" />
@@ -518,7 +518,7 @@ export function VisualizerClient({
                           <button
                             type="button"
                             onClick={playback.handlePlayPause}
-                            className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold flex items-center gap-2 shadow-md shadow-emerald-600/20 transition-colors cursor-pointer"
+                            className="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold flex items-center gap-2 shadow-md shadow-emerald-600/20 transition-colors cursor-pointer"
                           >
                             {playback.isPlaying ? (
                               <Pause className="w-4 h-4 fill-current" />
@@ -670,7 +670,7 @@ export function VisualizerClient({
                             progress.handleUpdateStage({ demoCompleted: true });
                             progress.setActiveStage(3);
                           }}
-                          className="px-6 py-3 rounded-2xl bg-[#e06c53] hover:bg-[#d05c43] text-white font-bold text-sm shadow-lg shadow-[#e06c53]/25 flex items-center gap-2 cursor-pointer"
+                          className="px-6 py-3 rounded-2xl bg-brand-solid hover:bg-brand-solid-hover text-white font-bold text-sm shadow-lg shadow-[#e06c53]/25 flex items-center gap-2 cursor-pointer"
                         >
                           <span>Đã thử tương tác → Sang Chặng 3: Thực hành Quiz</span>
                           <ArrowRight className="w-4 h-4" />
@@ -724,11 +724,11 @@ export function VisualizerClient({
                 {progress.courseNav.prev ? (
                   <Link
                     href={`/learn/${progress.courseNav.prev.id}`}
-                    className="flex items-center gap-2 px-4 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:border-[#e06c53] hover:text-[#e06c53] transition-all"
+                    className="flex items-center gap-2 px-4 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:border-[#e06c53] hover:text-brand transition-all"
                   >
                     <ArrowLeft className="w-4 h-4 shrink-0" />
                     <div className="text-left min-w-0">
-                      <div className="text-[10px] text-slate-400">
+                      <div className="text-[10px] text-muted">
                         Bài trước ({progress.courseNav.prev.code})
                       </div>
                       <div className="font-bold truncate">{progress.courseNav.prev.title}</div>
@@ -742,10 +742,10 @@ export function VisualizerClient({
                   progress.isCompletedInRoadmap ? (
                     <Link
                       href={`/learn/${progress.courseNav.next.id}`}
-                      className="flex items-center justify-between sm:justify-end gap-2 px-4 py-2.5 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 transition-all sm:ml-auto"
+                      className="flex items-center justify-between sm:justify-end gap-2 px-4 py-2.5 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 text-xs font-semibold text-good hover:bg-emerald-500/20 transition-all sm:ml-auto"
                     >
                       <div className="text-left sm:text-right min-w-0">
-                        <div className="text-[10px] text-emerald-500/80">
+                        <div className="text-[10px] text-good">
                           Đã mở khóa • Bài tiếp theo ({progress.courseNav.next.code})
                         </div>
                         <div className="font-bold truncate">{progress.courseNav.next.title}</div>
@@ -755,10 +755,10 @@ export function VisualizerClient({
                   ) : (
                     <div
                       title="Hoàn thành đủ các chặng (Lý thuyết, Quiz & Code) để mở khóa bài tiếp theo"
-                      className="flex items-center justify-between sm:justify-end gap-2 px-4 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900/50 text-xs font-semibold text-slate-400 dark:text-slate-500 cursor-not-allowed sm:ml-auto opacity-75"
+                      className="flex items-center justify-between sm:justify-end gap-2 px-4 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900/50 text-xs font-semibold text-muted cursor-not-allowed sm:ml-auto"
                     >
                       <div className="text-left sm:text-right min-w-0">
-                        <div className="text-[10px] text-slate-400">Pass đủ các chặng để mở khóa</div>
+                        <div className="text-[10px] text-muted">Pass đủ các chặng để mở khóa</div>
                         <div className="font-bold truncate">
                           {progress.courseNav.next.code}. {progress.courseNav.next.title}
                         </div>

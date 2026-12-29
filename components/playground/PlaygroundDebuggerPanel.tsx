@@ -52,25 +52,25 @@ export function PlaygroundDebuggerPanel({
       {/* Metrics Row */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
         <div className="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700">
-          <p className="text-slate-400 text-[10px] uppercase font-bold">Khung hình</p>
+          <p className="text-muted text-[10px] uppercase font-bold">Khung hình</p>
           <p className="font-mono font-extrabold text-slate-900 dark:text-white text-sm sm:text-base">
             {stats.stepsCount}
           </p>
         </div>
         <div className="p-2 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60">
-          <p className="text-amber-600 dark:text-amber-400 text-[10px] uppercase font-bold">So sánh</p>
+          <p className="text-warn text-[10px] uppercase font-bold">So sánh</p>
           <p className="font-mono font-extrabold text-amber-700 dark:text-amber-300 text-sm sm:text-base">
             {stats.comparisons}
           </p>
         </div>
         <div className="p-2 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60">
-          <p className="text-rose-600 dark:text-rose-400 text-[10px] uppercase font-bold">Thao tác</p>
+          <p className="text-bad text-[10px] uppercase font-bold">Thao tác</p>
           <p className="font-mono font-extrabold text-rose-700 dark:text-rose-300 text-sm sm:text-base">
             {stats.swaps}
           </p>
         </div>
         <div className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60">
-          <p className="text-emerald-600 dark:text-emerald-400 text-[10px] uppercase font-bold">Thời gian</p>
+          <p className="text-good text-[10px] uppercase font-bold">Thời gian</p>
           <p className="font-mono font-extrabold text-emerald-700 dark:text-emerald-300 text-sm sm:text-base">
             {durationMs}ms
           </p>
@@ -85,14 +85,14 @@ export function PlaygroundDebuggerPanel({
             <span>Theo dõi biến trực tiếp (Variable Watch)</span>
           </span>
           {currentFrame?.line && (
-            <span className="font-mono text-[11px] px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-300 border border-amber-500/25 font-bold">
+            <span className="font-mono text-[11px] px-2 py-0.5 rounded-full bg-amber-500/10 text-warn border border-amber-500/25 font-bold">
               Dòng #{currentFrame.line}
             </span>
           )}
         </div>
 
         {varsEntries.length === 0 ? (
-          <div className="rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-dashed border-slate-200 dark:border-slate-800 px-3 py-2.5 text-[11px] text-slate-400 font-mono">
+          <div className="rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-dashed border-slate-200 dark:border-slate-800 px-3 py-2.5 text-[11px] text-muted font-mono">
             {"// Truyền vars: { i, j } hoặc gọi viz.watch({ ... }) để soi biến từng bước"}
           </div>
         ) : (
@@ -108,8 +108,8 @@ export function PlaygroundDebuggerPanel({
                       : "bg-slate-50 dark:bg-slate-950/70 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300"
                   }`}
                 >
-                  <span className="text-slate-500 dark:text-slate-400 font-semibold">{name}:</span>
-                  <span className="font-extrabold text-emerald-600 dark:text-emerald-400">{val}</span>
+                  <span className="text-muted font-semibold">{name}:</span>
+                  <span className="font-extrabold text-good">{val}</span>
                   {changed && <Activity className="w-3 h-3 text-amber-500 animate-pulse" />}
                 </div>
               );
@@ -120,27 +120,27 @@ export function PlaygroundDebuggerPanel({
 
       {/* Synced Console Sandbox Drawer */}
       <div className="space-y-1.5">
-        <div className="flex items-center justify-between text-xs text-slate-500 font-semibold px-0.5">
+        <div className="flex items-center justify-between text-xs text-muted font-semibold px-0.5">
           <span className="flex items-center gap-1.5">
             <Terminal className="w-3.5 h-3.5 text-emerald-500" />
             <span>Console Sandbox ({logs.length})</span>
-            <span className="text-[10px] text-slate-400 font-normal hidden sm:inline">
+            <span className="text-[10px] text-muted font-normal hidden sm:inline">
               • Bấm vào log để nhảy tới bước tương ứng
             </span>
           </span>
           <button
             type="button"
             onClick={onClearLogs}
-            className="text-[11px] text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 flex items-center gap-1 cursor-pointer"
+            className="text-[11px] text-muted hover:text-slate-700 dark:hover:text-slate-200 flex items-center gap-1 cursor-pointer"
           >
             <Trash2 className="w-3 h-3" />
             <span>Xóa log</span>
           </button>
         </div>
 
-        <div className="h-32 overflow-y-auto rounded-xl bg-slate-950 p-2.5 font-mono text-[11px] text-slate-300 space-y-1 border border-slate-800">
+        <div className="h-32 overflow-y-auto rounded-xl bg-slate-950 p-2.5 font-mono text-[11px] text-slate-300 space-y-1 border border-slate-800 on-dark">
           {logs.length === 0 ? (
-            <p className="text-slate-500 italic">{"// Chưa có log nào từ console.log()"}</p>
+            <p className="text-muted italic">{"// Chưa có log nào từ console.log()"}</p>
           ) : (
             logs.map((lg, i) => (
               <button
@@ -150,9 +150,9 @@ export function PlaygroundDebuggerPanel({
                 className="w-full text-left flex items-start gap-2 px-1.5 py-0.5 rounded hover:bg-slate-800/80 transition-colors cursor-pointer group"
                 title={`Nhảy tới Bước ${lg.stepIndex + 1}`}
               >
-                <span className="text-slate-600 text-[10px] shrink-0">{lg.timestamp}</span>
+                <span className="text-muted text-[10px] shrink-0">{lg.timestamp}</span>
                 {lg.type === "log" && (
-                  <span className="px-1.5 rounded bg-emerald-500/15 text-emerald-400 text-[10px] shrink-0 flex items-center gap-0.5">
+                  <span className="px-1.5 rounded bg-emerald-500/15 text-good text-[10px] shrink-0 flex items-center gap-0.5">
                     @{lg.stepIndex + 1}
                     <ArrowRight className="w-2.5 h-2.5 opacity-0 group-hover:opacity-100 transition-opacity" />
                   </span>
@@ -160,7 +160,7 @@ export function PlaygroundDebuggerPanel({
                 <span
                   className={`break-words ${
                     lg.type === "error"
-                      ? "text-rose-400 font-bold"
+                      ? "text-bad font-bold"
                       : lg.type === "warn"
                       ? "text-amber-300"
                       : lg.type === "info"

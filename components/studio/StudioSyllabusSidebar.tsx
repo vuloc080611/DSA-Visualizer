@@ -98,7 +98,7 @@ export function StudioSyllabusSidebar({
           onClick={onToggle}
           title="Hiện danh mục khóa học"
           aria-label="Hiện danh mục khóa học"
-          className="p-2 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:text-[#e06c53] hover:bg-[#e06c53]/10 border border-slate-200 dark:border-slate-800 transition-colors cursor-pointer"
+          className="p-2 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:text-brand hover:bg-[#e06c53]/10 border border-slate-200 dark:border-slate-800 transition-colors cursor-pointer"
         >
           <PanelLeftOpen className="w-4 h-4" />
         </button>
@@ -106,13 +106,13 @@ export function StudioSyllabusSidebar({
         <button
           onClick={onToggle}
           title={`Mở danh sách ${totalLessonsCount} bài học DSA`}
-          className="flex flex-col items-center gap-2.5 text-slate-400 hover:text-[#e06c53] transition-colors cursor-pointer group"
+          className="flex flex-col items-center gap-2.5 text-muted hover:text-brand transition-colors cursor-pointer group"
         >
           <BookOpen className="w-4 h-4 text-[#e06c53]" />
           <span className="text-[11px] font-bold tracking-wider uppercase [writing-mode:vertical-rl] rotate-180">
             Khóa học
           </span>
-          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 group-hover:border-[#e06c53]/40">
+          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-muted group-hover:border-[#e06c53]/40">
             {totalCompletedCount}/{totalLessonsCount}
           </span>
         </button>
@@ -139,14 +139,14 @@ export function StudioSyllabusSidebar({
             </span>
           </div>
           <div className="flex items-center gap-1.5 shrink-0">
-            <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+            <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-muted">
               {totalCompletedCount}/{totalLessonsCount}
             </span>
             <button
               onClick={onToggle}
               title="Ẩn thanh khóa học"
               aria-label="Ẩn thanh khóa học"
-              className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-[#e06c53] hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg text-muted hover:text-brand hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
             >
               <PanelLeftClose className="w-4 h-4" />
             </button>
@@ -174,7 +174,7 @@ export function StudioSyllabusSidebar({
           {searchQuery && (
             <button
               onClick={() => setSearchQuery("")}
-              className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+              className="absolute right-2 top-1/2 -translate-y-1/2 text-muted hover:text-slate-600"
             >
               <X className="w-3 h-3" />
             </button>
@@ -187,8 +187,8 @@ export function StudioSyllabusSidebar({
             onClick={() => setFilterMode("all")}
             className={`px-2 py-1 rounded-lg font-medium transition-colors cursor-pointer ${
               filterMode === "all"
-                ? "bg-[#e06c53]/15 text-[#e06c53] font-bold"
-                : "text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-900"
+                ? "bg-[#e06c53]/15 text-brand font-bold"
+                : "text-muted hover:bg-slate-100 dark:hover:bg-slate-900"
             }`}
           >
             Tất cả
@@ -197,8 +197,8 @@ export function StudioSyllabusSidebar({
             onClick={() => setFilterMode("completed")}
             className={`px-2 py-1 rounded-lg font-medium transition-colors cursor-pointer ${
               filterMode === "completed"
-                ? "bg-emerald-500/15 text-emerald-500 font-bold"
-                : "text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-900"
+                ? "bg-emerald-500/15 text-good font-bold"
+                : "text-muted hover:bg-slate-100 dark:hover:bg-slate-900"
             }`}
           >
             Đã Pass
@@ -207,8 +207,8 @@ export function StudioSyllabusSidebar({
             onClick={() => setFilterMode("uncompleted")}
             className={`px-2 py-1 rounded-lg font-medium transition-colors cursor-pointer ${
               filterMode === "uncompleted"
-                ? "bg-amber-500/15 text-amber-500 font-bold"
-                : "text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-900"
+                ? "bg-amber-500/15 text-warn font-bold"
+                : "text-muted hover:bg-slate-100 dark:hover:bg-slate-900"
             }`}
           >
             Chưa học
@@ -244,7 +244,7 @@ export function StudioSyllabusSidebar({
                 </div>
 
                 <div className="flex items-center gap-1.5 shrink-0 ml-1">
-                  <span className="text-[10px] font-mono text-slate-400">
+                  <span className="text-[10px] font-mono text-muted">
                     {chapter.completedCount}/{chapter.totalCount}
                   </span>
                   {isChapterOpen ? (
@@ -268,7 +268,7 @@ export function StudioSyllabusSidebar({
                           key={lesson.id}
                           href={`/learn/${lesson.id}`}
                           title="Bài này nằm sau trong lộ trình, bạn vẫn có thể xem trước"
-                          className="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs text-slate-500 dark:text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-900/80 hover:text-slate-900 dark:hover:text-white transition-colors"
+                          className="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs text-muted hover:bg-slate-100 dark:hover:bg-slate-900/80 hover:text-slate-900 dark:hover:text-white transition-colors"
                         >
                           <div className="flex items-center gap-2 truncate">
                             <span className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
@@ -292,8 +292,8 @@ export function StudioSyllabusSidebar({
                         }}
                         className={`flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs transition-all ${
                           isActive
-                            ? "bg-[#e06c53] text-white font-bold shadow-sm shadow-[#e06c53]/20"
-                            : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900/80 hover:text-slate-900 dark:hover:text-white"
+                            ? "bg-brand-solid text-white font-bold shadow-sm shadow-[#e06c53]/20"
+                            : "text-muted hover:bg-slate-100 dark:hover:bg-slate-900/80 hover:text-slate-900 dark:hover:text-white"
                         }`}
                       >
                         <div className="flex items-center gap-2 truncate">
@@ -302,7 +302,7 @@ export function StudioSyllabusSidebar({
                               isDone
                                 ? isActive
                                   ? "bg-white/20 text-white"
-                                  : "bg-emerald-500/20 text-emerald-500 font-bold"
+                                  : "bg-emerald-500/20 text-good font-bold"
                                 : isActive
                                 ? "border border-white/60 text-transparent"
                                 : "border border-slate-300 dark:border-slate-700 text-transparent"
@@ -310,7 +310,7 @@ export function StudioSyllabusSidebar({
                           >
                             {isDone && <Check className="w-2.5 h-2.5 stroke-[3]" />}
                           </span>
-                          <span className={`font-mono text-[10px] shrink-0 ${isActive ? "text-white/80" : "text-slate-400"}`}>
+                          <span className={`font-mono text-[10px] shrink-0 ${isActive ? "text-white/80" : "text-muted"}`}>
                             {lesson.code}
                           </span>
                           <span className="truncate">{lesson.title}</span>

@@ -134,7 +134,7 @@ export default function HomePage() {
           >
             <Link
               href="/visualizer/quick-sort?play=1"
-              className="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-600/25 flex items-center gap-2 transition-colors"
+              className="px-6 py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-lg shadow-emerald-600/25 flex items-center gap-2 transition-colors"
             >
               <Play className="w-4 h-4 fill-current" />
               <span>Xem Quick Sort chạy</span>
@@ -177,7 +177,7 @@ export default function HomePage() {
                 </span>
                 <Cpu className="w-5 h-5 text-emerald-500" />
               </div>
-              <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">Thuật toán có sẵn</div>
+              <div className="text-xs font-semibold text-muted">Thuật toán có sẵn</div>
             </motion.div>
 
             {/* Card 2: 11 Chủ đề */}
@@ -187,12 +187,12 @@ export default function HomePage() {
             >
               <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-amber-500 to-yellow-400 opacity-60 group-hover:opacity-100 transition-opacity" />
               <div className="flex items-center justify-between mb-1">
-                <span className="text-2xl sm:text-3xl font-black text-amber-500 font-mono">
+                <span className="text-2xl sm:text-3xl font-black text-warn font-mono">
                   <AnimatedCounter target={CATEGORIES.length - 1} suffix=" Chủ đề" />
                 </span>
                 <Layers className="w-5 h-5 text-amber-500" />
               </div>
-              <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">Danh mục phong phú</div>
+              <div className="text-xs font-semibold text-muted">Danh mục phong phú</div>
             </motion.div>
 
             {/* Card 3: 3 Ngôn ngữ */}
@@ -202,10 +202,10 @@ export default function HomePage() {
             >
               <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-cyan-500 to-blue-400 opacity-60 group-hover:opacity-100 transition-opacity" />
               <div className="flex items-center justify-between mb-1">
-                <span className="text-2xl sm:text-3xl font-black text-cyan-500 font-mono">4</span>
+                <span className="text-2xl sm:text-3xl font-black text-info font-mono">4</span>
                 <Code2 className="w-5 h-5 text-cyan-500" />
               </div>
-              <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">Java, C++, Python, TS</div>
+              <div className="text-xs font-semibold text-muted">Java, C++, Python, TS</div>
             </motion.div>
 
             {/* Card 4: Bài học */}
@@ -220,7 +220,7 @@ export default function HomePage() {
                 </span>
                 <BookOpen className="w-5 h-5 text-purple-500" />
               </div>
-              <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">Bài học theo lộ trình</div>
+              <div className="text-xs font-semibold text-muted">Bài học theo lộ trình</div>
             </motion.div>
           </motion.div>
 
@@ -251,7 +251,7 @@ export default function HomePage() {
                     <span>Lộ Trình Học DSA</span>
                     <ArrowRight className="w-4 h-4 text-teal-400 transform group-hover:translate-x-1 transition-transform" />
                   </h3>
-                  <p className="text-xs text-slate-400 leading-relaxed line-clamp-2">
+                  <p className="text-xs text-muted leading-relaxed line-clamp-2">
                     Lộ trình bài bản 4 cấp độ từ Khởi động đến Đỉnh cao DP. Tự động lưu tiến độ vào trình duyệt và mở khóa 4 huy hiệu vinh danh!
                   </p>
                 </div>
@@ -278,7 +278,7 @@ export default function HomePage() {
                     <span>Bảng Tra Cứu Big-O</span>
                     <ArrowRight className="w-4 h-4 text-amber-400 transform group-hover:translate-x-1 transition-transform" />
                   </h3>
-                  <p className="text-xs text-slate-400 leading-relaxed line-clamp-2">
+                  <p className="text-xs text-muted leading-relaxed line-clamp-2">
                     So sánh đồ thị toán học trực quan O(1) đến O(2^N), ma trận Thời gian & Không gian của {ALGORITHMS.length} thuật toán và bí quyết phỏng vấn Big Tech.
                   </p>
                 </div>
@@ -354,7 +354,7 @@ export default function HomePage() {
           </div>
         ) : (
           <div className="text-center py-16 space-y-3">
-            <p className="text-slate-500 dark:text-slate-400 text-sm">
+            <p className="text-muted text-sm">
               Không tìm thấy thuật toán nào phù hợp với từ khóa &quot;{searchQuery}&quot;.
             </p>
             <button
@@ -362,7 +362,7 @@ export default function HomePage() {
                 setSearchQuery("");
                 setSelectedCategory("all");
               }}
-              className="text-xs font-semibold text-emerald-500 hover:underline"
+              className="text-xs font-semibold text-good hover:underline"
             >
               Đặt lại bộ lọc
             </button>
@@ -373,14 +373,14 @@ export default function HomePage() {
       {/* Big-O Cheat Sheet Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-slate-200 dark:border-slate-800">
         <div className="space-y-4 mb-6 text-center sm:text-left">
-          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-good">
             <Cpu className="w-4 h-4" />
             <span>Tóm tắt độ phức tạp</span>
           </div>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
             Bảng Tra Cứu Độ Phức Tạp (Complexity Cheat Sheet)
           </h2>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
+          <p className="text-sm text-muted">
             So sánh nhanh độ phức tạp thời gian và không gian của các giải thuật đã cài đặt.
           </p>
         </div>
@@ -407,16 +407,16 @@ export default function HomePage() {
                   <td className="py-3 px-4 font-sans font-bold text-slate-900 dark:text-white">
                     {alg.name}
                   </td>
-                  <td className="py-3 px-4 uppercase text-[11px] text-slate-500 font-sans">
+                  <td className="py-3 px-4 uppercase text-[11px] text-muted font-sans">
                     {alg.category}
                   </td>
-                  <td className="py-3 px-4 text-emerald-600 dark:text-emerald-400 font-semibold">
+                  <td className="py-3 px-4 text-good font-semibold">
                     {alg.complexity.best}
                   </td>
-                  <td className="py-3 px-4 text-amber-600 dark:text-amber-400 font-semibold">
+                  <td className="py-3 px-4 text-warn font-semibold">
                     {alg.complexity.average}
                   </td>
-                  <td className="py-3 px-4 text-rose-600 dark:text-rose-400 font-semibold">
+                  <td className="py-3 px-4 text-bad font-semibold">
                     {alg.complexity.worst}
                   </td>
                   <td className="py-3 px-4 text-blue-600 dark:text-blue-400 font-semibold">
@@ -425,7 +425,7 @@ export default function HomePage() {
                   <td className="py-3 px-4 text-right font-sans">
                     <Link
                       href={`/visualizer/${alg.id}`}
-                      className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline inline-flex items-center gap-1"
+                      className="text-xs font-semibold text-good hover:underline inline-flex items-center gap-1"
                     >
                       <span>Xem</span>
                       <ArrowRight className="w-3 h-3" />

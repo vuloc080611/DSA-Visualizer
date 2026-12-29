@@ -208,7 +208,7 @@ export function ControlPanel({
               "px-5 py-2.5 rounded-xl font-semibold text-sm flex items-center gap-2 shadow-md transition-all duration-200",
               isPlaying
                 ? "bg-amber-500 hover:bg-amber-600 text-white shadow-amber-500/25"
-                : "bg-emerald-500 hover:bg-emerald-600 text-white shadow-emerald-500/25"
+                : "bg-emerald-700 hover:bg-emerald-800 text-white shadow-emerald-500/25"
             )}
             title={isPlaying ? "Tạm dừng" : "Bắt đầu chạy"}
           >
@@ -238,7 +238,7 @@ export function ControlPanel({
 
         {/* Speed Controls */}
         <div className="flex items-center gap-2">
-          <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Tốc độ:</span>
+          <span className="text-xs font-medium text-muted">Tốc độ:</span>
           <div className="flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700">
             {speedOptions.map((opt) => (
               <button
@@ -247,8 +247,8 @@ export function ControlPanel({
                 className={cn(
                   "px-2.5 py-1 text-xs font-semibold rounded-lg transition-all",
                   speed === opt.value
-                    ? "bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-sm"
-                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                    ? "bg-white dark:bg-slate-900 text-good shadow-sm"
+                    : "text-muted hover:text-slate-900 dark:hover:text-white"
                 )}
               >
                 {opt.label}
@@ -264,11 +264,11 @@ export function ControlPanel({
                 "flex items-center gap-1.5 px-2.5 py-2 rounded-xl border transition-all text-xs font-semibold",
                 isQuizMode
                   ? "bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-300 dark:border-amber-800 shadow-sm ring-1 ring-amber-400"
-                  : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:text-slate-800 dark:hover:text-slate-200"
+                  : "bg-slate-100 dark:bg-slate-800 text-muted border-slate-200 dark:border-slate-700 hover:text-slate-800 dark:hover:text-slate-200"
               )}
               title={isQuizMode ? "Đang bật chế độ Thử Thách (Quiz Mode)" : "Bật chế độ Thử Thách / Luyện phỏng vấn LeetCode"}
             >
-              <Gamepad2 className={cn("w-4 h-4", isQuizMode ? "text-amber-500 animate-bounce" : "text-slate-400")} />
+              <Gamepad2 className={cn("w-4 h-4", isQuizMode ? "text-warn animate-bounce" : "text-muted")} />
               <span className="hidden sm:inline">Thử thách</span>
               <span
                 className={cn(
@@ -289,8 +289,8 @@ export function ControlPanel({
             className={cn(
               "flex items-center gap-1.5 px-2.5 py-2 rounded-xl border transition-all text-xs font-semibold",
               soundEnabled
-                ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border-emerald-300 dark:border-emerald-800 shadow-sm"
-                : "bg-slate-100 dark:bg-slate-800 text-slate-400 border-slate-200 dark:border-slate-700 hover:text-slate-600 dark:hover:text-slate-200"
+                ? "bg-emerald-50 dark:bg-emerald-950/40 text-good border-emerald-300 dark:border-emerald-800 shadow-sm"
+                : "bg-slate-100 dark:bg-slate-800 text-muted border-slate-200 dark:border-slate-700 hover:text-slate-600 dark:hover:text-slate-200"
             )}
             title={soundEnabled ? "Tắt âm thanh giải thuật" : "Bật âm thanh cao độ theo giá trị (Pitch Audio)"}
           >
@@ -311,7 +311,7 @@ export function ControlPanel({
 
       {/* Progress Bar / Step Slider */}
       <div className="space-y-1.5 pt-1">
-        <div className="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400 font-mono">
+        <div className="flex justify-between items-center text-xs text-muted font-mono">
           <span>Tiến trình giải thuật</span>
           <span>
             Bước <strong className="text-slate-900 dark:text-white">{currentStepIndex + 1}</strong> / {totalSteps}
@@ -319,6 +319,8 @@ export function ControlPanel({
         </div>
         <input
           type="range"
+          aria-label="Bước đang xem"
+          aria-valuetext={`Bước ${currentStepIndex + 1} trên ${totalSteps}`}
           min={0}
           max={Math.max(totalSteps - 1, 0)}
           value={currentStepIndex}
@@ -333,7 +335,7 @@ export function ControlPanel({
         <div className="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
           {category === "pathfinding" ? (
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Mê cung:</span>
+              <span className="text-xs font-medium text-muted">Mê cung:</span>
               {onRandomize && (
                 <button
                   onClick={onRandomize}
@@ -358,7 +360,7 @@ export function ControlPanel({
                 <button
                   onClick={onReversed}
                   disabled={isPlaying}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 disabled:opacity-50 transition-colors border border-slate-200 dark:border-slate-700"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-bad hover:bg-rose-50 dark:hover:bg-rose-950/40 disabled:opacity-50 transition-colors border border-slate-200 dark:border-slate-700"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   <span>Xóa tường</span>
@@ -367,7 +369,7 @@ export function ControlPanel({
             </div>
           ) : category === "graph" ? (
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-medium text-slate-600 dark:text-slate-400">Đồ thị:</span>
+              <span className="text-xs font-medium text-muted">Đồ thị:</span>
               <button
                 type="button"
                 onClick={onRandomize}
@@ -391,7 +393,7 @@ export function ControlPanel({
             </div>
           ) : category === "tree" ? (
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Dữ liệu cây:</span>
+              <span className="text-xs font-medium text-muted">Dữ liệu cây:</span>
               {onNearlySorted && (
                 <button
                   onClick={onNearlySorted}
@@ -415,7 +417,7 @@ export function ControlPanel({
             </div>
           ) : (
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Dữ liệu mẫu:</span>
+              <span className="text-xs font-medium text-muted">Dữ liệu mẫu:</span>
 
               {onRandomize && (
                 <button
@@ -460,7 +462,7 @@ export function ControlPanel({
                 setShowCustomModal(true);
               }}
               disabled={isPlaying}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 disabled:opacity-50 transition-colors border border-emerald-200 dark:border-emerald-800"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-good bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 disabled:opacity-50 transition-colors border border-emerald-200 dark:border-emerald-800"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
               <span>{category === "tree" ? "Tùy chỉnh dãy số cây..." : "Tùy chỉnh mảng..."}</span>
@@ -499,7 +501,7 @@ export function ControlPanel({
               <button
                 onClick={() => setShowCustomModal(false)}
                 aria-label="Đóng"
-                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-sm"
+                className="text-muted hover:text-slate-600 dark:hover:text-slate-200 text-sm"
               >
                 ✕
               </button>
@@ -513,7 +515,7 @@ export function ControlPanel({
                   "flex-1 py-1.5 rounded-lg text-xs font-semibold transition-all",
                   customTab === "manual"
                     ? "bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs"
-                    : "text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
+                    : "text-muted hover:text-slate-800 dark:hover:text-slate-200"
                 )}
               >
                 ✏️ Nhập tay
@@ -523,8 +525,8 @@ export function ControlPanel({
                 className={cn(
                   "flex-1 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5",
                   customTab === "file"
-                    ? "bg-emerald-500 text-white shadow-xs font-bold"
-                    : "text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
+                    ? "bg-emerald-700 text-white shadow-xs font-bold"
+                    : "text-muted hover:text-slate-800 dark:hover:text-slate-200"
                 )}
               >
                 <Upload className="w-3.5 h-3.5" />
@@ -534,7 +536,7 @@ export function ControlPanel({
 
             {customTab === "manual" ? (
               <div className="space-y-3">
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-muted">
                   Nhập các số nguyên phân cách bằng dấu phẩy hoặc khoảng trắng (3 đến {category === "tree" ? 12 : MAX_ITEMS} phần tử).
                 </p>
 
@@ -558,7 +560,7 @@ export function ControlPanel({
               </div>
             ) : (
               <div className="space-y-3">
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-muted">
                   Kéo thả hoặc chọn tệp .csv, .json, hoặc .txt từ máy tính để tự động trích xuất các số.
                 </p>
 
@@ -575,7 +577,7 @@ export function ControlPanel({
                     <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
                       {uploadedFileName ? uploadedFileName : "Chọn hoặc kéo thả tệp tại đây"}
                     </span>
-                    <span className="text-[10px] text-slate-400">.csv, .json, .txt (tối đa {MAX_ITEMS} số)</span>
+                    <span className="text-[10px] text-muted">.csv, .json, .txt (tối đa {MAX_ITEMS} số)</span>
                   </label>
                 </div>
 
@@ -607,7 +609,7 @@ export function ControlPanel({
             )}
 
             {inputError && (
-              <p role="alert" className="text-xs text-rose-500 font-medium flex items-center gap-1.5">
+              <p role="alert" className="text-xs text-bad font-medium flex items-center gap-1.5">
                 <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                 <span>{inputError}</span>
               </p>
@@ -622,7 +624,7 @@ export function ControlPanel({
               </button>
               <button
                 onClick={handleApplyCustom}
-                className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-emerald-500 hover:bg-emerald-600 shadow-md shadow-emerald-500/25 flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-emerald-700 hover:bg-emerald-800 shadow-md shadow-emerald-500/25 flex items-center gap-1.5 cursor-pointer"
               >
                 <Check className="w-3.5 h-3.5" />
                 <span>Áp dụng dữ liệu</span>

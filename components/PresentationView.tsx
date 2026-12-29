@@ -133,7 +133,7 @@ export function PresentationView({
           <Code2 className="w-5 h-5" />
           {showCode ? "Ẩn code" : "Hiện code"}
         </button>
-        <span className="ml-auto hidden lg:inline text-sm text-slate-600 dark:text-slate-400">
+        <span className="ml-auto hidden lg:inline text-sm text-muted">
           ← → chuyển bước · Space tự chạy · C ẩn/hiện code · Esc thoát
         </span>
       </footer>

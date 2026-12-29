@@ -21,7 +21,7 @@ export function LinearOpsCanvas({ currentStep }: LinearOpsCanvasProps) {
           <Layers className="w-4 h-4 text-[#e06c53]" />
           <span>Thao tác hiện tại:</span>
         </div>
-        <span className="font-mono font-bold px-2.5 py-0.5 rounded-full bg-[#e06c53]/15 text-[#e06c53] border border-[#e06c53]/30">
+        <span className="font-mono font-bold px-2.5 py-0.5 rounded-full bg-[#e06c53]/15 text-brand border border-[#e06c53]/30">
           {action}
         </span>
       </div>
@@ -29,15 +29,15 @@ export function LinearOpsCanvas({ currentStep }: LinearOpsCanvasProps) {
       {/* Dual Comparison Grid: Stack (LIFO) vs Queue (FIFO) */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* STACK - LIFO */}
-        <div className="rounded-2xl bg-slate-950 border border-slate-800 p-4 flex flex-col items-center space-y-3">
+        <div className="rounded-2xl bg-slate-950 border border-slate-800 p-4 flex flex-col items-center space-y-3 on-dark">
           <div className="w-full flex items-center justify-between text-xs">
-            <span className="font-bold text-amber-400">STACK (Ngăn xếp • LIFO)</span>
-            <span className="font-mono text-slate-400">Size: {stack.length}</span>
+            <span className="font-bold text-warn">STACK (Ngăn xếp • LIFO)</span>
+            <span className="font-mono text-muted">Size: {stack.length}</span>
           </div>
 
           <div className="w-44 h-52 border-b-4 border-l-4 border-r-4 border-slate-700 rounded-b-2xl bg-slate-900/50 p-2 flex flex-col-reverse items-center gap-2 overflow-hidden">
             {stack.length === 0 ? (
-              <div className="m-auto text-xs text-slate-500 italic">Stack rỗng</div>
+              <div className="m-auto text-xs text-muted italic">Stack rỗng</div>
             ) : (
               <AnimatePresence>
                 {stack.map((item, idx) => {
@@ -66,26 +66,26 @@ export function LinearOpsCanvas({ currentStep }: LinearOpsCanvasProps) {
               </AnimatePresence>
             )}
           </div>
-          <p className="text-[11px] text-slate-400 text-center">
+          <p className="text-[11px] text-muted text-center">
             Push thêm vào đỉnh • Pop rút từ <strong>đỉnh (vào sau ra trước)</strong>
           </p>
         </div>
 
         {/* QUEUE - FIFO */}
-        <div className="rounded-2xl bg-slate-950 border border-slate-800 p-4 flex flex-col justify-between space-y-3">
+        <div className="rounded-2xl bg-slate-950 border border-slate-800 p-4 flex flex-col justify-between space-y-3 on-dark">
           <div className="w-full flex items-center justify-between text-xs">
-            <span className="font-bold text-emerald-400">QUEUE (Hàng đợi • FIFO)</span>
-            <span className="font-mono text-slate-400">Size: {queue.length}</span>
+            <span className="font-bold text-good">QUEUE (Hàng đợi • FIFO)</span>
+            <span className="font-mono text-muted">Size: {queue.length}</span>
           </div>
 
           <div className="flex-1 flex flex-col justify-center gap-2">
-            <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 px-1">
-              <span className="text-emerald-400 font-bold">← FRONT (Dequeue ra)</span>
-              <span className="text-cyan-400 font-bold">BACK (Enqueue vào) ←</span>
+            <div className="flex items-center justify-between text-[10px] font-mono text-muted px-1">
+              <span className="text-good font-bold">← FRONT (Dequeue ra)</span>
+              <span className="text-info font-bold">BACK (Enqueue vào) ←</span>
             </div>
             <div className="w-full min-h-[88px] border-t-4 border-b-4 border-slate-700 bg-slate-900/50 p-3 flex items-center gap-2 overflow-x-auto rounded-lg">
               {queue.length === 0 ? (
-                <div className="m-auto text-xs text-slate-500 italic">Queue rỗng</div>
+                <div className="m-auto text-xs text-muted italic">Queue rỗng</div>
               ) : (
                 <AnimatePresence>
                   {queue.map((item, idx) => (
@@ -117,7 +117,7 @@ export function LinearOpsCanvas({ currentStep }: LinearOpsCanvasProps) {
             </div>
           </div>
 
-          <p className="text-[11px] text-slate-400 text-center">
+          <p className="text-[11px] text-muted text-center">
             Enqueue vào đuôi • Dequeue lấy ở <strong>đầu (vào trước ra trước)</strong>
           </p>
         </div>

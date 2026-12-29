@@ -39,7 +39,7 @@ export function StageTheoryView({
       {/* Chapter Intro Banner (Displayed at first lesson of chapter, or collapsible summary) */}
       {isFirstInChapter && (
         <div className="rounded-2xl border border-[#e06c53]/30 bg-gradient-to-br from-[#e06c53]/10 via-amber-500/5 to-transparent p-5 space-y-3">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#e06c53]">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand">
             <BookMarked className="w-4 h-4" />
             <span>Mở đầu Chương {chapter.code}: {chapter.title}</span>
           </div>
@@ -75,11 +75,11 @@ export function StageTheoryView({
           {theory.problemAndApplications}
         </p>
         <div className="space-y-1.5 pt-1">
-          <div className="text-xs font-bold text-slate-500 uppercase tracking-wider">Ứng dụng thực tiễn:</div>
+          <div className="text-xs font-bold text-muted uppercase tracking-wider">Ứng dụng thực tiễn:</div>
           <ul className="space-y-1">
             {theory.realWorldApps.map((app, i) => (
-              <li key={i} className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 flex items-start gap-2">
-                <span className="text-emerald-500 mt-0.5">▸</span>
+              <li key={i} className="text-xs sm:text-sm text-muted flex items-start gap-2">
+                <span className="text-good mt-0.5">▸</span>
                 <span>{app}</span>
               </li>
             ))}
@@ -123,7 +123,7 @@ export function StageTheoryView({
         </ol>
 
         <div className="rounded-xl bg-cyan-500/10 border border-cyan-500/25 p-3.5 text-xs sm:text-sm text-cyan-900 dark:text-cyan-200 leading-relaxed">
-          <strong className="font-bold uppercase text-[11px] tracking-wider block mb-1 text-cyan-600 dark:text-cyan-400">
+          <strong className="font-bold uppercase text-[11px] tracking-wider block mb-1 text-info">
             Tính bất biến (Loop Invariant / Định lý cốt lõi):
           </strong>
           {theory.loopInvariant}
@@ -142,20 +142,20 @@ export function StageTheoryView({
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-            <div className="text-[10px] font-bold text-slate-500 uppercase">Tốt nhất (Best)</div>
-            <div className="font-mono text-sm font-extrabold text-emerald-500 mt-0.5">{theory.complexityDeepDive.best}</div>
+            <div className="text-[10px] font-bold text-muted uppercase">Tốt nhất (Best)</div>
+            <div className="font-mono text-sm font-extrabold text-good mt-0.5">{theory.complexityDeepDive.best}</div>
           </div>
           <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-            <div className="text-[10px] font-bold text-slate-500 uppercase">Trung bình (Avg)</div>
-            <div className="font-mono text-sm font-extrabold text-cyan-500 mt-0.5">{theory.complexityDeepDive.average}</div>
+            <div className="text-[10px] font-bold text-muted uppercase">Trung bình (Avg)</div>
+            <div className="font-mono text-sm font-extrabold text-info mt-0.5">{theory.complexityDeepDive.average}</div>
           </div>
           <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-            <div className="text-[10px] font-bold text-slate-500 uppercase">Tệ nhất (Worst)</div>
-            <div className="font-mono text-sm font-extrabold text-rose-500 mt-0.5">{theory.complexityDeepDive.worst}</div>
+            <div className="text-[10px] font-bold text-muted uppercase">Tệ nhất (Worst)</div>
+            <div className="font-mono text-sm font-extrabold text-bad mt-0.5">{theory.complexityDeepDive.worst}</div>
           </div>
           <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-            <div className="text-[10px] font-bold text-slate-500 uppercase">Bộ nhớ (Space)</div>
-            <div className="font-mono text-sm font-extrabold text-amber-500 mt-0.5">{theory.complexityDeepDive.space}</div>
+            <div className="text-[10px] font-bold text-muted uppercase">Bộ nhớ (Space)</div>
+            <div className="font-mono text-sm font-extrabold text-warn mt-0.5">{theory.complexityDeepDive.space}</div>
           </div>
         </div>
 
@@ -168,14 +168,14 @@ export function StageTheoryView({
       {/* 5 & 6. Trường hợp biên & Trade-offs */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <section className="rounded-2xl border border-rose-500/25 bg-rose-500/5 p-5 space-y-3">
-          <div className="flex items-center gap-2 text-sm font-bold text-rose-600 dark:text-rose-400">
+          <div className="flex items-center gap-2 text-sm font-bold text-bad">
             <AlertTriangle className="w-4 h-4" />
             <h3>5. Trường hợp biên & Bẫy phỏng vấn</h3>
           </div>
           <ul className="space-y-2">
             {theory.edgeCasesAndPitfalls.map((edge, i) => (
               <li key={i} className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 flex items-start gap-2 leading-relaxed">
-                <span className="text-rose-500 font-bold mt-0.5">!</span>
+                <span className="text-bad font-bold mt-0.5">!</span>
                 <span>{edge}</span>
               </li>
             ))}
@@ -201,7 +201,7 @@ export function StageTheoryView({
       {/* Chapter Summary Card (if last lesson of chapter) */}
       {isLastInChapter && (
         <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/5 p-5 space-y-2">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-good">
             <Sparkles className="w-4 h-4" />
             <span>Tổng kết Chương {chapter.code}: {chapter.title}</span>
           </div>
@@ -210,7 +210,7 @@ export function StageTheoryView({
           </p>
           <ul className="space-y-1 pt-1">
             {chapter.chapterSummary.comparisonNotes.map((note, i) => (
-              <li key={i} className="text-xs text-slate-600 dark:text-slate-400">
+              <li key={i} className="text-xs text-muted">
                 ✓ {note}
               </li>
             ))}
@@ -219,7 +219,7 @@ export function StageTheoryView({
       )}
 
       {/* Academic References */}
-      <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500 pt-1">
+      <div className="flex flex-wrap items-center gap-2 text-[11px] text-muted pt-1">
         <GraduationCap className="w-4 h-4 text-slate-400" />
         <span className="font-semibold">Nguồn tham khảo chính thống:</span>
         {theory.references.map((ref, i) => (
@@ -233,7 +233,7 @@ export function StageTheoryView({
       <div className="pt-2 flex justify-end">
         <button
           onClick={onMarkTheoryDoneAndContinue}
-          className="px-6 py-3 rounded-2xl bg-[#e06c53] hover:bg-[#d05c43] text-white font-bold text-sm shadow-lg shadow-[#e06c53]/25 flex items-center gap-2 transition-all cursor-pointer"
+          className="px-6 py-3 rounded-2xl bg-brand-solid hover:bg-brand-solid-hover text-white font-bold text-sm shadow-lg shadow-[#e06c53]/25 flex items-center gap-2 transition-all cursor-pointer"
         >
           {isTheoryDone ? <CheckCircle2 className="w-4 h-4" /> : null}
           <span>{isTheoryDone ? "Đã đọc Lý thuyết • Sang Chặng 2 (Demo)" : "Tôi đã nắm Lý thuyết → Sang Chặng 2: Xem Demo"}</span>

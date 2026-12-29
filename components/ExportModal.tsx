@@ -257,13 +257,13 @@ export function ExportModal({
           </div>
           <button
             onClick={onClose}
-            className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-sm"
+            className="text-muted hover:text-slate-600 dark:hover:text-slate-200 text-sm"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <p className="text-xs text-slate-500 dark:text-slate-400">
+        <p className="text-xs text-muted">
           Lưu lại hình ảnh hoặc clip hoạt ảnh thuật toán chất lượng cao để chia sẻ lên LinkedIn, Facebook hoặc đính kèm báo cáo bài tập.
         </p>
 
@@ -275,7 +275,7 @@ export function ExportModal({
             disabled={isCapturing}
             className="w-full p-4 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-emerald-500 dark:hover:border-emerald-500 bg-slate-50 dark:bg-slate-800/60 text-left transition-all group flex items-start gap-3 cursor-pointer"
           >
-            <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 group-hover:bg-emerald-500 group-hover:text-white transition-colors">
+            <div className="p-2.5 rounded-xl bg-emerald-500/10 text-good group-hover:bg-emerald-500 group-hover:text-white transition-colors">
               <Camera className="w-5 h-5" />
             </div>
             <div>
@@ -285,7 +285,7 @@ export function ExportModal({
                   HD
                 </span>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              <p className="text-xs text-muted mt-0.5">
                 Chụp ảnh toàn bộ biểu đồ bước hiện tại #{currentStepIndex + 1} kèm thông số Big-O và watermark.
               </p>
             </div>
@@ -297,7 +297,7 @@ export function ExportModal({
             disabled={isCapturing}
             className="w-full p-4 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-cyan-500 dark:hover:border-cyan-500 bg-slate-50 dark:bg-slate-800/60 text-left transition-all group flex items-start gap-3 cursor-pointer"
           >
-            <div className="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 group-hover:bg-cyan-500 group-hover:text-white transition-colors">
+            <div className="p-2.5 rounded-xl bg-cyan-500/10 text-info group-hover:bg-cyan-500 group-hover:text-white transition-colors">
               <Video className="w-5 h-5" />
             </div>
             <div>
@@ -307,7 +307,7 @@ export function ExportModal({
                   Video
                 </span>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              <p className="text-xs text-muted mt-0.5">
                 Quay video clip chuyển động mượt mà của thuật toán. Tương thích với Discord, Slack, PowerPoint.
               </p>
             </div>
@@ -332,7 +332,7 @@ export function ExportModal({
         <div className="flex justify-end pt-2 border-t border-slate-100 dark:border-slate-800">
           <button
             onClick={onClose}
-            className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+            className="px-4 py-2 rounded-xl text-xs font-semibold text-muted hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
           >
             Đóng
           </button>

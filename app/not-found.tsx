@@ -10,7 +10,7 @@ export default function NotFound() {
         </p>
         <Link
           href="/#algorithms"
-          className="inline-flex px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold transition-colors"
+          className="inline-flex px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold transition-colors"
         >
           Xem tất cả thuật toán
         </Link>

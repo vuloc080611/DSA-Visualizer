@@ -80,7 +80,7 @@ export function HeroLiveWidget() {
           <button
             onClick={handleRunDemoSort}
             disabled={isRunning}
-            className="px-2.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-[11px] font-bold flex items-center gap-1 shadow-sm transition-transform active:scale-95 disabled:opacity-40 cursor-pointer whitespace-nowrap"
+            className="px-2.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold flex items-center gap-1 shadow-sm transition-transform active:scale-95 disabled:opacity-40 cursor-pointer whitespace-nowrap"
           >
             <Play className="w-3 h-3 fill-white shrink-0" />
             <span>{isRunning ? "Đang chạy..." : "Chạy demo"}</span>

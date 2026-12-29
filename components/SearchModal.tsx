@@ -67,7 +67,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
           <button
             onClick={onClose}
             aria-label="Đóng tìm kiếm"
-            className="p-1 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="p-1 rounded-lg text-muted hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             <X className="w-5 h-5" />
           </button>
@@ -88,11 +88,11 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                     <span className="font-semibold text-sm text-slate-900 dark:text-white group-hover:text-emerald-500 transition-colors">
                       {alg.name}
                     </span>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-semibold uppercase bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
+                    <span className="px-2 py-0.5 rounded text-[10px] font-semibold uppercase bg-slate-100 dark:bg-slate-800 text-muted border border-slate-200 dark:border-slate-700">
                       {alg.category}
                     </span>
                   </div>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-1">
+                  <p className="text-xs text-muted line-clamp-1">
                     {alg.shortDescription}
                   </p>
                 </div>
@@ -104,14 +104,14 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
               </Link>
             ))
           ) : (
-            <div className="p-8 text-center text-sm text-slate-500 dark:text-slate-400">
+            <div className="p-8 text-center text-sm text-muted">
               Không tìm thấy thuật toán nào phù hợp với &quot;{query}&quot;.
             </div>
           )}
         </div>
 
         {/* Footer shortcuts */}
-        <div className="px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 flex items-center justify-between">
+        <div className="px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 text-[11px] text-muted flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span>Mở kết quả đầu tiên:</span>
             <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono">

@@ -193,7 +193,7 @@ export function Navbar() {
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5 sm:gap-2 font-bold text-base sm:text-lg text-slate-900 dark:text-white tracking-tight whitespace-nowrap">
                     <span>DSA</span>
-                    <span className="text-emerald-500 dark:text-emerald-400">Visualizer</span>
+                    <span className="text-good">Visualizer</span>
                   </div>
                 </div>
               </Link>
@@ -203,12 +203,12 @@ export function Navbar() {
                 {/* Quick Search Spotlight Button */}
                 <button
                   onClick={() => setSearchModalOpen(true)}
-                  className="hidden md:flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-slate-100/90 dark:bg-slate-900/90 hover:bg-slate-200/90 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all text-xs font-medium w-44 lg:w-40 xl:w-56 shadow-2xs group cursor-pointer"
+                  className="hidden md:flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-slate-100/90 dark:bg-slate-900/90 hover:bg-slate-200/90 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-muted hover:text-slate-900 dark:hover:text-white transition-all text-xs font-medium w-44 lg:w-40 xl:w-56 shadow-2xs group cursor-pointer"
                   title="Tìm kiếm thuật toán (Ctrl + K / ⌘K)"
                 >
                   <Search className="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-500 transition-colors shrink-0" />
                   <span className="truncate">Tìm thuật toán...</span>
-                  <kbd className="ml-auto px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[10px] font-mono text-slate-400 dark:text-slate-500 shadow-2xs shrink-0">
+                  <kbd className="ml-auto px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[10px] font-mono text-muted shadow-2xs shrink-0">
                     ⌘K
                   </kbd>
                 </button>
@@ -251,7 +251,7 @@ export function Navbar() {
                   href="https://github.com/vuloc080611/DSA-Visualizer"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hidden sm:inline-flex p-2 rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors border border-transparent hover:border-slate-200 dark:hover:border-slate-700"
+                  className="hidden sm:inline-flex p-2 rounded-xl text-muted hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors border border-transparent hover:border-slate-200 dark:hover:border-slate-700"
                   title="Mã nguồn GitHub"
                   aria-label="Mã nguồn trên GitHub"
                 >
@@ -285,7 +285,7 @@ export function Navbar() {
                 className={cn(
                   "relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer",
                   pathname === "/" && !activeCategoryFromRoute
-                    ? "text-emerald-600 dark:text-emerald-400 font-bold"
+                    ? "text-good font-bold"
                     : "text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-white/60 dark:hover:bg-slate-800/60"
                 )}
               >
@@ -298,7 +298,7 @@ export function Navbar() {
                 )}
                 <Sparkles className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                 <span>Tất cả</span>
-                <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-full bg-slate-200/70 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
+                <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-full bg-slate-200/70 dark:bg-slate-800 text-muted">
                   {ALGORITHMS.length}
                 </span>
               </button>
@@ -321,7 +321,7 @@ export function Navbar() {
                     className={cn(
                       "relative group flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer",
                       isActive || isOpen
-                        ? "text-emerald-600 dark:text-emerald-400 font-bold"
+                        ? "text-good font-bold"
                         : "text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-white/60 dark:hover:bg-slate-800/60"
                     )}
                   >
@@ -339,7 +339,7 @@ export function Navbar() {
                         "text-[10px] font-mono px-1.5 py-0.2 rounded-full transition-colors",
                         isActive || isOpen
                           ? "bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300"
-                          : "bg-slate-200/70 dark:bg-slate-800 text-slate-500 dark:text-slate-400 group-hover:bg-emerald-100 dark:group-hover:bg-emerald-950/50 group-hover:text-emerald-600 dark:group-hover:text-emerald-300"
+                          : "bg-slate-200/70 dark:bg-slate-800 text-muted group-hover:bg-emerald-100 dark:group-hover:bg-emerald-950/50 group-hover:text-emerald-600 dark:group-hover:text-emerald-300"
                       )}
                     >
                       {algs.length}
@@ -347,7 +347,7 @@ export function Navbar() {
                     <ChevronDown
                       className={cn(
                         "w-3 h-3 text-slate-400 transition-transform duration-200 shrink-0",
-                        isOpen ? "rotate-180 text-emerald-500" : "group-hover:text-slate-600 dark:group-hover:text-slate-300"
+                        isOpen ? "rotate-180 text-good" : "group-hover:text-slate-600 dark:group-hover:text-slate-300"
                       )}
                     />
                   </button>
@@ -366,7 +366,7 @@ export function Navbar() {
                 setMobileMenuOpen(false);
                 setSearchModalOpen(true);
               }}
-              className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 text-sm"
+              className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-muted text-sm"
             >
               <div className="flex items-center gap-2.5">
                 <Search className="w-4 h-4 text-emerald-500" />
@@ -393,7 +393,7 @@ export function Navbar() {
 
             {/* Categories & Algorithms List */}
             <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800/80">
-              <p className="text-xs font-bold uppercase tracking-wider text-slate-400 px-1">
+              <p className="text-xs font-bold uppercase tracking-wider text-muted px-1">
                 Danh mục thuật toán ({ALGORITHMS.length})
               </p>
 
@@ -411,7 +411,7 @@ export function Navbar() {
                         <Icon className="w-4 h-4 text-emerald-500" />
                         <span>{cat.label}</span>
                       </div>
-                      <span className="text-xs font-mono bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full text-slate-500">
+                      <span className="text-xs font-mono bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full text-muted">
                         {algs.length}
                       </span>
                     </button>
@@ -422,10 +422,10 @@ export function Navbar() {
                           key={alg.id}
                           href={`/visualizer/${alg.id}`}
                           onClick={() => setMobileMenuOpen(false)}
-                          className="flex items-center justify-between py-1.5 px-2 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-emerald-500 rounded-md"
+                          className="flex items-center justify-between py-1.5 px-2 text-xs font-medium text-muted hover:text-emerald-500 rounded-md"
                         >
                           <span>{alg.name}</span>
-                          <span className="text-[10px] font-mono text-slate-400">
+                          <span className="text-[10px] font-mono text-muted">
                             {alg.complexity.average}
                           </span>
                         </Link>
@@ -456,7 +456,7 @@ export function Navbar() {
 
             return (
               <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-2 space-y-1">
-                <div className="px-3 py-1.5 flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-slate-800/80">
+                <div className="px-3 py-1.5 flex items-center justify-between text-xs font-semibold text-muted border-b border-slate-100 dark:border-slate-800/80">
                   <span className="flex items-center gap-1.5 text-slate-800 dark:text-slate-200">
                     <cat.icon className="w-3.5 h-3.5 text-emerald-500" />
                     <span>{cat.label}</span>
@@ -475,12 +475,12 @@ export function Navbar() {
                       className={cn(
                         "flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-colors group",
                         pathname === `/visualizer/${alg.id}`
-                          ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold"
+                          ? "bg-emerald-500/10 text-good font-semibold"
                           : "text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 hover:text-emerald-600 dark:hover:text-emerald-400"
                       )}
                     >
                       <span className="truncate pr-2">{alg.name}</span>
-                      <span className="font-mono text-[10px] text-slate-400 group-hover:text-emerald-500 shrink-0">
+                      <span className="font-mono text-[10px] text-muted group-hover:text-emerald-500 shrink-0">
                         {alg.complexity.average}
                       </span>
                     </Link>
@@ -490,7 +490,7 @@ export function Navbar() {
                 <div className="pt-1.5 border-t border-slate-100 dark:border-slate-800/80">
                   <button
                     onClick={() => handleCategoryClick(cat.id)}
-                    className="w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                    className="w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-semibold text-good hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                   >
                     <span>Xem tất cả {cat.label}</span>
                     <ArrowRight className="w-3.5 h-3.5" />

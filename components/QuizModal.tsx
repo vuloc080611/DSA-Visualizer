@@ -123,7 +123,7 @@ export function QuizModal({
               <h3 className="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">
                 Thử Thách Giải Thuật
               </h3>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="text-[11px] text-muted">
                 Câu hỏi {questionIndex + 1} / {totalQuestions}
               </p>
             </div>
@@ -137,7 +137,7 @@ export function QuizModal({
             </div>
 
             {streak > 1 && (
-              <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-400 text-xs font-bold animate-pulse">
+              <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-bad text-xs font-bold animate-pulse">
                 <Flame className="w-3.5 h-3.5 text-rose-500" />
                 <span>x{streak}</span>
               </div>
@@ -150,7 +150,7 @@ export function QuizModal({
           <p className="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug">
             {question.question}
           </p>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-muted">
             Chọn đáp án đúng bằng cách click chuột hoặc gõ phím <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border text-[10px]">A</kbd>, <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border text-[10px]">B</kbd>, <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border text-[10px]">C</kbd>, <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border text-[10px]">D</kbd>:
           </p>
         </div>
@@ -172,7 +172,7 @@ export function QuizModal({
                 cardStyle =
                   "border-rose-500 bg-rose-50/80 dark:bg-rose-950/60 text-rose-800 dark:text-rose-200 line-through opacity-80 ring-1 ring-rose-500";
               } else {
-                cardStyle = "opacity-40 border-slate-200 dark:border-slate-800 text-slate-500";
+                cardStyle = "opacity-40 border-slate-200 dark:border-slate-800 text-muted";
               }
             }
 
@@ -187,10 +187,10 @@ export function QuizModal({
                   <span
                     className={`w-7 h-7 rounded-xl flex items-center justify-center font-bold text-xs shrink-0 ${
                       hasAnswered && isCorrectOption
-                        ? "bg-emerald-500 text-white"
+                        ? "bg-emerald-700 text-white"
                         : hasAnswered && isSelected
                         ? "bg-rose-500 text-white"
-                        : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
+                        : "bg-slate-100 dark:bg-slate-800 text-muted"
                     }`}
                   >
                     {opt.id}
@@ -236,7 +236,7 @@ export function QuizModal({
             </div>
 
             <div className="flex items-center justify-between gap-3">
-              <span className="text-[11px] text-slate-400 dark:text-slate-500 hidden sm:inline">
+              <span className="text-[11px] text-muted hidden sm:inline">
                 Nhấn <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border">Enter</kbd> để tiếp tục
               </span>
 

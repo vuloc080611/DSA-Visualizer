@@ -178,7 +178,7 @@ function ArrayCanvas({
   const array = currentStep.array || [];
   if (array.length === 0) {
     return (
-      <div className="flex items-center justify-center h-80 text-slate-400">
+      <div className="flex items-center justify-center h-80 text-muted">
         Không có dữ liệu mảng.
       </div>
     );
@@ -336,7 +336,7 @@ function ArrayCanvas({
 
                 {/* Subtitle inside bar if high enough */}
                 {normalizedHeight > 90 && (
-                  <span className="text-[9px] font-medium uppercase tracking-wider opacity-75 hidden sm:block">
+                  <span className="text-[9px] font-medium uppercase tracking-wider hidden sm:block">
                     {labelText}
                   </span>
                 )}
@@ -344,7 +344,7 @@ function ArrayCanvas({
 
               {/* Index at bottom */}
               <div className="mt-2 text-center">
-                <span className="text-[11px] font-mono text-slate-400 dark:text-slate-500 font-semibold">
+                <span className="text-[11px] font-mono text-muted font-semibold">
                   {idx}
                 </span>
               </div>
@@ -354,7 +354,7 @@ function ArrayCanvas({
       </div>
 
       {/* Legend */}
-      <div className="mt-4 flex flex-wrap items-center justify-center gap-3 text-xs text-slate-600 dark:text-slate-400 z-10 pt-2 border-t border-slate-200/50 dark:border-slate-800/50 w-full">
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-3 text-xs text-muted z-10 pt-2 border-t border-slate-200/50 dark:border-slate-800/50 w-full">
         <div className="flex items-center gap-1.5">
           <span className="w-3 h-3 rounded bg-slate-300 dark:bg-slate-700" />
           <span>Mặc định</span>
@@ -624,7 +624,7 @@ function GraphCanvas({
       {currentStep.traversalOrder && currentStep.traversalOrder.length > 0 && (
         <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between flex-wrap gap-2 text-xs">
           <div className="flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
-            <span className="font-semibold text-emerald-600 dark:text-emerald-400">
+            <span className="font-semibold text-good">
               Thứ tự duyệt:
             </span>
             <div className="flex items-center gap-1 font-mono font-bold">
@@ -634,7 +634,7 @@ function GraphCanvas({
                     {node}
                   </span>
                   {i < (currentStep.traversalOrder?.length || 0) - 1 && (
-                    <span className="text-slate-400">➔</span>
+                    <span className="text-muted">➔</span>
                   )}
                 </span>
               ))}
@@ -644,7 +644,7 @@ function GraphCanvas({
       )}
 
       {/* Graph Legend */}
-      <div className="mt-3 flex flex-wrap items-center justify-center gap-3 text-xs text-slate-600 dark:text-slate-400 z-10 pt-2 border-t border-slate-200/50 dark:border-slate-800/50 w-full">
+      <div className="mt-3 flex flex-wrap items-center justify-center gap-3 text-xs text-muted z-10 pt-2 border-t border-slate-200/50 dark:border-slate-800/50 w-full">
         <div className="flex items-center gap-1.5">
           <span className="w-3 h-3 rounded-full bg-purple-500" />
           <span>Đỉnh đang xét (Current)</span>
@@ -776,7 +776,7 @@ function TreeCanvas({ currentStep }: { currentStep: Step }) {
       </div>
 
       {nodes.length === 0 ? (
-        <div className="h-[280px] sm:h-[320px] flex items-center justify-center text-slate-400 font-mono text-sm">
+        <div className="h-[280px] sm:h-[320px] flex items-center justify-center text-muted font-mono text-sm">
           Cây rỗng (Root = null). Đang chuẩn bị chèn node đầu tiên...
         </div>
       ) : (
@@ -903,7 +903,7 @@ function TreeCanvas({ currentStep }: { currentStep: Step }) {
       )}
 
       {/* Tree Legend */}
-      <div className="mt-3 flex flex-wrap items-center justify-center gap-3 text-xs text-slate-600 dark:text-slate-400 z-10 pt-2 border-t border-slate-200/50 dark:border-slate-800/50 w-full">
+      <div className="mt-3 flex flex-wrap items-center justify-center gap-3 text-xs text-muted z-10 pt-2 border-t border-slate-200/50 dark:border-slate-800/50 w-full">
         <div className="flex items-center gap-1.5">
           <span className="w-3 h-3 rounded-full bg-purple-500" />
           <span>Đang xét / So sánh</span>
@@ -1052,7 +1052,7 @@ function PathfindingCanvas({
           )}
 
           {pathFound && (
-            <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500 text-white shadow-md shadow-emerald-500/25 animate-bounce">
+            <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-700 text-white shadow-md shadow-emerald-500/25 animate-bounce">
               🎯 Đã tới đích!
             </span>
           )}
@@ -1081,7 +1081,7 @@ function PathfindingCanvas({
 
             <button
               onClick={() => onGridChange([], start, end)}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors border border-slate-200 dark:border-slate-700"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-bad hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors border border-slate-200 dark:border-slate-700"
               title="Xóa tất cả tường"
             >
               <Trash2 className="w-3 h-3" />
@@ -1090,7 +1090,7 @@ function PathfindingCanvas({
 
             <button
               onClick={() => onGridChange(walls, DEFAULT_START, DEFAULT_END)}
-              className="p-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors border border-slate-200 dark:border-slate-700"
+              className="p-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-muted hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors border border-slate-200 dark:border-slate-700"
               title="Đặt lại vị trí Start & End mặc định"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -1162,7 +1162,7 @@ function PathfindingCanvas({
       </div>
 
       {/* Grid Legend & Instructions */}
-      <div className="relative z-10 w-full mt-2 pt-2.5 border-t border-slate-200/60 dark:border-slate-800/60 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-400">
+      <div className="relative z-10 w-full mt-2 pt-2.5 border-t border-slate-200/60 dark:border-slate-800/60 flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-1.5">
             <span className="w-3.5 h-3.5 rounded-[4px] bg-emerald-500 flex items-center justify-center">
@@ -1194,7 +1194,7 @@ function PathfindingCanvas({
           </div>
         </div>
 
-        <div className="text-[11px] text-slate-500 dark:text-slate-400 italic">
+        <div className="text-[11px] text-muted italic">
           💡 Mẹo: Nhấn giữ chuột và kéo trên lưới để vẽ/xóa tường, hoặc kéo nút Start/End để đổi chỗ!
         </div>
       </div>
@@ -1248,7 +1248,7 @@ function LinkedListCanvas({ currentStep }: { currentStep: Step }) {
           )}
         </div>
 
-        <div className="text-slate-500 dark:text-slate-400 font-mono text-[11px]">
+        <div className="text-muted font-mono text-[11px]">
           Danh sách: {nodes.length} nodes
         </div>
       </div>
@@ -1299,7 +1299,7 @@ function LinkedListCanvas({ currentStep }: { currentStep: Step }) {
 
                     <div className="flex items-center gap-1">
                       {isSlow && (
-                        <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500 text-white shadow-sm">
+                        <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-700 text-white shadow-sm">
                           🐢 Slow
                         </span>
                       )}
@@ -1343,7 +1343,7 @@ function LinkedListCanvas({ currentStep }: { currentStep: Step }) {
                   </div>
 
                   {/* Bottom Node Address Index */}
-                  <span className="text-[10px] font-mono text-slate-400 mt-1.5">
+                  <span className="text-[10px] font-mono text-muted mt-1.5">
                     node[{idx}]
                   </span>
                 </div>
@@ -1353,7 +1353,7 @@ function LinkedListCanvas({ currentStep }: { currentStep: Step }) {
                   <div className="w-10 sm:w-14 flex items-center justify-center relative">
                     {hasReversedOutgoing ? (
                       // Reversed Arrow (<-)
-                      <div className="w-full flex items-center justify-center text-emerald-500">
+                      <div className="w-full flex items-center justify-center text-good">
                         <svg className="w-full h-6" viewBox="0 0 50 20">
                           <path
                             d="M 45 10 L 5 10 M 12 4 L 4 10 L 12 16"
@@ -1367,7 +1367,7 @@ function LinkedListCanvas({ currentStep }: { currentStep: Step }) {
                       </div>
                     ) : (
                       // Normal Arrow (->)
-                      <div className="w-full flex items-center justify-center text-cyan-500 dark:text-cyan-400">
+                      <div className="w-full flex items-center justify-center text-info">
                         <svg className="w-full h-6" viewBox="0 0 50 20">
                           <path
                             d="M 5 10 L 45 10 M 38 4 L 46 10 L 38 16"
@@ -1389,7 +1389,7 @@ function LinkedListCanvas({ currentStep }: { currentStep: Step }) {
           {/* Terminal NULL Block */}
           {!cycleEntryId && (
             <div className="flex items-center pl-2">
-              <div className="px-3 py-2 rounded-xl bg-slate-200/80 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-mono font-bold text-slate-600 dark:text-slate-400 shadow-inner">
+              <div className="px-3 py-2 rounded-xl bg-slate-200/80 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-mono font-bold text-muted shadow-inner">
                 NULL
               </div>
             </div>
@@ -1398,7 +1398,7 @@ function LinkedListCanvas({ currentStep }: { currentStep: Step }) {
       </div>
 
       {/* Legend */}
-      <div className="relative z-10 w-full pt-2 border-t border-slate-200/60 dark:border-slate-800/60 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-400">
+      <div className="relative z-10 w-full pt-2 border-t border-slate-200/60 dark:border-slate-800/60 flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-1.5">
             <span className="w-3 h-3 rounded-full bg-purple-500" />
@@ -1423,7 +1423,7 @@ function LinkedListCanvas({ currentStep }: { currentStep: Step }) {
           </div>
         </div>
 
-        <div className="text-[11px] text-slate-500 dark:text-slate-400 italic">
+        <div className="text-[11px] text-muted italic">
           💡 Danh sách liên kết: Mỗi node gồm Dữ liệu (Value) và Địa chỉ con trỏ kế tiếp (.next)
         </div>
       </div>
@@ -1444,7 +1444,7 @@ function StackCanvas({ currentStep }: { currentStep: Step }) {
 
       {/* Top Input String Scanning Tape */}
       <div className="relative z-10 w-full flex flex-col items-center gap-1 pb-3 border-b border-slate-200/60 dark:border-slate-800/60">
-        <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+        <span className="text-xs font-semibold text-muted">
           Chuỗi ngoặc đầu vào (Input Tape):
         </span>
 
@@ -1456,7 +1456,7 @@ function StackCanvas({ currentStep }: { currentStep: Step }) {
             return (
               <div key={idx} className="relative flex flex-col items-center">
                 {isCurrent && (
-                  <span className="absolute -top-5 text-[10px] font-bold text-amber-500 animate-bounce">
+                  <span className="absolute -top-5 text-[10px] font-bold text-warn animate-bounce">
                     ↓ Đang đọc
                   </span>
                 )}
@@ -1465,7 +1465,7 @@ function StackCanvas({ currentStep }: { currentStep: Step }) {
                     isCurrent
                       ? "bg-amber-500 text-white ring-4 ring-amber-400/30 scale-110 shadow-md"
                       : isScanned
-                      ? "bg-slate-100 dark:bg-slate-800 text-slate-400"
+                      ? "bg-slate-100 dark:bg-slate-800 text-muted"
                       : "bg-slate-50 dark:bg-slate-800/40 text-slate-800 dark:text-slate-200"
                   }`}
                 >
@@ -1482,7 +1482,7 @@ function StackCanvas({ currentStep }: { currentStep: Step }) {
         <div className="relative flex items-end justify-center">
           {/* Stack Top Pointer Arrow */}
           {stackItems.length > 0 && (
-            <div className="absolute -left-20 top-2 sm:top-4 flex items-center gap-1 text-xs font-bold text-emerald-600 dark:text-emerald-400 font-mono animate-pulse">
+            <div className="absolute -left-20 top-2 sm:top-4 flex items-center gap-1 text-xs font-bold text-good font-mono animate-pulse">
               <span>ĐỈNH TOP</span>
               <span>→</span>
             </div>
@@ -1491,15 +1491,15 @@ function StackCanvas({ currentStep }: { currentStep: Step }) {
           {/* The U-Shaped Glass Container */}
           <div className="w-44 sm:w-52 h-48 border-b-4 border-l-4 border-r-4 border-slate-300 dark:border-slate-600 rounded-b-3xl bg-slate-200/20 dark:bg-slate-950/40 flex flex-col-reverse items-center p-2.5 gap-2 overflow-hidden shadow-inner backdrop-blur-sm">
             {stackItems.length === 0 ? (
-              <div className="flex flex-col items-center justify-center h-full text-slate-400 text-xs italic">
+              <div className="flex flex-col items-center justify-center h-full text-muted text-xs italic">
                 <span>Ngăn xếp rỗng</span>
-                <span className="text-[10px] text-slate-500">(Stack is empty)</span>
+                <span className="text-[10px] text-muted">(Stack is empty)</span>
               </div>
             ) : (
               stackItems.map((item, idx) => {
                 let badgeStyle = "bg-indigo-600 text-white";
                 if (item.status === "push") badgeStyle = "bg-amber-500 text-white animate-bounce shadow-lg shadow-amber-500/30";
-                if (item.status === "matched") badgeStyle = "bg-emerald-500 text-white shadow-lg shadow-emerald-500/30";
+                if (item.status === "matched") badgeStyle = "bg-emerald-700 text-white shadow-lg shadow-emerald-500/30";
                 if (item.status === "unmatched") badgeStyle = "bg-rose-500 text-white animate-shake shadow-lg shadow-rose-500/30";
 
                 return (
@@ -1520,7 +1520,7 @@ function StackCanvas({ currentStep }: { currentStep: Step }) {
       </div>
 
       {/* Legend & Principle */}
-      <div className="relative z-10 w-full pt-2 border-t border-slate-200/60 dark:border-slate-800/60 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-400">
+      <div className="relative z-10 w-full pt-2 border-t border-slate-200/60 dark:border-slate-800/60 flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-1.5">
             <span className="w-3 h-3 rounded bg-amber-500" />
@@ -1538,7 +1538,7 @@ function StackCanvas({ currentStep }: { currentStep: Step }) {
           </div>
         </div>
 
-        <div className="text-[11px] text-slate-500 dark:text-slate-400 italic">
+        <div className="text-[11px] text-muted italic">
           💡 Nguyên lý LIFO (Last In First Out): Phần tử vào sau cùng sẽ được lấy ra đầu tiên
         </div>
       </div>
@@ -1567,7 +1567,7 @@ function DpCanvas({ currentStep }: { currentStep: Step }) {
       {/* Header Bar */}
       <div className="relative z-10 w-full flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200/70 dark:border-slate-800/70">
         <div className="flex items-center gap-2">
-          <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+          <div className="p-2 rounded-xl bg-emerald-500/10 text-good border border-emerald-500/20">
             <Calculator className="w-5 h-5" />
           </div>
           <div>
@@ -1577,7 +1577,7 @@ function DpCanvas({ currentStep }: { currentStep: Step }) {
                 2D DP Table
               </span>
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-muted">
               Công thức: dp[i][w] = max(dp[i-1][w], dp[i-1][w - w_i] + v_i)
             </p>
           </div>
@@ -1588,7 +1588,7 @@ function DpCanvas({ currentStep }: { currentStep: Step }) {
           <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200">
             <Package className="w-3.5 h-3.5 text-amber-500" />
             <span>Khối lượng:</span>
-            <span className="font-mono text-emerald-600 dark:text-emerald-400 font-bold">
+            <span className="font-mono text-good font-bold">
               {totalWeight}/{capacity}
             </span>
           </div>
@@ -1605,13 +1605,13 @@ function DpCanvas({ currentStep }: { currentStep: Step }) {
       {currentStep.dpFormula && (
         <div className="relative z-10 w-full py-2 px-4 rounded-xl bg-amber-500/10 dark:bg-amber-500/15 border border-amber-500/30 text-amber-900 dark:text-amber-200 text-xs font-mono flex items-center justify-between gap-2 shadow-2xs">
           <div className="flex items-center gap-2">
-            <span className="font-sans font-bold text-amber-600 dark:text-amber-400 uppercase text-[10px] tracking-wider bg-amber-100 dark:bg-amber-950/80 px-1.5 py-0.5 rounded border border-amber-300 dark:border-amber-800">
+            <span className="font-sans font-bold text-warn uppercase text-[10px] tracking-wider bg-amber-100 dark:bg-amber-950/80 px-1.5 py-0.5 rounded border border-amber-300 dark:border-amber-800">
               Phép tính hiện tại
             </span>
             <span className="font-semibold text-sm">{currentStep.dpFormula}</span>
           </div>
           {currentCell && (
-            <span className="text-[11px] text-slate-500 dark:text-slate-400">
+            <span className="text-[11px] text-muted">
               Ô đang xét: [{currentCell[0]}, {currentCell[1]}]
             </span>
           )}
@@ -1660,7 +1660,7 @@ function DpCanvas({ currentStep }: { currentStep: Step }) {
                     <div className="flex items-center justify-between gap-1">
                       <span className="truncate">{rowLabels[rIdx] || `Hàng ${rIdx}`}</span>
                       {isItemPicked && (
-                        <span className="text-[9px] uppercase px-1 py-0.2 rounded bg-emerald-500 text-white font-extrabold shrink-0">
+                        <span className="text-[9px] uppercase px-1 py-0.2 rounded bg-emerald-700 text-white font-extrabold shrink-0">
                           Đã chọn
                         </span>
                       )}
@@ -1677,9 +1677,9 @@ function DpCanvas({ currentStep }: { currentStep: Step }) {
                     if (isCellActive) {
                       cellStyle = "bg-amber-400 text-slate-950 font-extrabold scale-110 shadow-lg shadow-amber-500/40 ring-2 ring-amber-500 z-10 transition-transform duration-150";
                     } else if (isCellSource) {
-                      cellStyle = "bg-cyan-500/20 text-cyan-600 dark:text-cyan-300 font-bold ring-2 ring-cyan-400 dark:ring-cyan-500 z-10";
+                      cellStyle = "bg-cyan-500/20 text-info font-bold ring-2 ring-cyan-400 dark:ring-cyan-500 z-10";
                     } else if (isItemPicked && cellVal > 0) {
-                      cellStyle = "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold border-emerald-300/40 dark:border-emerald-700/40";
+                      cellStyle = "bg-emerald-500/10 text-good font-bold border-emerald-300/40 dark:border-emerald-700/40";
                     }
 
                     return (
@@ -1701,7 +1701,7 @@ function DpCanvas({ currentStep }: { currentStep: Step }) {
       {/* Available Items Shelf */}
       {items.length > 0 && (
         <div className="relative z-10 w-full pt-2 border-t border-slate-200/60 dark:border-slate-800/60 space-y-2">
-          <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <div className="flex items-center justify-between text-xs font-semibold text-muted">
             <span>Danh sách đồ vật có sẵn ({items.length} món)</span>
             <span>Sức chứa tối đa: {capacity}</span>
           </div>
@@ -1725,18 +1725,18 @@ function DpCanvas({ currentStep }: { currentStep: Step }) {
                   <div className="flex items-center justify-between font-bold text-slate-800 dark:text-slate-100">
                     <span>{item.name}</span>
                     {isSelected ? (
-                      <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-extrabold">
+                      <span className="text-[10px] text-good font-extrabold">
                         ✔ Balo
                       </span>
                     ) : isConsidering ? (
-                      <span className="text-[10px] text-amber-600 dark:text-amber-400 font-extrabold animate-pulse">
+                      <span className="text-[10px] text-warn font-extrabold animate-pulse">
                         Đang xét
                       </span>
                     ) : null}
                   </div>
-                  <div className="flex items-center justify-between mt-1 text-[11px] text-slate-500 dark:text-slate-400 font-mono">
+                  <div className="flex items-center justify-between mt-1 text-[11px] text-muted font-mono">
                     <span>Khối lượng: {item.weight}</span>
-                    <span className="font-semibold text-emerald-600 dark:text-emerald-400">
+                    <span className="font-semibold text-good">
                       +{item.value}đ
                     </span>
                   </div>
@@ -1748,7 +1748,7 @@ function DpCanvas({ currentStep }: { currentStep: Step }) {
       )}
 
       {/* Legend */}
-      <div className="relative z-10 w-full pt-2 border-t border-slate-200/60 dark:border-slate-800/60 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-400">
+      <div className="relative z-10 w-full pt-2 border-t border-slate-200/60 dark:border-slate-800/60 flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-1.5">
             <span className="w-3.5 h-3.5 rounded bg-amber-400 border border-amber-500 shadow-xs" />
@@ -1764,7 +1764,7 @@ function DpCanvas({ currentStep }: { currentStep: Step }) {
           </div>
         </div>
 
-        <div className="text-[11px] text-slate-500 italic">
+        <div className="text-[11px] text-muted italic">
           💡 dp[i][w] lưu giá trị lớn nhất có thể đạt được với i đồ vật đầu và sức chứa w
         </div>
       </div>
@@ -1792,7 +1792,7 @@ function NQueensCanvas({ currentStep }: { currentStep: Step }) {
       {/* Header Bar */}
       <div className="relative z-10 w-full flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200/70 dark:border-slate-800/70">
         <div className="flex items-center gap-2">
-          <div className="p-2 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+          <div className="p-2 rounded-xl bg-amber-500/10 text-warn border border-amber-500/20">
             <Crown className="w-5 h-5" />
           </div>
           <div>
@@ -1802,7 +1802,7 @@ function NQueensCanvas({ currentStep }: { currentStep: Step }) {
                 Backtracking
               </span>
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-muted">
               Đặt {n} quân Hậu sao cho không có 2 quân Hậu nào khống chế lẫn nhau
             </p>
           </div>
@@ -1813,7 +1813,7 @@ function NQueensCanvas({ currentStep }: { currentStep: Step }) {
           <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200">
             <Crown className="w-3.5 h-3.5 text-amber-500" />
             <span>Quân trên bàn:</span>
-            <span className="font-mono text-emerald-600 dark:text-emerald-400 font-bold">
+            <span className="font-mono text-good font-bold">
               {queensPlaced}/{n}
             </span>
           </div>
@@ -1857,7 +1857,7 @@ function NQueensCanvas({ currentStep }: { currentStep: Step }) {
             {Array.from({ length: n }).map((_, c) => (
               <div
                 key={c}
-                className="w-14 sm:w-16 text-center text-xs font-mono font-bold text-slate-500 dark:text-slate-400"
+                className="w-14 sm:w-16 text-center text-xs font-mono font-bold text-muted"
               >
                 {String.fromCharCode(65 + c)}
               </div>
@@ -1872,7 +1872,7 @@ function NQueensCanvas({ currentStep }: { currentStep: Step }) {
               return (
                 <div key={r} className="flex items-center">
                   {/* Row Label */}
-                  <div className="w-6 text-center text-xs font-mono font-bold text-slate-500 dark:text-slate-400 pr-1">
+                  <div className="w-6 text-center text-xs font-mono font-bold text-muted pr-1">
                     {r}
                   </div>
 
@@ -1937,7 +1937,7 @@ function NQueensCanvas({ currentStep }: { currentStep: Step }) {
                                 <XCircle className="w-5 h-5" />
                               </div>
                             ) : (
-                              <div className="w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-md animate-bounce">
+                              <div className="w-8 h-8 rounded-full bg-emerald-700 text-white flex items-center justify-center shadow-md animate-bounce">
                                 <CheckCircle2 className="w-5 h-5" />
                               </div>
                             )}
@@ -1959,7 +1959,7 @@ function NQueensCanvas({ currentStep }: { currentStep: Step }) {
       </div>
 
       {/* Legend & Principle */}
-      <div className="relative z-10 w-full pt-2 border-t border-slate-200/60 dark:border-slate-800/60 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-400">
+      <div className="relative z-10 w-full pt-2 border-t border-slate-200/60 dark:border-slate-800/60 flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-1.5">
             <span className="w-3.5 h-3.5 rounded bg-amber-400 flex items-center justify-center text-[10px]">👑</span>
@@ -1982,7 +1982,7 @@ function NQueensCanvas({ currentStep }: { currentStep: Step }) {
           </div>
         </div>
 
-        <div className="text-[11px] text-slate-500 italic">
+        <div className="text-[11px] text-muted italic">
           💡 Thử lần lượt các cột trên mỗi hàng ➔ Gặp ngõ cụt sẽ quay lui (Backtrack)
         </div>
       </div>
@@ -2010,7 +2010,7 @@ function TrieCanvas({ currentStep }: { currentStep: Step }) {
             isActive
               ? "bg-amber-400 text-slate-950 scale-110 shadow-lg shadow-amber-500/40 ring-4 ring-amber-400/50"
               : node.isEndOfWord
-              ? "bg-emerald-500 text-white shadow-emerald-500/30 ring-2 ring-emerald-400"
+              ? "bg-emerald-700 text-white shadow-emerald-500/30 ring-2 ring-emerald-400"
               : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-2 border-slate-300 dark:border-slate-700"
           }`}
         >
@@ -2044,7 +2044,7 @@ function TrieCanvas({ currentStep }: { currentStep: Step }) {
       {/* Header Bar */}
       <div className="relative z-10 w-full flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200/70 dark:border-slate-800/70">
         <div className="flex items-center gap-2">
-          <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+          <div className="p-2 rounded-xl bg-emerald-500/10 text-good border border-emerald-500/20">
             <GitBranch className="w-5 h-5" />
           </div>
           <div>
@@ -2054,7 +2054,7 @@ function TrieCanvas({ currentStep }: { currentStep: Step }) {
                 {action === "autocomplete" ? "Gợi ý Autocomplete" : "Nạp từ vào từ điển"}
               </span>
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-muted">
               Chia sẻ tiền tố chung giữa các từ, tìm kiếm theo độ dài từ O(L)
             </p>
           </div>
@@ -2081,7 +2081,7 @@ function TrieCanvas({ currentStep }: { currentStep: Step }) {
             {suggestions.map((s, idx) => (
               <span
                 key={idx}
-                className="px-2.5 py-1 rounded-lg bg-emerald-500 text-white font-mono font-bold text-xs shadow-sm animate-bounce"
+                className="px-2.5 py-1 rounded-lg bg-emerald-700 text-white font-mono font-bold text-xs shadow-sm animate-bounce"
               >
                 {s}
               </span>
@@ -2092,11 +2092,11 @@ function TrieCanvas({ currentStep }: { currentStep: Step }) {
 
       {/* Tree Visualization Area */}
       <div className="relative z-10 w-full overflow-x-auto no-scrollbar py-4 flex justify-center items-center min-h-[260px]">
-        {root ? renderTrieNode(root) : <div className="text-slate-400">Đang tải Trie...</div>}
+        {root ? renderTrieNode(root) : <div className="text-muted">Đang tải Trie...</div>}
       </div>
 
       {/* Legend */}
-      <div className="relative z-10 w-full pt-2 border-t border-slate-200/60 dark:border-slate-800/60 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-400">
+      <div className="relative z-10 w-full pt-2 border-t border-slate-200/60 dark:border-slate-800/60 flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-1.5">
             <span className="w-3.5 h-3.5 rounded-full bg-amber-400 border border-amber-500" />
@@ -2112,7 +2112,7 @@ function TrieCanvas({ currentStep }: { currentStep: Step }) {
           </div>
         </div>
 
-        <div className="text-[11px] text-slate-500 italic">
+        <div className="text-[11px] text-muted italic">
           💡 Tất cả từ có chung tiền tố sẽ hội tụ về cùng một đường đi từ Root
         </div>
       </div>
@@ -2138,7 +2138,7 @@ function KmpCanvas({ currentStep }: { currentStep: Step }) {
       {/* Header Bar */}
       <div className="relative z-10 w-full flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200/70 dark:border-slate-800/70">
         <div className="flex items-center gap-2">
-          <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">
+          <div className="p-2 rounded-xl bg-cyan-500/10 text-info border border-cyan-500/20">
             <CaseSensitive className="w-5 h-5" />
           </div>
           <div>
@@ -2148,7 +2148,7 @@ function KmpCanvas({ currentStep }: { currentStep: Step }) {
                 LPS Array O(N+M)
               </span>
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-muted">
               Tìm kiếm chuỗi con không quay lui con trỏ văn bản nhờ bảng tiền tố LPS
             </p>
           </div>
@@ -2168,7 +2168,7 @@ function KmpCanvas({ currentStep }: { currentStep: Step }) {
       <div className="relative z-10 w-full p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 overflow-x-auto no-scrollbar">
         {/* Text String Row */}
         <div>
-          <div className="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1.5">
+          <div className="flex items-center justify-between text-xs font-semibold text-muted mb-1.5">
             <span>Văn bản (Text) - Con trỏ i = {textIdx >= 0 ? textIdx : 0}</span>
             <span className="font-mono text-[11px]">Độ dài: {text.length}</span>
           </div>
@@ -2183,7 +2183,7 @@ function KmpCanvas({ currentStep }: { currentStep: Step }) {
                     className={`w-8 h-9 sm:w-9 sm:h-10 rounded-lg flex items-center justify-center font-mono font-bold text-sm transition-all duration-150 ${
                       isCurrent
                         ? state === "match" || state === "found"
-                          ? "bg-emerald-500 text-white scale-110 shadow-lg ring-2 ring-emerald-400"
+                          ? "bg-emerald-700 text-white scale-110 shadow-lg ring-2 ring-emerald-400"
                           : state === "mismatch"
                           ? "bg-rose-500 text-white scale-110 shadow-lg ring-2 ring-rose-400"
                           : "bg-amber-400 text-slate-950 scale-110 shadow-lg ring-2 ring-amber-400"
@@ -2194,7 +2194,7 @@ function KmpCanvas({ currentStep }: { currentStep: Step }) {
                   >
                     {char}
                   </div>
-                  <span className="text-[9px] font-mono text-slate-400 mt-0.5">{idx}</span>
+                  <span className="text-[9px] font-mono text-muted mt-0.5">{idx}</span>
                 </div>
               );
             })}
@@ -2203,7 +2203,7 @@ function KmpCanvas({ currentStep }: { currentStep: Step }) {
 
         {/* Pattern String Row */}
         <div>
-          <div className="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1.5">
+          <div className="flex items-center justify-between text-xs font-semibold text-muted mb-1.5">
             <span>Mẫu tìm kiếm (Pattern) - Con trỏ j = {patIdx >= 0 ? patIdx : 0}</span>
             <span className="font-mono text-[11px]">Độ dài: {pattern.length}</span>
           </div>
@@ -2217,7 +2217,7 @@ function KmpCanvas({ currentStep }: { currentStep: Step }) {
                     className={`w-8 h-9 sm:w-9 sm:h-10 rounded-lg flex items-center justify-center font-mono font-bold text-sm transition-all duration-150 ${
                       isCurrent
                         ? state === "match" || state === "found"
-                          ? "bg-emerald-500 text-white scale-110 shadow-lg ring-2 ring-emerald-400"
+                          ? "bg-emerald-700 text-white scale-110 shadow-lg ring-2 ring-emerald-400"
                           : state === "mismatch"
                           ? "bg-rose-500 text-white scale-110 shadow-lg ring-2 ring-rose-400"
                           : "bg-amber-400 text-slate-950 scale-110 shadow-lg ring-2 ring-amber-400"
@@ -2226,7 +2226,7 @@ function KmpCanvas({ currentStep }: { currentStep: Step }) {
                   >
                     {char}
                   </div>
-                  <span className="text-[9px] font-mono text-slate-400 mt-0.5">j={idx}</span>
+                  <span className="text-[9px] font-mono text-muted mt-0.5">j={idx}</span>
                 </div>
               );
             })}
@@ -2239,7 +2239,7 @@ function KmpCanvas({ currentStep }: { currentStep: Step }) {
         <div className="relative z-10 w-full p-3 rounded-xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 space-y-1.5 overflow-x-auto no-scrollbar">
           <div className="flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-300">
             <span>Bảng Tiền tố - Hậu tố LPS (Longest Prefix Suffix Array)</span>
-            <span className="text-[11px] text-slate-400 italic">Vị trí nhảy cóc khi mismatch</span>
+            <span className="text-[11px] text-muted italic">Vị trí nhảy cóc khi mismatch</span>
           </div>
           <div className="flex items-center gap-1">
             {lps.map((val, idx) => {
@@ -2256,7 +2256,7 @@ function KmpCanvas({ currentStep }: { currentStep: Step }) {
                   >
                     {val}
                   </div>
-                  <span className="text-[9px] font-mono text-slate-400 mt-0.5">{pattern[idx]}</span>
+                  <span className="text-[9px] font-mono text-muted mt-0.5">{pattern[idx]}</span>
                 </div>
               );
             })}
@@ -2265,7 +2265,7 @@ function KmpCanvas({ currentStep }: { currentStep: Step }) {
       )}
 
       {/* Legend */}
-      <div className="relative z-10 w-full pt-2 border-t border-slate-200/60 dark:border-slate-800/60 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-400">
+      <div className="relative z-10 w-full pt-2 border-t border-slate-200/60 dark:border-slate-800/60 flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-1.5">
             <span className="w-3.5 h-3.5 rounded bg-emerald-500" />
@@ -2281,7 +2281,7 @@ function KmpCanvas({ currentStep }: { currentStep: Step }) {
           </div>
         </div>
 
-        <div className="text-[11px] text-slate-500 italic">
+        <div className="text-[11px] text-muted italic">
           💡 Con trỏ văn bản i luôn chỉ tiến, không bao giờ quay lui
         </div>
       </div>
@@ -2316,7 +2316,7 @@ function DsuCanvas({ currentStep }: { currentStep: Step }) {
                 Cây Khung Nhỏ Nhất
               </span>
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-muted">
               Sắp xếp cạnh tăng dần và dùng DSU kiểm tra chu trình trong O(E log E)
             </p>
           </div>
@@ -2326,7 +2326,7 @@ function DsuCanvas({ currentStep }: { currentStep: Step }) {
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border text-xs font-semibold">
             <span>Cạnh MST:</span>
-            <span className="font-mono text-emerald-600 dark:text-emerald-400 font-bold">
+            <span className="font-mono text-good font-bold">
               {acceptedCount} / {totalNodes - 1}
             </span>
           </div>
@@ -2427,17 +2427,17 @@ function DsuCanvas({ currentStep }: { currentStep: Step }) {
 
       {/* Sorted Edge Queue Shelf */}
       <div className="relative z-10 w-full p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1 overflow-x-auto no-scrollbar">
-        <div className="flex items-center justify-between text-xs font-semibold text-slate-500 px-1">
+        <div className="flex items-center justify-between text-xs font-semibold text-muted px-1">
           <span>Hàng đợi cạnh sắp xếp tăng dần ({edges.length} cạnh)</span>
           <span className="text-[11px]">Xét lần lượt từ nhỏ đến lớn</span>
         </div>
         <div className="flex items-center gap-1.5 pt-1">
           {edges.map((e, idx) => {
-            let badgeStyle = "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700";
+            let badgeStyle = "bg-slate-100 dark:bg-slate-800 text-muted border-slate-200 dark:border-slate-700";
             if (e.status === "accepted") {
-              badgeStyle = "bg-emerald-500 text-white border-emerald-600 shadow-xs font-bold";
+              badgeStyle = "bg-emerald-700 text-white border-emerald-600 shadow-xs font-bold";
             } else if (e.status === "rejected") {
-              badgeStyle = "bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400 border-rose-300 dark:border-rose-800 line-through opacity-70";
+              badgeStyle = "bg-rose-100 dark:bg-rose-950 text-bad border-rose-300 dark:border-rose-800 line-through";
             } else if (e.status === "considering") {
               badgeStyle = "bg-amber-400 text-slate-950 border-amber-500 ring-2 ring-amber-400 shadow-md font-bold scale-105 animate-pulse";
             }
@@ -2456,7 +2456,7 @@ function DsuCanvas({ currentStep }: { currentStep: Step }) {
       </div>
 
       {/* Legend */}
-      <div className="relative z-10 w-full pt-2 border-t border-slate-200/60 dark:border-slate-800/60 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-400">
+      <div className="relative z-10 w-full pt-2 border-t border-slate-200/60 dark:border-slate-800/60 flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-1.5">
             <span className="w-3.5 h-3.5 rounded bg-emerald-500" />
@@ -2472,7 +2472,7 @@ function DsuCanvas({ currentStep }: { currentStep: Step }) {
           </div>
         </div>
 
-        <div className="text-[11px] text-slate-500 italic">
+        <div className="text-[11px] text-muted italic">
           💡 find(u) == find(v) ➔ Cùng gốc sẽ tạo chu trình kín, bỏ qua ngay!
         </div>
       </div>
@@ -2492,7 +2492,7 @@ function SegmentTreeCanvas({ currentStep }: { currentStep: Step }) {
     let nodeStyle = "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-700";
 
     if (node.status === "matched") {
-      nodeStyle = "bg-emerald-500 text-white border-emerald-600 ring-4 ring-emerald-400/50 shadow-lg scale-105 font-extrabold";
+      nodeStyle = "bg-emerald-700 text-white border-emerald-600 ring-4 ring-emerald-400/50 shadow-lg scale-105 font-extrabold";
     } else if (node.status === "inspecting") {
       nodeStyle = "bg-cyan-500 text-white border-cyan-600 ring-2 ring-cyan-400 shadow-md font-bold";
     } else if (node.status === "updated") {
@@ -2536,7 +2536,7 @@ function SegmentTreeCanvas({ currentStep }: { currentStep: Step }) {
                 Range Query & Update O(log N)
               </span>
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-muted">
               Lưu trữ tổng đoạn con, hỗ trợ truy vấn và cập nhật điểm siêu tốc
             </p>
           </div>
@@ -2554,7 +2554,7 @@ function SegmentTreeCanvas({ currentStep }: { currentStep: Step }) {
 
       {/* Underlying Array Row */}
       <div className="relative z-10 w-full p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5 overflow-x-auto no-scrollbar">
-        <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
+        <div className="flex items-center justify-between text-xs font-semibold text-muted">
           <span>Mảng gốc (Underlying Array)</span>
           <span className="text-[11px] font-mono">N = {arr.length}</span>
         </div>
@@ -2576,7 +2576,7 @@ function SegmentTreeCanvas({ currentStep }: { currentStep: Step }) {
                 >
                   {val}
                 </div>
-                <span className="text-[9px] font-mono text-slate-400 mt-0.5">[{idx}]</span>
+                <span className="text-[9px] font-mono text-muted mt-0.5">[{idx}]</span>
               </div>
             );
           })}
@@ -2585,11 +2585,11 @@ function SegmentTreeCanvas({ currentStep }: { currentStep: Step }) {
 
       {/* Segment Tree Render Area */}
       <div className="relative z-10 w-full overflow-x-auto no-scrollbar py-3 flex justify-center items-center min-h-[220px]">
-        {root ? renderSegNode(root) : <div className="text-slate-400">Đang tải Segment Tree...</div>}
+        {root ? renderSegNode(root) : <div className="text-muted">Đang tải Segment Tree...</div>}
       </div>
 
       {/* Legend */}
-      <div className="relative z-10 w-full pt-2 border-t border-slate-200/60 dark:border-slate-800/60 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-400">
+      <div className="relative z-10 w-full pt-2 border-t border-slate-200/60 dark:border-slate-800/60 flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-1.5">
             <span className="w-3.5 h-3.5 rounded bg-emerald-500" />
@@ -2605,7 +2605,7 @@ function SegmentTreeCanvas({ currentStep }: { currentStep: Step }) {
           </div>
         </div>
 
-        <div className="text-[11px] text-slate-500 italic">
+        <div className="text-[11px] text-muted italic">
           💡 Đoạn bất kỳ luôn được biểu diễn bằng không quá 2 × log₂(N) node
         </div>
       </div>
@@ -2630,7 +2630,7 @@ function TopologicalSortCanvas({ currentStep }: { currentStep: Step }) {
       {/* Header Bar */}
       <div className="relative z-10 w-full flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200/70 dark:border-slate-800/70">
         <div className="flex items-center gap-2">
-          <div className="p-2 rounded-xl bg-orange-500/10 text-orange-600 dark:text-orange-400 border border-orange-500/20">
+          <div className="p-2 rounded-xl bg-orange-500/10 text-warn border border-orange-500/20">
             <ListOrdered className="w-5 h-5" />
           </div>
           <div>
@@ -2640,7 +2640,7 @@ function TopologicalSortCanvas({ currentStep }: { currentStep: Step }) {
                 DAG & In-Degree O(V+E)
               </span>
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-muted">
               Lập trình tự hoàn thành môn học hợp lệ theo các điều kiện tiên quyết
             </p>
           </div>
@@ -2650,7 +2650,7 @@ function TopologicalSortCanvas({ currentStep }: { currentStep: Step }) {
         <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-xs font-semibold">
           <span>Hàng đợi In-Degree = 0:</span>
           {queue.length === 0 ? (
-            <span className="text-slate-400 italic font-mono text-[11px]">(Trống)</span>
+            <span className="text-muted italic font-mono text-[11px]">(Trống)</span>
           ) : (
             <div className="flex items-center gap-1 font-mono font-bold text-amber-700 dark:text-amber-300">
               {queue.map((q, idx) => (
@@ -2750,17 +2750,17 @@ function TopologicalSortCanvas({ currentStep }: { currentStep: Step }) {
 
       {/* Sorted Linear Runway */}
       <div className="relative z-10 w-full p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5 overflow-x-auto no-scrollbar">
-        <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
+        <div className="flex items-center justify-between text-xs font-semibold text-muted">
           <span>Thứ tự học tập hợp lệ (Topological Order)</span>
           <span className="font-mono text-[11px]">{order.length} / {graph?.nodes.length || 6} môn</span>
         </div>
         <div className="flex items-center gap-2 pt-1">
           {order.length === 0 ? (
-            <span className="text-xs text-slate-400 italic">Chưa có môn nào được xuất...</span>
+            <span className="text-xs text-muted italic">Chưa có môn nào được xuất...</span>
           ) : (
             order.map((cId, idx) => (
               <div key={idx} className="flex items-center gap-2 shrink-0">
-                <div className="px-3 py-1.5 rounded-xl bg-emerald-500 text-white font-mono font-bold text-xs shadow-sm flex items-center gap-1.5">
+                <div className="px-3 py-1.5 rounded-xl bg-emerald-700 text-white font-mono font-bold text-xs shadow-sm flex items-center gap-1.5">
                   <span className="text-[10px] opacity-80">#{idx + 1}</span>
                   <span>{cId}</span>
                 </div>
@@ -2772,7 +2772,7 @@ function TopologicalSortCanvas({ currentStep }: { currentStep: Step }) {
       </div>
 
       {/* Legend */}
-      <div className="relative z-10 w-full pt-2 border-t border-slate-200/60 dark:border-slate-800/60 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-400">
+      <div className="relative z-10 w-full pt-2 border-t border-slate-200/60 dark:border-slate-800/60 flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-1.5">
             <span className="w-3.5 h-3.5 rounded-full bg-emerald-500" />
@@ -2788,7 +2788,7 @@ function TopologicalSortCanvas({ currentStep }: { currentStep: Step }) {
           </div>
         </div>
 
-        <div className="text-[11px] text-slate-500 italic">
+        <div className="text-[11px] text-muted italic">
           💡 Số tròn nhỏ góc trên mỗi node là Bán bậc vào (In-Degree)
         </div>
       </div>
@@ -2823,7 +2823,7 @@ function LcsCanvas({ currentStep }: { currentStep: Step }) {
                 2D DP Table & Git Diff
               </span>
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-muted">
               Công thức: Nếu khớp dp[i][j] = dp[i-1][j-1] + 1; Ngược lại max(Trên, Trái)
             </p>
           </div>
@@ -2846,10 +2846,10 @@ function LcsCanvas({ currentStep }: { currentStep: Step }) {
         <table className="w-full border-collapse text-xs font-mono select-none">
           <thead>
             <tr>
-              <th className="p-2 border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800 text-center font-bold text-slate-500">
+              <th className="p-2 border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800 text-center font-bold text-muted">
                 S1 \ S2
               </th>
-              <th className="p-2 border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800 text-center font-bold text-slate-400 min-w-[36px]">
+              <th className="p-2 border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800 text-center font-bold text-muted min-w-[36px]">
                 Ø
               </th>
               {str2.split("").map((c, idx) => (
@@ -2892,7 +2892,7 @@ function LcsCanvas({ currentStep }: { currentStep: Step }) {
                     if (isCellActive) {
                       cellStyle = "bg-amber-400 text-slate-950 font-extrabold scale-110 shadow-lg shadow-amber-500/40 ring-2 ring-amber-500 z-10 transition-transform duration-150";
                     } else if (inBacktrack) {
-                      cellStyle = "bg-emerald-500 text-white font-extrabold shadow-sm ring-2 ring-emerald-400 z-10";
+                      cellStyle = "bg-emerald-700 text-white font-extrabold shadow-sm ring-2 ring-emerald-400 z-10";
                     }
 
                     return (
@@ -2912,7 +2912,7 @@ function LcsCanvas({ currentStep }: { currentStep: Step }) {
       </div>
 
       {/* Legend */}
-      <div className="relative z-10 w-full pt-2 border-t border-slate-200/60 dark:border-slate-800/60 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-400">
+      <div className="relative z-10 w-full pt-2 border-t border-slate-200/60 dark:border-slate-800/60 flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-1.5">
             <span className="w-3.5 h-3.5 rounded bg-amber-400" />
@@ -2924,7 +2924,7 @@ function LcsCanvas({ currentStep }: { currentStep: Step }) {
           </div>
         </div>
 
-        <div className="text-[11px] text-slate-500 italic">
+        <div className="text-[11px] text-muted italic">
           💡 Khi 2 ký tự trùng nhau, ta lùi chéo lên trên và ghi nhận ký tự vào kết quả
         </div>
       </div>

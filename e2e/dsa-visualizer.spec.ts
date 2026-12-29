@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { test, expect, type Page } from "@playwright/test";
 import { PLAYGROUND_CHALLENGES } from "../lib/playground/presets";
 
@@ -194,7 +195,7 @@ test.describe("DSA Visualizer E2E", () => {
     const next = page.locator('button[title="Bước kế tiếp"]');
     await next.click();
     await next.click();
-    await page.getByRole("button", { name: /Sao chép link giữ nguyên/ }).click();
+    await page.getByRole("button", { name: /^Chia sẻ/ }).click();
     const link = await page.evaluate(() => navigator.clipboard.readText());
     expect(new URL(link).search).toBe("?a=9,4,7,1&step=3");
 
@@ -213,6 +214,95 @@ test.describe("DSA Visualizer E2E", () => {
     await expect(page.getByRole("button", { name: "Tạm dừng" }).first()).toBeVisible();
     await expect(page.getByText(/Bước\s*[3-9]\s*\//)).toBeVisible();
   });
+
+  test("a graph typed by the learner runs, explains mistakes and survives sharing", async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.goto("/visualizer/bellman-ford");
+    await page.getByRole("button", { name: /Nhập đồ thị của bạn/ }).click();
+    const edges = page.getByLabel("Danh sách cạnh");
+    await expect(edges).toHaveValue(/^S A 6/);
+
+    await edges.fill("A B 1\nB C x");
+    await page.getByRole("button", { name: "Vẽ và chạy" }).click();
+    await expect(page.getByRole("alert").filter({ hasText: "Dòng 2" })).toBeVisible();
+
+    await edges.fill("A B 1\nB A -2");
+    await page.getByLabel("Đỉnh bắt đầu").selectOption("B");
+    await page.getByRole("button", { name: "Vẽ và chạy" }).click();
+    await expect(edges).toBeHidden();
+
+    await page.getByRole("button", { name: /^Chia sẻ/ }).click();
+    const link = await page.evaluate(() => navigator.clipboard.readText());
+    expect(link).toContain("?g=A.B.1_B.A.-2&s=B");
+    await page.goto(link);
+    const timeline = page.getByRole("slider", { name: "Bước đang xem" });
+    await expect(timeline).toHaveAttribute("max", /[1-9]/); // steps exist only once the page is interactive
+    await timeline.press("End");
+    await expect(page.getByText(/CÓ CHU TRÌNH ÂM/).first()).toBeVisible();
+  });
+
+  test("a tree can be built from the learner's own numbers", async ({ page }) => {
+    await page.goto("/visualizer/bst");
+    await page.getByRole("button", { name: /Tùy chỉnh dãy số cây/ }).click();
+    await page.getByLabel(/Các số chèn vào cây/).fill("8 3 10");
+    await page.getByRole("button", { name: "Áp dụng dữ liệu" }).click();
+    await page.getByRole("button", { name: /Tiếp:/ }).click();
+    await expect(page.getByText("Bắt đầu chèn giá trị 8 vào cây BST.").first()).toBeVisible();
+  });
+
+  test("code stays in step with the animation and the language is remembered", async ({ page }) => {
+    await page.goto("/visualizer/bubble-sort?a=3,1,2&step=3");
+    const active = page.locator("[data-active-line]");
+    await expect(active).toContainText("int tmp = arr[j];");
+    await page.getByRole("button", { name: "Python", exact: true }).click();
+    await expect(active).toContainText("arr[j], arr[j + 1] = arr[j + 1], arr[j]");
+    await page.goto("/visualizer/quick-sort");
+    await expect(active).toContainText("def quick_sort");
+  });
+
+  test("presentation mode hides the site, follows the keyboard and leaves with Escape", async ({ page }) => {
+    await page.goto("/visualizer/quick-sort");
+    await page.getByRole("button", { name: "Trình chiếu toàn màn hình" }).click();
+    const stage = page.getByRole("region", { name: /^Trình chiếu/ });
+    await expect(stage).toBeVisible();
+    await expect(page.locator("body > header")).toBeHidden();
+    await expect(stage.getByText(/^1\/\d+$/)).toBeVisible();
+    await page.keyboard.press("ArrowRight");
+    await expect(stage.getByText(/^2\/\d+$/)).toBeVisible();
+    await page.keyboard.press("c");
+    await expect(stage.getByRole("region", { name: /^Code/ })).toBeHidden();
+    await page.keyboard.press("Escape");
+    await expect(stage).toBeHidden();
+    await expect(page.locator("body > header")).toBeVisible();
+    await expect(page.getByText(/BƯỚC 2 \/|Bước 2 \//i).first()).toBeVisible();
+  });
+
+  test("opening a link deep into custom data does not count as having finished", async ({ page }) => {
+    await page.goto("/visualizer/bst?a=1,2,3,4,5,6,7,8,9,10,11,12&step=70");
+    await expect(page.getByText(/70 \/ 108/).first()).toBeVisible();
+    const stored = await page.evaluate(() => JSON.stringify(localStorage));
+    expect(stored).not.toContain('demoCompleted\\\":true');
+  });
+
+  for (const theme of ["light", "dark"] as const) {
+    for (const path of ["/", "/visualizer/quick-sort", "/visualizer/bfs", "/learn", "/compare", "/playground", "/roadmap", "/cheatsheet"]) {
+      test(`no serious accessibility problems on ${path} (${theme})`, async ({ page }) => {
+        await page.emulateMedia({ reducedMotion: "reduce" });
+        await page.addInitScript((t) => localStorage.setItem("theme", t), theme);
+        await page.goto(path);
+        await page.waitForLoadState("networkidle");
+        // Text that is still fading in has no meaningful contrast yet.
+        await page.waitForFunction(() =>
+          document.getAnimations().every((a) => a.effect?.getComputedTiming().iterations === Infinity || a.playState !== "running")
+        );
+        const { violations } = await new AxeBuilder({ page }).analyze();
+        const serious = violations
+          .filter((v) => v.impact === "critical" || v.impact === "serious")
+          .map((v) => `${v.id} ×${v.nodes.length}: ${v.nodes[0].target} ${v.nodes[0].any[0]?.message ?? ""}`);
+        expect(serious).toEqual([]);
+      });
+    }
+  }
 
   test("sitemap, robots and link previews are served", async ({ request }) => {
     const sitemap = await (await request.get("/sitemap.xml")).text();

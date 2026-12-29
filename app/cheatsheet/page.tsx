@@ -34,7 +34,7 @@ const CURVES: CurveConfig[] = [
     id: "o1",
     label: "Hằng số",
     math: "O(1)",
-    color: "text-emerald-400",
+    color: "text-good",
     stroke: "#10b981",
     zone: "excellent",
     calc: () => 1,
@@ -44,7 +44,7 @@ const CURVES: CurveConfig[] = [
     id: "ologn",
     label: "Logarit",
     math: "O(log N)",
-    color: "text-cyan-400",
+    color: "text-info",
     stroke: "#06b6d4",
     zone: "excellent",
     calc: (n) => (n <= 1 ? 0 : Math.log2(n)),
@@ -54,7 +54,7 @@ const CURVES: CurveConfig[] = [
     id: "on",
     label: "Tuyến tính",
     math: "O(N)",
-    color: "text-blue-400",
+    color: "text-blue-700 dark:text-blue-400",
     stroke: "#3b82f6",
     zone: "fair",
     calc: (n) => n,
@@ -64,7 +64,7 @@ const CURVES: CurveConfig[] = [
     id: "onlogn",
     label: "Tuyến tính log",
     math: "O(N log N)",
-    color: "text-amber-400",
+    color: "text-warn",
     stroke: "#f59e0b",
     zone: "fair",
     calc: (n) => (n <= 1 ? 0 : n * Math.log2(n)),
@@ -74,7 +74,7 @@ const CURVES: CurveConfig[] = [
     id: "on2",
     label: "Bậc hai",
     math: "O(N²)",
-    color: "text-orange-500",
+    color: "text-warn",
     stroke: "#f97316",
     zone: "horrible",
     calc: (n) => n * n,
@@ -84,7 +84,7 @@ const CURVES: CurveConfig[] = [
     id: "o2n",
     label: "Hàm mũ",
     math: "O(2^N)",
-    color: "text-rose-500",
+    color: "text-bad",
     stroke: "#f43f5e",
     zone: "horrible",
     calc: (n) => Math.pow(2, n),
@@ -106,7 +106,7 @@ function getComplexityStyle(c: string) {
   if (s.includes("n × w") || s.includes("m × n")) {
     return "bg-purple-500/15 text-purple-700 dark:text-purple-400 border-purple-500/30";
   }
-  return "bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-500/30";
+  return "bg-amber-500/15 text-warn border-amber-500/30";
 }
 
 export default function CheatsheetPage() {
@@ -234,7 +234,7 @@ export default function CheatsheetPage() {
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 dark:text-white">
                 Bảng Tra Cứu <span className="bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 dark:from-amber-400 dark:via-orange-400 dark:to-rose-400 bg-clip-text text-transparent">Độ Phức Tạp Big-O</span>
               </h1>
-              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
+              <p className="text-sm sm:text-base text-muted max-w-2xl leading-relaxed">
                 So sánh hiệu năng toán học Thời gian & Không gian của toàn bộ <strong className="text-slate-900 dark:text-slate-200">{ALGORITHMS.length} thuật toán</strong>. Biểu đồ trực quan giúp bạn nắm bắt ngay sự khác biệt bùng nổ giữa các bậc thuật toán khi dữ liệu đầu vào <code className="font-mono text-cyan-700 dark:text-cyan-400">N</code> mở rộng.
               </p>
             </div>
@@ -262,7 +262,7 @@ export default function CheatsheetPage() {
                 <TrendingUp className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
                 <span>Đồ Thị Tăng Trưởng Toán Học (Growth Curves)</span>
               </h2>
-              <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
+              <p className="text-xs text-muted mt-1">
                 Kéo thanh trượt hoặc rê chuột trên biểu đồ để xem số phép tính tại kích thước dữ liệu <strong className="font-mono text-cyan-700 dark:text-cyan-400">N = {hoverN}</strong>
               </p>
             </div>
@@ -272,7 +272,7 @@ export default function CheatsheetPage() {
               <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400" /> Tuyệt vời: O(1), O(log N)
               </span>
-              <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/30">
+              <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/10 text-warn border border-amber-500/30">
                 <span className="w-2 h-2 rounded-full bg-amber-500 dark:bg-amber-400" /> Chấp nhận: O(N), O(N log N)
               </span>
               <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-700 dark:text-rose-400 border border-rose-500/30">
@@ -571,6 +571,7 @@ export default function CheatsheetPage() {
               </span>
               <input
                 type="range"
+                aria-label="Kích thước đầu vào N"
                 min="1"
                 max={maxN}
                 value={hoverN}
@@ -595,7 +596,7 @@ export default function CheatsheetPage() {
                     className={`px-2.5 py-1 rounded-lg text-xs font-semibold font-mono flex items-center gap-1.5 transition-all cursor-pointer ${
                       isActive
                         ? "bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 shadow-sm hover:border-slate-400 dark:hover:border-slate-500"
-                        : "bg-slate-50 dark:bg-slate-900/40 text-slate-400 dark:text-slate-500 border border-slate-200 dark:border-slate-800/80 opacity-60"
+                        : "bg-slate-50 dark:bg-slate-900/40 text-muted border border-slate-200 dark:border-slate-800/80"
                     }`}
                   >
                     <span className="w-2 h-2 rounded-full" style={{ backgroundColor: curve.stroke }} />
@@ -629,7 +630,7 @@ export default function CheatsheetPage() {
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1">
-                    <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 truncate">{curve.label}</span>
+                    <span className="text-[11px] font-semibold text-muted truncate">{curve.label}</span>
                     <span className={`text-xs font-bold font-mono shrink-0 ${curve.color}`}>{curve.math}</span>
                   </div>
                   <div className="flex items-baseline justify-between gap-1">
@@ -637,7 +638,7 @@ export default function CheatsheetPage() {
                       {curve.formatValue(hoverN)}
                     </div>
                     {isExploding && (
-                      <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-rose-500/15 text-rose-600 dark:text-rose-400 animate-pulse shrink-0">
+                      <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-rose-500/15 text-bad animate-pulse shrink-0">
                         Bùng nổ
                       </span>
                     )}
@@ -667,7 +668,7 @@ export default function CheatsheetPage() {
                 <Database className="w-5 h-5 text-amber-500 dark:text-amber-400" />
                 <span>Bảng Ma Trận Hiệu Năng {ALGORITHMS.length} Thuật Toán</span>
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              <p className="text-xs text-muted mt-1">
                 Hiển thị {filteredAlgorithms.length} / {ALGORITHMS.length} thuật toán theo bộ lọc
               </p>
             </div>
@@ -687,7 +688,7 @@ export default function CheatsheetPage() {
 
           {/* Quick Filters */}
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold text-slate-600 dark:text-slate-400 flex items-center gap-1 mr-2">
+            <span className="text-xs font-semibold text-muted flex items-center gap-1 mr-2">
               <Filter className="w-3.5 h-3.5" /> Lọc Big-O:
             </span>
             {["all", "O(1)", "O(log N)", "O(N)", "O(N log N)", "O(N²)", "O(Advanced)"].map((tier) => {
@@ -697,7 +698,7 @@ export default function CheatsheetPage() {
                   key={tier}
                   onClick={() => setSelectedComplexityTier(tier)}
                   className={`relative px-3 py-1 rounded-lg text-xs font-semibold font-mono transition-colors cursor-pointer ${
-                    active ? "text-slate-950 font-bold" : "bg-slate-100 dark:bg-slate-950 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800"
+                    active ? "text-slate-950 font-bold" : "bg-slate-100 dark:bg-slate-950 text-muted hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800"
                   }`}
                 >
                   {active && (
@@ -715,7 +716,7 @@ export default function CheatsheetPage() {
 
           {/* Category Pills */}
           <div className="flex flex-wrap items-center gap-1.5 pb-2">
-            <span className="text-xs font-semibold text-slate-600 dark:text-slate-400 mr-2">Danh mục:</span>
+            <span className="text-xs font-semibold text-muted mr-2">Danh mục:</span>
             {CATEGORIES.map((cat) => (
               <button
                 key={cat.id}
@@ -723,7 +724,7 @@ export default function CheatsheetPage() {
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all whitespace-nowrap cursor-pointer ${
                   selectedCategory === cat.id
                     ? "bg-cyan-50 dark:bg-slate-800 text-cyan-700 dark:text-cyan-400 border border-cyan-300 dark:border-slate-700 font-semibold"
-                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/40"
+                    : "text-muted hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/40"
                 }`}
               >
                 {cat.name.replace(/\s*\([^)]*\)/g, "")} ({cat.count})
@@ -735,7 +736,7 @@ export default function CheatsheetPage() {
           <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-slate-100 dark:bg-slate-950/90 text-slate-600 dark:text-slate-400 font-semibold uppercase tracking-wider text-[11px] border-b border-slate-200 dark:border-slate-800">
+                <tr className="bg-slate-100 dark:bg-slate-950/90 text-muted font-semibold uppercase tracking-wider text-[11px] border-b border-slate-200 dark:border-slate-800">
                   <th className="py-3.5 px-4">Thuật toán</th>
                   <th className="py-3.5 px-4">Thời gian Tốt nhất</th>
                   <th className="py-3.5 px-4">Thời gian Trung bình</th>
@@ -756,7 +757,7 @@ export default function CheatsheetPage() {
                       <div className="font-bold text-slate-900 dark:text-white text-sm group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
                         {alg.name}
                       </div>
-                      <div className="text-[11px] text-slate-500 dark:text-slate-400 capitalize">
+                      <div className="text-[11px] text-muted capitalize">
                         {alg.category}
                       </div>
                     </td>
@@ -809,7 +810,7 @@ export default function CheatsheetPage() {
                           </span>
                         )}
                         {!alg.properties?.stable && !alg.properties?.inPlace && (
-                          <span className="text-slate-400 dark:text-slate-600 font-mono">—</span>
+                          <span className="text-muted font-mono">—</span>
                         )}
                       </div>
                     </td>
@@ -830,7 +831,7 @@ export default function CheatsheetPage() {
             </table>
 
             {filteredAlgorithms.length === 0 && (
-              <div className="p-8 text-center text-slate-500 text-xs">
+              <div className="p-8 text-center text-muted text-xs">
                 Không tìm thấy thuật toán nào phù hợp với bộ lọc hiện tại.
               </div>
             )}
@@ -868,13 +869,13 @@ export default function CheatsheetPage() {
             className="group relative overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 hover:border-amber-500/50 hover:shadow-[0_12px_32px_-8px_rgba(245,158,11,0.2)] p-5 space-y-3 transition-colors duration-300 shadow-sm dark:shadow-none"
           >
             <div className="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-amber-500 via-orange-400 to-transparent opacity-60 group-hover:opacity-100 transition-opacity" />
-            <div className="flex items-center gap-2 text-amber-700 dark:text-amber-400 font-bold text-sm">
+            <div className="flex items-center gap-2 text-warn font-bold text-sm">
               <Cpu className="w-4 h-4 group-hover:scale-110 transition-transform" />
               <span>Không Gian Bộ Nhớ (Space)</span>
             </div>
             <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed">
               Tính cả Stack Frame của các hàm đệ quy (Call Stack). Ví dụ DFS trên cây nhị phân lệch có thể tốn{" "}
-              <code className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-amber-700 dark:text-amber-400 font-mono text-[11px]">O(N)</code>{" "}
+              <code className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-warn font-mono text-[11px]">O(N)</code>{" "}
               bộ nhớ Stack dù không cấp phát mảng phụ.
             </p>
           </motion.div>

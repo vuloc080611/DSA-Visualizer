@@ -43,7 +43,7 @@ export function PlaygroundLibraryModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
+            className="p-1 rounded-lg text-muted hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -72,7 +72,7 @@ export function PlaygroundLibraryModal({
         {/* Saved Snippets List */}
         <div className="space-y-2 max-h-72 overflow-y-auto pr-1">
           {snippets.length === 0 ? (
-            <div className="text-center py-8 text-xs text-slate-400 border border-dashed border-slate-200 dark:border-slate-800 rounded-xl">
+            <div className="text-center py-8 text-xs text-muted border border-dashed border-slate-200 dark:border-slate-800 rounded-xl">
               Chưa có đoạn code nào được lưu. Đặt tên phía trên để lưu bản nháp riêng của bạn!
             </div>
           ) : (
@@ -86,11 +86,11 @@ export function PlaygroundLibraryModal({
                     <span className="font-bold text-xs text-slate-900 dark:text-white truncate">
                       {snip.title}
                     </span>
-                    <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-mono uppercase">
+                    <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 text-good text-[10px] font-mono uppercase">
                       {snip.mode}
                     </span>
                   </div>
-                  <p className="text-[10px] text-slate-400 font-mono mt-0.5">{snip.updatedAt}</p>
+                  <p className="text-[10px] text-muted font-mono mt-0.5">{snip.updatedAt}</p>
                 </div>
 
                 <div className="flex items-center gap-1.5 shrink-0">
@@ -100,7 +100,7 @@ export function PlaygroundLibraryModal({
                       onLoadSnippet(snip);
                       onClose();
                     }}
-                    className="px-2.5 py-1.5 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[11px] font-bold flex items-center gap-1 cursor-pointer"
+                    className="px-2.5 py-1.5 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[11px] font-bold flex items-center gap-1 cursor-pointer on-dark"
                   >
                     <FolderOpen className="w-3 h-3" />
                     <span>Mở</span>
@@ -108,7 +108,7 @@ export function PlaygroundLibraryModal({
                   <button
                     type="button"
                     onClick={() => onDeleteSnippet(snip.id)}
-                    className="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 cursor-pointer"
+                    className="p-1.5 rounded-lg text-muted hover:text-rose-500 hover:bg-rose-500/10 cursor-pointer"
                     title="Xóa"
                   >
                     <Trash2 className="w-3.5 h-3.5" />

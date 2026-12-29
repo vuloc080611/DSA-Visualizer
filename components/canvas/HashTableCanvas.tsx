@@ -32,7 +32,7 @@ export function HashTableCanvas({ currentStep }: HashTableCanvasProps) {
         </div>
 
         {hasCollision && (
-          <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-500 font-bold border border-rose-500/30 animate-pulse">
+          <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-500/15 text-bad font-bold border border-rose-500/30 animate-pulse">
             <AlertTriangle className="w-3.5 h-3.5" />
             <span>Phát hiện xung đột (Collision)!</span>
           </div>
@@ -40,7 +40,7 @@ export function HashTableCanvas({ currentStep }: HashTableCanvasProps) {
       </div>
 
       {/* Main Buckets & Chaining Viewport */}
-      <div className="w-full rounded-2xl bg-slate-950 p-4 sm:p-6 border border-slate-800 space-y-3 shadow-inner">
+      <div className="w-full rounded-2xl bg-slate-950 p-4 sm:p-6 border border-slate-800 space-y-3 shadow-inner on-dark">
         {buckets.map((bucket) => {
           const isTargetBucket = activeIndex === bucket.index;
           const isCollided = isTargetBucket && hasCollision;
@@ -65,7 +65,7 @@ export function HashTableCanvas({ currentStep }: HashTableCanvasProps) {
                   isCollided
                     ? "bg-rose-500 text-white shadow-md shadow-rose-500/30"
                     : isMatched
-                    ? "bg-emerald-500 text-white shadow-md shadow-emerald-500/30"
+                    ? "bg-emerald-700 text-white shadow-md shadow-emerald-500/30"
                     : isTargetBucket
                     ? "bg-amber-500 text-slate-950 shadow-md shadow-amber-500/30"
                     : "bg-slate-800 text-slate-300 border border-slate-700"
@@ -77,7 +77,7 @@ export function HashTableCanvas({ currentStep }: HashTableCanvasProps) {
               {/* Chaining Linked List Arrow & Nodes */}
               <div className="flex-1 flex items-center gap-2 overflow-x-auto py-1">
                 {bucket.items.length === 0 ? (
-                  <span className="text-slate-600 font-mono text-xs italic pl-2">
+                  <span className="text-muted font-mono text-xs italic pl-2">
                     null (trống)
                   </span>
                 ) : (
@@ -95,7 +95,7 @@ export function HashTableCanvas({ currentStep }: HashTableCanvasProps) {
                             isJustAdded
                               ? "bg-gradient-to-tr from-amber-500 to-orange-500 text-white border-amber-400 shadow-md shadow-amber-500/30 ring-2 ring-amber-300"
                               : isMatched && item.key === activeKey
-                              ? "bg-emerald-500 text-white border-emerald-400 ring-2 ring-emerald-300"
+                              ? "bg-emerald-700 text-white border-emerald-400 ring-2 ring-emerald-300"
                               : "bg-slate-800 text-slate-200 border-slate-700 hover:border-slate-500"
                           }`}
                         >
@@ -112,7 +112,7 @@ export function HashTableCanvas({ currentStep }: HashTableCanvasProps) {
       </div>
 
       {/* Legend & Technique Note */}
-      <div className="w-full flex flex-wrap items-center justify-between text-xs text-slate-500 pt-1">
+      <div className="w-full flex flex-wrap items-center justify-between text-xs text-muted pt-1">
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-1.5">
             <span className="w-3 h-3 rounded-md bg-amber-500" />
@@ -128,7 +128,7 @@ export function HashTableCanvas({ currentStep }: HashTableCanvasProps) {
           </div>
         </div>
 
-        <span className="text-[11px] font-mono text-slate-400">
+        <span className="text-[11px] font-mono text-muted">
           Kỹ thuật giải quyết: Separate Chaining (Nối chuỗi DSLK)
         </span>
       </div>

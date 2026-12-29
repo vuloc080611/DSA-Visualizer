@@ -37,7 +37,7 @@ export function SyncedCode({ algorithm, step, large = false, className }: Synced
     if (!box || !line) return;
     const top = line.offsetTop;
     if (top < box.scrollTop || top + line.offsetHeight > box.scrollTop + box.clientHeight) {
-      box.scrollTop = top - box.clientHeight / 2;
+      box.scrollTop = top - box.clientHeight / 3;
     }
   }, [activeLine, language]);
 
@@ -52,7 +52,7 @@ export function SyncedCode({ algorithm, step, large = false, className }: Synced
   };
 
   return (
-    <div className={cn("flex flex-col min-h-0 bg-slate-950", className)}>
+    <div className={cn("flex flex-col min-h-0 bg-slate-950 on-dark", className)}>
       <div className="flex items-center justify-between gap-2 px-2 py-1.5 border-b border-slate-800">
         <div role="group" aria-label="Ngôn ngữ code" className="flex">
           {(Object.keys(LABELS) as CodeLanguage[]).map((id) => (
@@ -64,7 +64,7 @@ export function SyncedCode({ algorithm, step, large = false, className }: Synced
               className={cn(
                 "px-2 py-1 rounded-md font-semibold transition-colors cursor-pointer",
                 large ? "text-sm" : "text-[11px]",
-                language === id ? "bg-slate-800 text-white" : "text-slate-400 hover:text-white"
+                language === id ? "bg-slate-800 text-white" : "text-muted hover:text-white"
               )}
             >
               {LABELS[id]}
@@ -76,7 +76,7 @@ export function SyncedCode({ algorithm, step, large = false, className }: Synced
           onClick={handleCopy}
           aria-label={copied ? "Đã chép code" : "Chép code"}
           title={copied ? "Đã chép" : "Chép code"}
-          className="p-1.5 rounded-md text-slate-400 hover:text-white cursor-pointer"
+          className="p-1.5 rounded-md text-muted hover:text-white cursor-pointer"
         >
           {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
         </button>
@@ -105,7 +105,7 @@ export function SyncedCode({ algorithm, step, large = false, className }: Synced
                   isActive ? "bg-[#e06c53]/30 border-[#e06c53] text-white" : "border-transparent"
                 )}
               >
-                <span aria-hidden="true" className="w-8 shrink-0 pr-3 text-right text-slate-500 select-none">
+                <span aria-hidden="true" className="w-8 shrink-0 pr-3 text-right text-muted select-none">
                   {i + 1}
                 </span>
                 <span className="whitespace-pre">{line || " "}</span>

@@ -21,6 +21,17 @@ const config: Config = {
           light: "#ffffff",
           dark: "#111827",
         },
+        // Text colours that keep at least 4.5:1 on the surface they sit on. See --ink-* in globals.css.
+        muted: "var(--ink-muted)",
+        good: "var(--ink-good)",
+        warn: "var(--ink-warn)",
+        info: "var(--ink-info)",
+        bad: "var(--ink-bad)",
+        brand: {
+          DEFAULT: "var(--ink-brand)",
+          solid: "#c04a2f", // behind white text
+          "solid-hover": "#a63f27",
+        },
         accent: {
           primary: "#10b981", // Emerald / Mint
           secondary: "#f59e0b", // Amber
