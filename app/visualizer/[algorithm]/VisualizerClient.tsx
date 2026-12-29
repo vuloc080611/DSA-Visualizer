@@ -41,6 +41,8 @@ import {
   Lock,
   Code2,
   Terminal,
+  Play,
+  Pause,
 } from "lucide-react";
 
 interface VisualizerClientProps {
@@ -61,7 +63,7 @@ export function VisualizerClient({
   const [copiedLink, setCopiedLink] = useState(false);
   const [isExportModalOpen, setIsExportModalOpen] = useState(false);
 
-  const progress = useStudioProgress(lesson, initialStage);
+  const progress = useStudioProgress(lesson, initialStage, Boolean(lessonId));
   const playback = useVisualizerPlayback({ algorithm });
 
   const {
@@ -199,6 +201,7 @@ export function VisualizerClient({
                 href={`/playground?alg=${algorithm.id}`}
                 className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors flex items-center"
                 title="Mở thuật toán này trong Live Code Playground"
+                aria-label="Mở trong Playground"
               >
                 <Terminal className="w-3.5 h-3.5 text-emerald-500" />
                 <span className="hidden lg:inline ml-1">Playground</span>
@@ -206,8 +209,9 @@ export function VisualizerClient({
 
               <button
                 onClick={() => setIsExportModalOpen(true)}
-                className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors cursor-pointer"
+                className="flex items-center whitespace-nowrap p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors cursor-pointer"
                 title="Xuất Video / Ảnh động / Snapshot PNG"
+                aria-label="Xuất ảnh hoặc video"
               >
                 <Camera className="w-3.5 h-3.5 text-emerald-500" />
                 <span className="hidden md:inline ml-1">Xuất ảnh</span>
@@ -220,6 +224,7 @@ export function VisualizerClient({
             onClick={handleShare}
             className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors cursor-pointer"
             title="Sao chép liên kết"
+            aria-label="Sao chép liên kết"
           >
             {copiedLink ? (
               <Check className="w-3.5 h-3.5 text-emerald-500" />
@@ -269,13 +274,13 @@ export function VisualizerClient({
               </div>
               <div className="space-y-2">
                 <span className="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-500/10 text-amber-500 border border-amber-500/20">
-                  Bài học đang bị khóa
+                  Chưa tới bài này
                 </span>
                 <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white">
                   {lesson.code}. {lesson.title}
                 </h2>
                 <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Theo lộ trình học tuần tự, bạn cần <strong>Pass</strong> bài học trước đó
+                  Khóa học đi theo thứ tự, nên bạn nên qua bài trước đó
                   {progress.courseNav.prev ? (
                     <>
                       {" "}
@@ -286,7 +291,7 @@ export function VisualizerClient({
                       )
                     </>
                   ) : null}{" "}
-                  để mở khóa nội dung này.
+                  trước. Nếu đã nắm phần đó, bạn cứ xem luôn.
                 </p>
               </div>
               {progress.frontierLesson && (
@@ -295,18 +300,25 @@ export function VisualizerClient({
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-[#e06c53] hover:bg-[#d05c43] text-white font-bold text-sm shadow-lg shadow-[#e06c53]/25 transition-all"
                 >
                   <span>
-                    Học bài tiếp theo cần Pass: {progress.frontierLesson.code}.{" "}
-                    {progress.frontierLesson.title}
+                    Học tiếp: {progress.frontierLesson.code}. {progress.frontierLesson.title}
                   </span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 shrink-0" />
                 </Link>
               )}
+              <button
+                type="button"
+                onClick={progress.skipSequence}
+                className="block mx-auto px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              >
+                Bỏ qua, xem luôn
+              </button>
             </div>
           ) : (
             <>
               {/* Lesson Title & Big-O Header */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200/80 dark:border-slate-800/80">
-                <div>
+              <div className="flex flex-col gap-3 pb-3 border-b border-slate-200/80 dark:border-slate-800/80">
+                <div className="min-w-0">
+                  {lessonId && (
                   <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-1">
                     {progress.chapter && (
                       <span className="px-2 py-0.5 rounded-full bg-[#e06c53]/10 text-[#e06c53] font-bold border border-[#e06c53]/25">
@@ -316,6 +328,7 @@ export function VisualizerClient({
                     <span>•</span>
                     <span className="font-mono font-semibold text-slate-400">{lesson.code}</span>
                   </div>
+                  )}
                   <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
                     {lesson.title}
                   </h2>
@@ -446,16 +459,20 @@ export function VisualizerClient({
                           </button>
                         </div>
 
-                        <button
-                          onClick={() => {
-                            progress.handleUpdateStage({ demoCompleted: true });
-                            progress.setActiveStage(3);
-                          }}
-                          className="px-4 py-2 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-[#e06c53] text-white text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
-                        >
-                          <span>Sang Chặng 3: Thực hành Quiz</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </button>
+                        {!challenge.isChallengeMode && (
+                          <button
+                            type="button"
+                            onClick={playback.handlePlayPause}
+                            className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold flex items-center gap-2 shadow-md shadow-emerald-600/20 transition-colors cursor-pointer"
+                          >
+                            {playback.isPlaying ? (
+                              <Pause className="w-4 h-4 fill-current" />
+                            ) : (
+                              <Play className="w-4 h-4 fill-current" />
+                            )}
+                            <span>{playback.isPlaying ? "Tạm dừng" : "Chạy mô phỏng"}</span>
+                          </button>
+                        )}
                       </div>
 
                       {/* Interactive Canvas */}
@@ -574,6 +591,20 @@ export function VisualizerClient({
                           currentTarget={playback.target}
                         />
                       )}
+
+                      <div className="flex justify-end">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            progress.handleUpdateStage({ demoCompleted: true });
+                            progress.setActiveStage(3);
+                          }}
+                          className="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-[#e06c53] hover:text-[#c2553d] dark:hover:text-[#f08a73] flex items-center gap-1.5 transition-colors cursor-pointer"
+                        >
+                          <span>Làm quiz về thuật toán này</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
                     </>
                   ) : (
                     <div className="space-y-5">

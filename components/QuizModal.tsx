@@ -60,6 +60,7 @@ export function QuizModal({
       if (correct) {
         playQuizSound("correct");
         confetti({
+          disableForReducedMotion: true,
           particleCount: 50,
           spread: 50,
           origin: { y: 0.6 },
@@ -111,7 +112,7 @@ export function QuizModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-xl rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6 sm:p-7 space-y-5 animate-in zoom-in-95 duration-200">
+      <div role="dialog" aria-modal="true" aria-label="Câu hỏi thử thách" className="relative w-full max-w-xl rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6 sm:p-7 space-y-5 animate-in zoom-in-95 duration-200">
         {/* Top Header: Badge + Stats */}
         <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800/80 pb-4">
           <div className="flex items-center gap-2">

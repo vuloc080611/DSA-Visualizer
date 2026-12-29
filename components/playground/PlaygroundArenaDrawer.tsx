@@ -242,6 +242,7 @@ export function PlaygroundArenaDrawer({
     if (res.allPassed) {
       onMarkTaskSolved(activeTask.id);
       confetti({
+        disableForReducedMotion: true,
         particleCount: 75,
         spread: 65,
         origin: { y: 0.65 },

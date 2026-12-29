@@ -216,6 +216,7 @@ export default function ComparePage() {
     if (winner && !confettiFiredRef.current) {
       confettiFiredRef.current = true;
       confetti({
+        disableForReducedMotion: true,
         particleCount: 80,
         spread: 70,
         origin: { y: 0.6 },

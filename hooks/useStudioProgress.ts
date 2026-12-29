@@ -24,11 +24,14 @@ const SIDEBAR_STORAGE_KEY = "dsa_studio_sidebar_open";
 
 export function useStudioProgress(
   lesson: CourseLesson,
-  initialStage: 1 | 2 | 3 | 4 = 2
+  initialStage: 1 | 2 | 3 | 4 = 2,
+  /** Only the guided course (/learn) asks for lessons in order; /visualizer is always open. */
+  enforceSequence = false
 ) {
   const [isCompletedInRoadmap, setIsCompletedInRoadmap] = useState(false);
   const [completedIds, setCompletedIds] = useState<string[]>([]);
   const [hasLoadedProgress, setHasLoadedProgress] = useState(false);
+  const [skippedLessonId, setSkippedLessonId] = useState<string | null>(null);
   const [activeStage, setActiveStage] = useState<1 | 2 | 3 | 4>(initialStage);
   const [stageProgress, setStageProgress] = useState<LessonStageProgress>({
     ...DEFAULT_STAGE_PROGRESS,
@@ -93,9 +96,14 @@ export function useStudioProgress(
   const chapter = useMemo(() => getChapterForLesson(lesson.id), [lesson.id]);
   const courseNav = useMemo(() => getCourseNavigationContext(lesson.id), [lesson.id]);
   const isLessonUnlocked = useMemo(
-    () => !hasLoadedProgress || isCourseLessonUnlocked(lesson.id, completedIds),
-    [hasLoadedProgress, lesson.id, completedIds]
+    () =>
+      !enforceSequence ||
+      !hasLoadedProgress ||
+      skippedLessonId === lesson.id ||
+      isCourseLessonUnlocked(lesson.id, completedIds),
+    [enforceSequence, hasLoadedProgress, skippedLessonId, lesson.id, completedIds]
   );
+  const skipSequence = useCallback(() => setSkippedLessonId(lesson.id), [lesson.id]);
   const frontierLesson = useMemo(
     () => getCourseFrontierLesson(completedIds),
     [completedIds]
@@ -109,6 +117,7 @@ export function useStudioProgress(
         setIsCompletedInRoadmap(true);
         setCompletedIds(getStoredCompletedAlgorithms());
         confetti({
+          disableForReducedMotion: true,
           particleCount: 90,
           spread: 70,
           origin: { y: 0.6 },
@@ -133,6 +142,7 @@ export function useStudioProgress(
     chapter,
     courseNav,
     isLessonUnlocked,
+    skipSequence,
     frontierLesson,
     handleUpdateStage,
   };

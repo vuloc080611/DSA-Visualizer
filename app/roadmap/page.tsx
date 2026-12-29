@@ -101,6 +101,7 @@ export default function RoadmapPage() {
       const newTierProgress = calculateTierProgress(tierIndex, allCompleted);
       if (!prevTierProgress.isUnlocked && newTierProgress.isUnlocked) {
         confetti({
+          disableForReducedMotion: true,
           particleCount: 80,
           spread: 70,
           origin: { y: 0.6 },

@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import confetti from "canvas-confetti";
 import { getPitchForValue, playTone } from "@/lib/utils";
+import { shouldIgnoreShortcut } from "@/lib/keyboard";
 import {
   ArenaMode,
   ArrayViewStyle,
@@ -242,6 +243,7 @@ export default function PlaygroundPage() {
     if (currentStepIndex >= frames.length - 1) {
       setIsPlaying(false);
       confetti({
+        disableForReducedMotion: true,
         particleCount: 50,
         spread: 55,
         origin: { y: 0.65 },
@@ -264,8 +266,7 @@ export default function PlaygroundPage() {
         return;
       }
 
-      const tag = (e.target as HTMLElement)?.tagName;
-      if (tag === "TEXTAREA" || tag === "INPUT" || tag === "SELECT") return;
+      if (shouldIgnoreShortcut(e)) return;
 
       if (e.code === "Space") {
         e.preventDefault();

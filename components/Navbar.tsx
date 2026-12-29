@@ -30,6 +30,9 @@ import {
   Map,
   TrendingUp,
   BookOpen,
+  Hash,
+  Triangle,
+  Coins,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -69,6 +72,22 @@ const CATEGORIES_DATA: NavCategory[] = [
   { id: "pathfinding", label: "Pathfinding", icon: Compass },
   { id: "dp", label: "Quy hoạch động", icon: Calculator },
   { id: "backtracking", label: "Quay lui", icon: Crown },
+  { id: "hash-table", label: "Bảng băm", icon: Hash },
+  { id: "heap", label: "Heap", icon: Triangle },
+  { id: "greedy", label: "Tham lam", icon: Coins },
+];
+
+/** The four things people come here to do. Roadmap and Big-O live under the course and in the footer. */
+const PRIMARY_LINKS = [
+  { href: "/#algorithms", label: "Thuật toán", icon: BarChart2, isActive: (p: string) => p === "/" || p.startsWith("/visualizer/") },
+  { href: "/learn", label: "Khóa học", icon: BookOpen, isActive: (p: string) => p.startsWith("/learn") },
+  { href: "/compare", label: "So sánh", icon: Swords, isActive: (p: string) => p === "/compare" },
+  { href: "/playground", label: "Playground", icon: Terminal, isActive: (p: string) => p === "/playground" },
+];
+
+const SECONDARY_LINKS = [
+  { href: "/roadmap", label: "Lộ trình học", icon: Map },
+  { href: "/cheatsheet", label: "Bảng tra cứu Big-O", icon: TrendingUp },
 ];
 
 export function Navbar() {
@@ -175,13 +194,7 @@ export function Navbar() {
                   <div className="flex items-center gap-1.5 sm:gap-2 font-bold text-base sm:text-lg text-slate-900 dark:text-white tracking-tight whitespace-nowrap">
                     <span>DSA</span>
                     <span className="text-emerald-500 dark:text-emerald-400">Visualizer</span>
-                    <span className="hidden sm:inline-block text-[10px] uppercase font-semibold px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 whitespace-nowrap">
-                      Next.js 16
-                    </span>
                   </div>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block whitespace-nowrap">
-                    Interactive Algorithm Learning
-                  </p>
                 </div>
               </Link>
 
@@ -190,11 +203,11 @@ export function Navbar() {
                 {/* Quick Search Spotlight Button */}
                 <button
                   onClick={() => setSearchModalOpen(true)}
-                  className="hidden md:flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-slate-100/90 dark:bg-slate-900/90 hover:bg-slate-200/90 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all text-xs font-medium w-44 lg:w-56 shadow-2xs group cursor-pointer"
+                  className="hidden md:flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-slate-100/90 dark:bg-slate-900/90 hover:bg-slate-200/90 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all text-xs font-medium w-44 lg:w-40 xl:w-56 shadow-2xs group cursor-pointer"
                   title="Tìm kiếm thuật toán (Ctrl + K / ⌘K)"
                 >
                   <Search className="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-500 transition-colors shrink-0" />
-                  <span className="truncate">Tìm kiếm thuật toán...</span>
+                  <span className="truncate">Tìm thuật toán...</span>
                   <kbd className="ml-auto px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[10px] font-mono text-slate-400 dark:text-slate-500 shadow-2xs shrink-0">
                     ⌘K
                   </kbd>
@@ -209,88 +222,27 @@ export function Navbar() {
                   <Search className="w-5 h-5" />
                 </button>
 
-                {/* Study Studio / Học tập Link */}
-                <Link
-                  href="/learn"
-                  className={cn(
-                    "flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap shrink-0",
-                    pathname.startsWith("/learn") || pathname.startsWith("/visualizer/")
-                      ? "bg-[#e06c53] text-white shadow-md shadow-[#e06c53]/25 font-bold"
-                      : "bg-[#e06c53]/10 text-[#e06c53] border border-[#e06c53]/25 hover:bg-[#e06c53]/20"
-                  )}
-                >
-                  <BookOpen className="w-4 h-4 shrink-0" />
-                  <span className="hidden sm:inline">Học tập</span>
-                  <span className="sm:hidden">Học</span>
-                </Link>
-
-                {/* Learning Roadmap Link (Desktop lg+ top bar; available in mobile drawer below lg) */}
-                <Link
-                  href="/roadmap"
-                  className={cn(
-                    "hidden lg:flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap shrink-0",
-                    pathname === "/roadmap"
-                      ? "bg-gradient-to-r from-teal-500 to-emerald-500 text-white shadow-md shadow-emerald-500/25"
-                      : "bg-teal-50 dark:bg-teal-950/40 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800/70 hover:bg-teal-100 dark:hover:bg-teal-900/40 hover:border-teal-300 dark:hover:border-teal-700"
-                  )}
-                >
-                  <Map className="w-4 h-4 text-teal-500 shrink-0" />
-                  <span>Lộ trình</span>
-                  <span className="text-[9px] uppercase font-extrabold px-1.5 py-0.2 rounded bg-teal-200/90 dark:bg-teal-900/90 text-teal-900 dark:text-teal-200 border border-teal-300 dark:border-teal-700 shrink-0">
-                    4-Tiers
-                  </span>
-                </Link>
-
-                {/* Big-O Cheat Sheet Link */}
-                <Link
-                  href="/cheatsheet"
-                  className={cn(
-                    "hidden lg:flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap shrink-0",
-                    pathname === "/cheatsheet"
-                      ? "bg-gradient-to-r from-cyan-500 to-blue-500 text-white shadow-md shadow-cyan-500/25"
-                      : "bg-cyan-50 dark:bg-cyan-950/40 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800/70 hover:bg-cyan-100 dark:hover:bg-cyan-900/40 hover:border-cyan-300 dark:hover:border-cyan-700"
-                  )}
-                >
-                  <TrendingUp className="w-4 h-4 text-cyan-500 shrink-0" />
-                  <span>Big-O</span>
-                  <span className="text-[9px] uppercase font-extrabold px-1.5 py-0.2 rounded bg-cyan-200/90 dark:bg-cyan-900/90 text-cyan-900 dark:text-cyan-200 border border-cyan-300 dark:border-cyan-700 shrink-0">
-                    Chart
-                  </span>
-                </Link>
-
-                {/* Compare / Race Mode Link */}
-                <Link
-                  href="/compare"
-                  className={cn(
-                    "hidden lg:flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap shrink-0",
-                    pathname === "/compare"
-                      ? "bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-md shadow-amber-500/25"
-                      : "bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70 hover:bg-amber-100 dark:hover:bg-amber-900/40 hover:border-amber-300 dark:hover:border-amber-700"
-                  )}
-                >
-                  <Swords className="w-4 h-4 text-amber-500 shrink-0" />
-                  <span>So sánh</span>
-                  <span className="text-[9px] uppercase font-extrabold px-1.5 py-0.2 rounded bg-amber-200/90 dark:bg-amber-900/90 text-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-700 shrink-0">
-                    4-Way
-                  </span>
-                </Link>
-
-                {/* Live Code Playground Link */}
-                <Link
-                  href="/playground"
-                  className={cn(
-                    "hidden lg:flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap shrink-0",
-                    pathname === "/playground"
-                      ? "bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-md shadow-emerald-500/25"
-                      : "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 hover:border-emerald-300 dark:hover:border-emerald-700"
-                  )}
-                >
-                  <Terminal className="w-4 h-4 text-emerald-500 shrink-0" />
-                  <span>Playground</span>
-                  <span className="text-[9px] uppercase font-extrabold px-1.5 py-0.2 rounded bg-emerald-200/90 dark:bg-emerald-900/90 text-emerald-900 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-700 shrink-0">
-                    Live
-                  </span>
-                </Link>
+                <nav aria-label="Điều hướng chính" className="hidden lg:flex items-center gap-0.5 xl:gap-1">
+                  {PRIMARY_LINKS.map(({ href, label, icon: Icon, isActive }) => {
+                    const active = isActive(pathname);
+                    return (
+                      <Link
+                        key={href}
+                        href={href}
+                        aria-current={active ? "page" : undefined}
+                        className={cn(
+                          "flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-colors",
+                          active
+                            ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+                            : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80"
+                        )}
+                      >
+                        <Icon className="w-4 h-4 shrink-0" />
+                        <span>{label}</span>
+                      </Link>
+                    );
+                  })}
+                </nav>
 
                 <div className="h-5 w-px bg-slate-200 dark:bg-slate-800 hidden lg:block" />
 
@@ -301,6 +253,7 @@ export function Navbar() {
                   rel="noopener noreferrer"
                   className="hidden sm:inline-flex p-2 rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors border border-transparent hover:border-slate-200 dark:hover:border-slate-700"
                   title="Mã nguồn GitHub"
+                  aria-label="Mã nguồn trên GitHub"
                 >
                   <GithubIcon className="w-5 h-5" />
                 </Link>
@@ -312,7 +265,8 @@ export function Navbar() {
                 <button
                   onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                   className="lg:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-                  aria-label="Toggle menu"
+                  aria-label={mobileMenuOpen ? "Đóng menu" : "Mở menu"}
+                  aria-expanded={mobileMenuOpen}
                 >
                   {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
                 </button>
@@ -423,80 +377,19 @@ export function Navbar() {
               </kbd>
             </button>
 
-            {/* Study Studio / Học tập in Drawer */}
-            <Link
-              href="/learn"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-[#e06c53] bg-[#e06c53]/10 border border-[#e06c53]/25"
-            >
-              <div className="flex items-center gap-2.5">
-                <BookOpen className="w-4 h-4 text-[#e06c53]" />
-                <span>Khóa học DSA (42 bài)</span>
-              </div>
-              <span className="text-[10px] uppercase font-bold px-1.5 py-0.5 rounded bg-[#e06c53]/20 text-[#e06c53]">
-                11 Phần
-              </span>
-            </Link>
-
-            {/* Learning Roadmap in Drawer */}
-            <Link
-              href="/roadmap"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-teal-700 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800"
-            >
-              <div className="flex items-center gap-2.5">
-                <Map className="w-4 h-4 text-teal-500" />
-                <span>Lộ trình học tập (Skill Tree)</span>
-              </div>
-              <span className="text-[10px] uppercase font-bold px-1.5 py-0.5 rounded bg-teal-200 dark:bg-teal-900 text-teal-800 dark:text-teal-200">
-                4-Tiers
-              </span>
-            </Link>
-
-            {/* Big-O Cheat Sheet in Drawer */}
-            <Link
-              href="/cheatsheet"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-cyan-700 dark:text-cyan-300 bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-800"
-            >
-              <div className="flex items-center gap-2.5">
-                <TrendingUp className="w-4 h-4 text-cyan-500" />
-                <span>Bảng tra cứu Big-O & Đồ thị</span>
-              </div>
-              <span className="text-[10px] uppercase font-bold px-1.5 py-0.5 rounded bg-cyan-200 dark:bg-cyan-900 text-cyan-800 dark:text-cyan-200">
-                Chart
-              </span>
-            </Link>
-
-            {/* Race Mode Link in Drawer */}
-            <Link
-              href="/compare"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800"
-            >
-              <div className="flex items-center gap-2.5">
-                <Swords className="w-4 h-4 text-amber-500" />
-                <span>So sánh 4 làn (Grand Prix Race)</span>
-              </div>
-              <span className="text-[10px] uppercase font-bold px-1.5 py-0.5 rounded bg-amber-200 dark:bg-amber-900 text-amber-800 dark:text-amber-200">
-                4-Way
-              </span>
-            </Link>
-
-            {/* Live Code Playground in Drawer */}
-            <Link
-              href="/playground"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800"
-            >
-              <div className="flex items-center gap-2.5">
-                <Terminal className="w-4 h-4 text-emerald-500" />
-                <span>Trình gõ code trực tiếp (Playground)</span>
-              </div>
-              <span className="text-[10px] uppercase font-bold px-1.5 py-0.5 rounded bg-emerald-200 dark:bg-emerald-900 text-emerald-800 dark:text-emerald-200">
-                Live
-              </span>
-            </Link>
+            <nav aria-label="Điều hướng chính" className="space-y-1">
+              {[...PRIMARY_LINKS, ...SECONDARY_LINKS].map(({ href, label, icon: Icon }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors"
+                >
+                  <Icon className="w-4 h-4 text-emerald-500 shrink-0" />
+                  <span>{label}</span>
+                </Link>
+              ))}
+            </nav>
 
             {/* Categories & Algorithms List */}
             <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800/80">
