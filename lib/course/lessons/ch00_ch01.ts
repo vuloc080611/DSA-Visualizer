@@ -8,7 +8,7 @@ export const LESSONS_CH00_CH01: CourseLesson[] = [
     chapterId: "chapter-00-foundations",
     kind: "concept",
     title: "Giới thiệu Khóa học & Phương pháp học DSA",
-    subtitle: "Hiểu bản đồ lộ trình 42 bài học chuẩn MIT/Princeton & quy chuẩn 4 chặng để làm chủ giải thuật.",
+    subtitle: "Hiểu bản đồ lộ trình 42 bài học (tham khảo MIT 6.006, Princeton, CLRS) và 4 chặng để làm chủ giải thuật.",
     interactiveWidget: "intro-roadmap",
     theory: {
       problemAndApplications:

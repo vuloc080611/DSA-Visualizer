@@ -185,6 +185,45 @@ test.describe("DSA Visualizer E2E", () => {
     });
   }
 
+  test("a shared visualizer link restores input and step", async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.goto("/visualizer/quick-sort");
+    await page.getByRole("button", { name: "Tùy chỉnh mảng..." }).click();
+    await page.getByPlaceholder("Ví dụ: 35, 12, 89").fill("9, 4, 7, 1");
+    await page.getByRole("button", { name: "Áp dụng dữ liệu" }).click();
+    const next = page.locator('button[title="Bước kế tiếp"]');
+    await next.click();
+    await next.click();
+    await page.getByRole("button", { name: /Sao chép link giữ nguyên/ }).click();
+    const link = await page.evaluate(() => navigator.clipboard.readText());
+    expect(new URL(link).search).toBe("?a=9,4,7,1&step=3");
+
+    await page.goto("/cheatsheet");
+    await page.goto(link);
+    await expect(page.getByText(/Bước\s*3\s*\//)).toBeVisible();
+
+    // New input starts from the beginning again
+    await page.getByRole("button", { name: "Ngẫu nhiên" }).click();
+    await expect(page.getByText(/Bước\s*1\s*\//)).toBeVisible();
+  });
+
+  test("the home page button starts Quick Sort playing", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("link", { name: "Xem Quick Sort chạy" }).click();
+    await expect(page.getByRole("button", { name: "Tạm dừng" }).first()).toBeVisible();
+    await expect(page.getByText(/Bước\s*[3-9]\s*\//)).toBeVisible();
+  });
+
+  test("sitemap, robots and link previews are served", async ({ request }) => {
+    const sitemap = await (await request.get("/sitemap.xml")).text();
+    expect(sitemap).toContain("/visualizer/quick-sort</loc>");
+    expect((await request.get("/robots.txt")).ok()).toBe(true);
+    const html = await (await request.get("/visualizer/quick-sort")).text();
+    const image = html.match(/og:image" content="([^"]+)"/)![1].replace(/&amp;/g, "&");
+    const preview = await request.get(new URL(image).pathname);
+    expect(preview.headers()["content-type"]).toBe("image/png");
+  });
+
   test.describe("code playground isolation", () => {
     const shareUrl = (code: string) =>
       `/playground#share=${Buffer.from(JSON.stringify({ mode: "array", code })).toString("base64")}`;

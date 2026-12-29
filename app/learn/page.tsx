@@ -55,7 +55,7 @@ export default function LearnCourseOverviewPage() {
             <div className="space-y-3 max-w-2xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#e06c53]/10 text-[#e06c53] border border-[#e06c53]/25 text-[11px] sm:text-xs font-bold leading-snug">
                 <GraduationCap className="w-4 h-4 shrink-0" />
-                <span>Giáo trình chuẩn MIT 6.006 • Princeton Alg4 • CLRS • OpenDSA</span>
+                <span>Tham khảo MIT 6.006, Princeton Algorithms, CLRS và OpenDSA</span>
               </div>
               <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
                 Khóa học Cấu trúc Dữ liệu & Giải thuật Toàn diện

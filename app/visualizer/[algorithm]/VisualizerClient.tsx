@@ -21,6 +21,8 @@ import { StageCodeJudgeView } from "@/components/studio/StageCodeJudgeView";
 import { ConceptSandboxWidget } from "@/components/studio/ConceptSandboxWidget";
 import { useStudioProgress } from "@/hooks/useStudioProgress";
 import { useVisualizerPlayback } from "@/hooks/useVisualizerPlayback";
+import { encodeVisualizerState } from "@/lib/visualizerUrl";
+import { checkArrayInput } from "@/lib/inputRules";
 import { useVisualizerQuiz } from "@/hooks/useVisualizerQuiz";
 import { useVisualizerChallenge } from "@/hooks/useVisualizerChallenge";
 import {
@@ -120,11 +122,21 @@ export function VisualizerClient({
   ]);
 
   const handleShare = () => {
-    if (typeof window !== "undefined") {
-      navigator.clipboard.writeText(window.location.href);
-      setCopiedLink(true);
-      setTimeout(() => setCopiedLink(false), 2000);
-    }
+    const query = algorithm
+      ? encodeVisualizerState(algorithm, {
+          array: playback.arrayData,
+          target: playback.target,
+          walls: playback.gridWalls,
+          start: playback.gridStart,
+          end: playback.gridEnd,
+          step: playback.currentStepIndex,
+        })
+      : "";
+    const path = `${window.location.pathname}${query ? `?${query}` : ""}`;
+    window.history.replaceState(null, "", path);
+    navigator.clipboard.writeText(`${window.location.origin}${path}`);
+    setCopiedLink(true);
+    setTimeout(() => setCopiedLink(false), 2000);
   };
 
   return (
@@ -222,15 +234,16 @@ export function VisualizerClient({
           {/* Share button */}
           <button
             onClick={handleShare}
-            className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors cursor-pointer"
-            title="Sao chép liên kết"
-            aria-label="Sao chép liên kết"
+            className="flex items-center whitespace-nowrap p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors cursor-pointer"
+            title="Sao chép link giữ nguyên dữ liệu và bước đang xem"
+            aria-label="Sao chép link giữ nguyên dữ liệu và bước đang xem"
           >
             {copiedLink ? (
               <Check className="w-3.5 h-3.5 text-emerald-500" />
             ) : (
               <Share2 className="w-3.5 h-3.5" />
             )}
+            <span className="hidden md:inline ml-1">{copiedLink ? "Đã chép" : "Chia sẻ"}</span>
           </button>
 
           {/* Toggle Right Lesson Panel (shown in Stage 2 Visualizer) */}
@@ -589,6 +602,7 @@ export function VisualizerClient({
                               : undefined
                           }
                           currentTarget={playback.target}
+                          checkInput={(numbers) => checkArrayInput(numbers, algorithm.id)}
                         />
                       )}
 

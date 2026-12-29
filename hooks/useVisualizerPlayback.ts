@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import confetti from "canvas-confetti";
 import { Algorithm, Step } from "@/lib/types";
 import {
@@ -13,6 +13,7 @@ import {
   playCompletionSweep,
 } from "@/lib/utils";
 import { shouldIgnoreShortcut } from "@/lib/keyboard";
+import { decodeVisualizerState } from "@/lib/visualizerUrl";
 
 interface UseVisualizerPlaybackOptions {
   algorithm?: Algorithm;
@@ -43,6 +44,8 @@ export function useVisualizerPlayback({
   const [isPlaying, setIsPlaying] = useState(false);
   const [speed, setSpeed] = useState(500);
   const [soundEnabled, setSoundEnabled] = useState(false);
+  // Where a shared link asked to begin; cleared as soon as the learner changes the input.
+  const entryRef = useRef({ step: 0, autoplay: false });
 
   const initSteps = useCallback(
     (
@@ -71,11 +74,26 @@ export function useVisualizerPlayback({
         cols: algorithm.defaultGrid?.cols,
       });
       setSteps(generated);
-      setCurrentStepIndex(0);
-      setIsPlaying(false);
+      setCurrentStepIndex(Math.min(entryRef.current.step, generated.length - 1));
+      setIsPlaying(entryRef.current.autoplay);
     },
     [algorithm, arrayData, target, gridWalls, gridStart, gridEnd]
   );
+
+  // Restore input and position from the address bar. Must stay above the effect that builds steps.
+  useEffect(() => {
+    if (!algorithm) return;
+    const fromUrl = decodeVisualizerState(algorithm, window.location.search);
+    const wantsLessMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    entryRef.current = { step: fromUrl.step, autoplay: fromUrl.autoplay && !wantsLessMotion };
+    if (fromUrl.array) setArrayData(fromUrl.array);
+    if (fromUrl.target !== undefined) setTarget(fromUrl.target);
+    if (fromUrl.walls && fromUrl.start && fromUrl.end) {
+      setGridWalls(fromUrl.walls);
+      setGridStart(fromUrl.start);
+      setGridEnd(fromUrl.end);
+    }
+  }, [algorithm]);
 
   useEffect(() => {
     initSteps();
@@ -236,6 +254,7 @@ export function useVisualizerPlayback({
       nextStart: [number, number],
       nextEnd: [number, number]
     ) => {
+      entryRef.current = { step: 0, autoplay: false };
       setGridWalls(nextWalls);
       setGridStart(nextStart);
       setGridEnd(nextEnd);
@@ -267,18 +286,21 @@ export function useVisualizerPlayback({
   }, []);
 
   const handleRandomize = useCallback(() => {
+    entryRef.current = { step: 0, autoplay: false };
     const newArr = generateRandomArray(10, 10, 99);
     setArrayData(newArr);
     initSteps(newArr, target);
   }, [initSteps, target]);
 
   const handleNearlySorted = useCallback(() => {
+    entryRef.current = { step: 0, autoplay: false };
     const newArr = generateNearlySortedArray(10);
     setArrayData(newArr);
     initSteps(newArr, target);
   }, [initSteps, target]);
 
   const handleReversed = useCallback(() => {
+    entryRef.current = { step: 0, autoplay: false };
     const newArr = generateReversedArray(10);
     setArrayData(newArr);
     initSteps(newArr, target);
@@ -286,6 +308,7 @@ export function useVisualizerPlayback({
 
   const handleCustomInput = useCallback(
     (customArr: number[], customTgt?: number) => {
+      entryRef.current = { step: 0, autoplay: false };
       setArrayData(customArr);
       if (customTgt !== undefined) {
         setTarget(customTgt);
@@ -302,6 +325,7 @@ export function useVisualizerPlayback({
   return {
     arrayData,
     target,
+    gridWalls,
     gridStart,
     gridEnd,
     steps,
