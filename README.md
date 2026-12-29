@@ -12,7 +12,7 @@
 
 **English** | [Tiếng Việt](README.vi.md)
 
-An interactive web platform visualizing **37 Data Structures & Algorithms** with step-by-step playback, real-time complexity metrics, synchronized C++/Python/TypeScript code highlighting, an algorithm race comparator, interactive quizzes, and a guarded browser code playground.
+Watch **37 data structures and algorithms** run step by step on your own arrays, trees and graphs, with the exact line of **Java, C++, Python or TypeScript** highlighted at every step. Free, no sign-up. The interface is in Vietnamese.
 
 [🌐 **Live Demo on Vercel**](https://dsa-visualizer-one-beta.vercel.app) • [🧪 **Testing & Safety**](#testing--playground-safety) • [🏗️ **Architecture**](#architecture)
 
@@ -20,11 +20,19 @@ An interactive web platform visualizing **37 Data Structures & Algorithms** with
 
 ---
 
-## Preview
+[![Quick Sort in presentation mode: bars swap while the matching Java line is highlighted](public/screenshots/demo.gif)](https://dsa-visualizer-one-beta.vercel.app/visualizer/quick-sort?play=1)
 
-| Algorithm Explorer & Filters | Interactive Visualizer Canvas |
+| Type your own graph | Write and visualize your own code |
 | :---: | :---: |
-| [![Home Preview](public/screenshots/home-preview.svg)](https://dsa-visualizer-one-beta.vercel.app) | [![Visualizer Preview](public/screenshots/visualizer-preview.svg)](https://dsa-visualizer-one-beta.vercel.app/visualizer/quick-sort) |
+| [![Bellman-Ford on a directed graph with negative weights](public/screenshots/graph.png)](https://dsa-visualizer-one-beta.vercel.app/visualizer/bellman-ford) | [![Playground with an editor beside the animation](public/screenshots/playground.png)](https://dsa-visualizer-one-beta.vercel.app/playground) |
+
+## Try it in one click
+
+- [Quick Sort, already running](https://dsa-visualizer-one-beta.vercel.app/visualizer/quick-sort?play=1)
+- [Bellman-Ford catching a negative cycle](https://dsa-visualizer-one-beta.vercel.app/visualizer/bellman-ford?g=A.B.4_B.C.-6_C.A.1&play=1)
+- [A BST degenerating into a list](https://dsa-visualizer-one-beta.vercel.app/visualizer/bst?a=1,2,3,4,5,6,7&play=1)
+
+Every link above was made with the **Chia sẻ** (Share) button, which keeps the input and the current step. Teachers can paste one into a slide or an assignment.
 
 ---
 
@@ -37,11 +45,15 @@ An interactive web platform visualizing **37 Data Structures & Algorithms** with
   - **Trees & Tries (5):** BST, AVL Tree (LL/RR/LR/RL rotations), Tree Traversals, Trie, Segment Tree
   - **Dynamic Programming & Backtracking (4):** 0/1 Knapsack, 1D DP, Longest Common Subsequence (LCS), N-Queens
   - **Arrays, Strings, Linked Lists, Stack/Queue, Hash Table, Heap & Greedy (13):** Two Sum, Sliding Window, Kadane, KMP, Reverse Linked List, Floyd's Cycle Detection, Valid Parentheses, Linear Operations, Hash Table (Chaining & Open Addressing), Min Heap, Interval Scheduling
-- **Interactive Playback & Controls:** Play/Pause (`Space`), step forward/backward (`→`/`←`), scrubber timeline, speed control (`0.5x`–`4x`), custom array/grid/target inputs, and pitch-mapped Web Audio feedback.
+- **Your own data:** type an array, a search target, tree values or a graph as an edge list (`A B 4`), draw maze walls, or upload `.csv`/`.json`/`.txt`.
+- **Playback:** Play/Pause (`Space`), step (`→`/`←`), scrubber, speed (`0.5x`–`4x`), optional sound mapped to the values.
+- **Presentation mode:** full screen, large text and code, keyboard driven, for lectures.
+- **Links that keep state:** the address restores the input and the exact step.
 - **Algorithm Race Mode (`/compare`):** Run sorting algorithms side-by-side on identical datasets with live comparison/swap counters.
 - **Interactive Quizzes, Structured Roadmap & Learning Studio (`/learn`, `/roadmap`):** Checkpoint quiz prompts, XP/streak tracking, and interactive coding challenges.
 - **Guarded Code Playground (`/playground`):** Write custom JavaScript algorithms with live variable watching, line-synced visualization frames, loop-iteration & wall-clock timeouts, and shadowed host globals.
-- **Synchronized Code Panel:** View C++, Python, and TypeScript implementations with step-synchronized active line highlighting.
+- **Code that follows the animation:** Java, C++, Python and TypeScript for all 37 algorithms. The highlighted line is defined per language, and the site remembers your choice.
+- **Accessible:** keyboard friendly, respects reduced motion, and the main pages are scanned with axe in both themes on every pull request.
 
 ---
 
@@ -56,14 +68,19 @@ DSA-Visualizer/
 ├── hooks/                       # Modular custom React hooks (playback, progress, quiz, challenge)
 ├── lib/
 │   ├── algorithms/              # Pure step generators for all 37 algorithms + unified registry (index.ts)
-│   ├── playground/              # Character-aware loop instrumenter, guarded sandboxEngine, presets & benchmarks
+│   │   └── snippets/            # Java, C++, Python, TypeScript source with per-step line markers
+│   ├── graphInput.ts            # Parses, validates and lays out graphs typed by the learner
+│   ├── visualizerUrl.ts         # Shareable address ⇄ input and step
+│   ├── playground/              # Worker sandbox, loop instrumenter, presets & benchmarks
 │   ├── course/                  # Curriculum lessons & guarded challenge codeRunner
 │   └── types.ts                 # Strict TypeScript contracts for steps, graphs, trees, grids, and DP tables
 ├── tests/
-│   ├── algorithms.test.ts       # Correctness & invariant tests across all 37 algorithms
-│   └── sandboxSafety.test.ts    # Braced/braceless infinite-loop guards & global shadowing tests
+│   ├── results.test.ts          # Final result of each animation vs. a brute-force answer on random inputs
+│   ├── codeSync.test.ts         # Every step highlights a real line in every language
+│   ├── javaSnippets.test.ts     # Compiles the Java shown on the site and checks its results (needs a JDK)
+│   └── ...                      # Search, share links, graph input, sandbox safety
 ├── e2e/
-│   └── dsa-visualizer.spec.ts   # Playwright end-to-end browser tests (playback, lock, challenge, routes)
+│   └── dsa-visualizer.spec.ts   # Playwright browser tests, including the axe accessibility scan
 └── .github/workflows/ci.yml     # Automated typecheck, lint, unit/E2E tests, and production build pipeline
 ```
 
@@ -78,7 +95,7 @@ Run all quality gates locally:
 npm install
 npm run typecheck   # TypeScript strict mode (`tsc --noEmit`)
 npm run lint        # ESLint 9 flat config (`eslint-config-next`)
-npm test            # Vitest algorithm correctness & sandbox safety suite
+npm test            # Vitest: algorithm results, code sync, sandbox safety
 npm run build       # Production Next.js 16 build verification
 npm run test:e2e    # Playwright end-to-end browser tests (runs against production build)
 ```
@@ -108,6 +125,16 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ---
 
+## Contributing
+
+Found a wrong step or a confusing explanation? [Open an issue](https://github.com/vuloc080611/DSA-Visualizer/issues) with the page link: it already contains the input and the step.
+
+To fix a snippet, edit `lib/algorithms/snippets/`. A trailing `//@4` (`#@4` in Python) marks the line highlighted by steps whose `codeLine` is 4. The tests tell you if a step loses its line.
+
+---
+
 ## Author
 
 Built by **Vũ Lộc** — Software Engineering Student at IUH ([GitHub](https://github.com/vuloc080611) · [LinkedIn](https://www.linkedin.com/in/locvu110800)).
+
+Licensed under [MIT](LICENSE).
